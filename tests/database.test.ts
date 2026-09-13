@@ -1,0 +1,574 @@
+import { PGlite } from "@electric-sql/pglite";
+import { readFileSync } from "node:fs";
+import { beforeAll, afterAll, describe, it, expect } from "vitest";
+import { listingInput } from "./fixtures";
+let db: PGlite;
+const A = "11111111-1111-4111-8111-111111111111",
+  B = "22222222-2222-4222-8222-222222222222",
+  ADMIN = "33333333-3333-4333-8333-333333333333",
+  PENDING = "44444444-4444-4444-8444-444444444444";
+async function as<T = Record<string, unknown>>(
+  role: string,
+  user: string | null,
+  sql: string,
+  params: unknown[] = [],
+  aal = "aal1",
+) {
+  await db.exec("begin");
+  try {
+    await db.exec(`set local role ${role}`);
+    await db.query("select set_config('request.jwt.claims',$1,true)", [
+      JSON.stringify({ sub: user, aal, session_id: user }),
+    ]);
+    const r = await db.query<T>(sql, params);
+    await db.exec("commit");
+    return r.rows;
+  } catch (e) {
+    await db.exec("rollback");
+    throw e;
+  }
+}
+async function draft(user = A, payload = listingInput) {
+  const r = await as<{ id: string }>(
+    "authenticated",
+    user,
+    "select public.save_bhandara($1::jsonb) id",
+    [JSON.stringify(payload)],
+  );
+  return r[0].id;
+}
+beforeAll(async () => {
+  db = new PGlite();
+  await db.exec(
+    `create role anon; create role authenticated; create role service_role bypassrls; create schema auth; create table auth.users(id uuid primary key); create table auth.sessions(id uuid primary key,user_id uuid references auth.users(id),created_at timestamptz default now(),not_after timestamptz); create schema storage; create table storage.buckets(id text primary key,name text,public boolean,file_size_limit bigint,allowed_mime_types text[]); grant usage on schema auth to anon,authenticated,service_role; create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claims',true)::jsonb->>'sub','')::uuid $$; create function auth.jwt() returns jsonb language sql stable as $$ select coalesce(nullif(current_setting('request.jwt.claims',true),''),'{}')::jsonb $$;`,
+  );
+  for (const file of [
+    "202609130001_core.sql",
+    "202609130002_search_media.sql",
+    "202609130003_storage.sql",
+    "202609130004_auth_audit.sql",
+    "202609130005_admin_sessions.sql",
+    "202609130006_session_integrity.sql",
+  ])
+    await db.exec(readFileSync(`supabase/migrations/${file}`, "utf8"));
+  await db.query("insert into auth.users values($1),($2),($3),($4)", [
+    A,
+    B,
+    ADMIN,
+    PENDING,
+  ]);
+  await db.exec(
+    "insert into auth.sessions(id,user_id) select id,id from auth.users",
+  );
+  await db.query("insert into private.admins(user_id) values($1)", [ADMIN]);
+  for (const user of [A, B, PENDING]) {
+    await as(
+      "authenticated",
+      user,
+      "select public.apply_contributor($1::jsonb)",
+      [
+        JSON.stringify({
+          organization: "Test Community",
+          phone: "+919876543210",
+          motivation: "We serve a free lunch in our community.",
+        }),
+      ],
+    );
+  }
+  for (const user of [A, B])
+    await as(
+      "authenticated",
+      ADMIN,
+      "select public.set_contributor_status($1,'verified','Verified test contributor')",
+      [user],
+      "aal2",
+    );
+});
+afterAll(async () => {
+  await db?.close();
+});
+describe("Database grants, RLS and atomic workflow", () => {
+  it('serving confirmation is limited to a real current session and ends correctly',async()=>{
+    const future=await draft();await as('authenticated',A,'select public.submit_bhandara($1,1)',[future]);await as('authenticated',ADMIN,"select public.moderate_bhandara($1,2,'approved','','')",[future],'aal2');await expect(as('authenticated',A,'select public.confirm_serving($1,false)',[future])).rejects.toThrow('no current serving session');
+    const now=Date.now();const id=await draft(A,{...listingInput,starts_at:new Date(now-600000).toISOString(),ends_at:new Date(now+3600000).toISOString()});await as('authenticated',A,'select public.submit_bhandara($1,1)',[id]);await as('authenticated',ADMIN,"select public.moderate_bhandara($1,2,'approved','','')",[id],'aal2');await as('authenticated',A,'select public.confirm_serving($1,false)',[id]);expect((await as('anon',null,"select id from public.search_bhandaras(timing=>'now') where id=$1",[id])).length).toBe(1);await as('authenticated',A,'select public.confirm_serving($1,true)',[id]);expect(await as('anon',null,"select id from public.search_bhandaras(timing=>'now') where id=$1",[id])).toHaveLength(0);
+  });
+  it("anonymous cannot read contributor records", async () => {
+    await expect(
+      as("anon", null, "select * from public.contributors"),
+    ).rejects.toThrow(/permission denied/);
+  });
+  it("unverified contributor cannot create listings", async () => {
+    await expect(draft(PENDING)).rejects.toThrow();
+  });
+  it("owner can save a draft and strangers cannot see it", async () => {
+    const id = await draft();
+    expect(
+      (
+        await as(
+          "authenticated",
+          A,
+          "select id from public.bhandaras where id=$1",
+          [id],
+        )
+      ).length,
+    ).toBe(1);
+    expect(
+      await as(
+        "authenticated",
+        B,
+        "select id from public.bhandaras where id=$1",
+        [id],
+      ),
+    ).toHaveLength(0);
+    expect(
+      await as(
+        "anon",
+        null,
+        "select id from public.public_bhandaras where id=$1",
+        [id],
+      ),
+    ).toHaveLength(0);
+  });
+  it("denies forged privileged fields at SQL boundary", async () => {
+    for (const key of [
+      "status",
+      "approved_by",
+      "contributor_id",
+      "version",
+      "replaces_id",
+    ])
+      await expect(
+        draft(A, { ...listingInput, [key]: "forged" }),
+      ).rejects.toThrow("Unexpected fields");
+  });
+  it("denies editing another contributor’s listing", async () => {
+    const id = await draft();
+    await expect(
+      as("authenticated", B, "select public.save_bhandara($1::jsonb,$2,1)", [
+        JSON.stringify(listingInput),
+        id,
+      ]),
+    ).rejects.toThrow();
+  });
+  it("enforces version conflicts and pending immutability", async () => {
+    const id = await draft();
+    await as(
+      "authenticated",
+      A,
+      "select public.save_bhandara($1::jsonb,$2,1)",
+      [
+        JSON.stringify({ ...listingInput, title: "Updated community lunch" }),
+        id,
+      ],
+    );
+    await expect(
+      as("authenticated", A, "select public.submit_bhandara($1,1)", [id]),
+    ).rejects.toThrow();
+    await as("authenticated", A, "select public.submit_bhandara($1,2)", [id]);
+    await expect(
+      as("authenticated", A, "select public.save_bhandara($1::jsonb,$2,3)", [
+        JSON.stringify(listingInput),
+        id,
+      ]),
+    ).rejects.toThrow();
+  });
+  it("contributors and admins without MFA cannot publish", async () => {
+    const id = await draft();
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
+    for (const [user, aal] of [
+      [A, "aal2"],
+      [ADMIN, "aal1"],
+    ])
+      await expect(
+        as(
+          "authenticated",
+          user,
+          "select public.moderate_bhandara($1,2,'approved','','')",
+          [id],
+          aal,
+        ),
+      ).rejects.toThrow();
+  });
+  it("publishes only after MFA review and keeps private fields out of public view", async () => {
+    const id = await draft();
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
+    await as(
+      "authenticated",
+      ADMIN,
+      "select public.moderate_bhandara($1,2,'approved','','Private admin information')",
+      [id],
+      "aal2",
+    );
+    const row = (
+      await as(
+        "anon",
+        null,
+        "select * from public.public_bhandaras where id=$1",
+        [id],
+      )
+    )[0];
+    expect(row.title).toBe(listingInput.title);
+    for (const key of [
+      "contributor_id",
+      "approved_by",
+      "feedback",
+      "private_note",
+      "version",
+    ])
+      expect(row).not.toHaveProperty(key);
+    expect(
+      await as("authenticated", A, "select * from public.moderation_actions"),
+    ).toHaveLength(0);
+    await expect(
+      as(
+        "authenticated",
+        ADMIN,
+        "select public.moderate_bhandara($1,2,'approved','','')",
+        [id],
+        "aal2",
+      ),
+    ).rejects.toThrow();
+  });
+  it("revision preserves the approved record until replacement approval", async () => {
+    const id = await draft();
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
+    await as(
+      "authenticated",
+      ADMIN,
+      "select public.moderate_bhandara($1,2,'approved','','')",
+      [id],
+      "aal2",
+    );
+    const [{ revision }] = await as<{ revision: string }>(
+      "authenticated",
+      A,
+      "select public.revise_bhandara($1) revision",
+      [id],
+    );
+    expect(
+      await as(
+        "anon",
+        null,
+        "select id from public.public_bhandaras where id=$1",
+        [id],
+      ),
+    ).toHaveLength(1);
+    expect(
+      await as(
+        "anon",
+        null,
+        "select id from public.public_bhandaras where id=$1",
+        [revision],
+      ),
+    ).toHaveLength(0);
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [
+      revision,
+    ]);
+    await as(
+      "authenticated",
+      ADMIN,
+      "select public.moderate_bhandara($1,2,'approved','','')",
+      [revision],
+      "aal2",
+    );
+    expect(
+      await as(
+        "anon",
+        null,
+        "select id from public.public_bhandaras where id=$1",
+        [id],
+      ),
+    ).toHaveLength(0);
+  });
+  it("search applies filters before pagination", async () => {
+    const rows = await as(
+      "anon",
+      null,
+      "select * from public.search_bhandaras(query=>'community',area=>'nsut-main')",
+    );
+    expect(rows.length).toBeGreaterThan(0);
+    expect(rows.every((r) => r.campus === "nsut-main")).toBe(true);
+    expect(
+      await as(
+        "anon",
+        null,
+        "select * from public.search_bhandaras(query=>''' OR 1=1 --')",
+      ),
+    ).toHaveLength(0);
+    await expect(
+      as("anon", null, "select * from public.search_bhandaras(page_number=>0)"),
+    ).rejects.toThrow();
+  });
+  it("report ingress requires server role and approved listing", async () => {
+    const id = await draft();
+    const payload = {
+      bhandara_id: id,
+      reporter_name: "Test Visitor",
+      reporter_email: "visitor@example.test",
+      reason: "incorrect location",
+      details: "The entrance is on the other side.",
+    };
+    await expect(
+      as("anon", null, "select public.accept_public_message('report',$1)", [
+        JSON.stringify(payload),
+      ]),
+    ).rejects.toThrow();
+    await expect(
+      as(
+        "service_role",
+        null,
+        "select public.accept_public_message('report',$1)",
+        [JSON.stringify(payload)],
+      ),
+    ).rejects.toThrow("Listing not available");
+  });
+  it("distributed rate limits count independently by key", async () => {
+    expect(
+      (
+        await as<{ allowed: boolean }>(
+          "service_role",
+          null,
+          "select public.consume_rate_limit('test',1,60) allowed",
+        )
+      )[0].allowed,
+    ).toBe(true);
+    expect(
+      (
+        await as<{ allowed: boolean }>(
+          "service_role",
+          null,
+          "select public.consume_rate_limit('test',1,60) allowed",
+        )
+      )[0].allowed,
+    ).toBe(false);
+    expect(
+      (
+        await as<{ allowed: boolean }>(
+          "service_role",
+          null,
+          "select public.consume_rate_limit('other',1,60) allowed",
+        )
+      )[0].allowed,
+    ).toBe(true);
+  });
+  it("expired or revoked admin sessions lose access", async () => {
+    await db.query(
+      "update auth.sessions set not_after=now()-interval '1 second' where id=$1",
+      [ADMIN],
+    );
+    expect(
+      (
+        await as<{ allowed: boolean }>(
+          "authenticated",
+          ADMIN,
+          "select private.is_admin() allowed",
+          [],
+          "aal2",
+        )
+      )[0].allowed,
+    ).toBe(false);
+    await db.query("update auth.sessions set not_after=null where id=$1", [
+      ADMIN,
+    ]);
+    await db.query("update private.admins set active=false where user_id=$1", [
+      ADMIN,
+    ]);
+    expect(
+      (
+        await as<{ allowed: boolean }>(
+          "authenticated",
+          ADMIN,
+          "select private.is_admin() allowed",
+          [],
+          "aal2",
+        )
+      )[0].allowed,
+    ).toBe(false);
+    await db.query("update private.admins set active=true where user_id=$1", [
+      ADMIN,
+    ]);
+  });
+  it("stores private contact messages and records resolution", async () => {
+    await as(
+      "service_role",
+      null,
+      "select public.accept_public_message('contact',$1)",
+      [
+        JSON.stringify({
+          name: "Visitor",
+          email: "visitor@example.test",
+          subject: "Community meal enquiry",
+          message: "Please help with our community meal.",
+        }),
+      ],
+    );
+    expect(
+      await as("authenticated", A, "select * from public.contact_messages"),
+    ).toHaveLength(0);
+    const rows = await as<{ id: string }>(
+      "authenticated",
+      ADMIN,
+      "select id from public.contact_messages",
+      [],
+      "aal2",
+    );
+    await as(
+      "authenticated",
+      ADMIN,
+      "select public.manage_inbox('messages',$1,'resolved')",
+      [rows[0].id],
+      "aal2",
+    );
+    expect(
+      (
+        await as(
+          "authenticated",
+          ADMIN,
+          "select status from public.contact_messages where id=$1",
+          [rows[0].id],
+          "aal2",
+        )
+      )[0].status,
+    ).toBe("resolved");
+  });
+  it("notifications follow area preference and remain private", async () => {
+    await as("authenticated", B, "select public.set_alerts('nsut-main',true)");
+    const id = await draft();
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
+    await as(
+      "authenticated",
+      ADMIN,
+      "select public.moderate_bhandara($1,2,'approved','','')",
+      [id],
+      "aal2",
+    );
+    expect(
+      (
+        await as(
+          "authenticated",
+          B,
+          "select * from public.notifications where bhandara_id=$1",
+          [id],
+        )
+      ).length,
+    ).toBe(1);
+    expect(
+      (
+        await as(
+          "authenticated",
+          PENDING,
+          "select * from public.notifications where bhandara_id=$1",
+          [id],
+        )
+      ).length,
+    ).toBe(0);
+    await as("authenticated", B, "select public.read_notifications()");
+    expect(
+      (
+        await as(
+          "authenticated",
+          B,
+          "select read_at from public.notifications where bhandara_id=$1",
+          [id],
+        )
+      )[0].read_at,
+    ).not.toBeNull();
+  });
+  it("image registration enforces owner, workflow and image count", async () => {
+    const id = await draft();
+    await expect(
+      as("service_role", null, "select public.register_image($1,$2,$3,$4)", [
+        B,
+        id,
+        `${B}/${id}/x.webp`,
+        "Meal photo",
+      ]),
+    ).rejects.toThrow();
+    for (let i = 0; i < 5; i++)
+      await as(
+        "service_role",
+        null,
+        "select public.register_image($1,$2,$3,$4)",
+        [A, id, `${A}/${id}/${i}.webp`, "Meal photo"],
+      );
+    await expect(
+      as("service_role", null, "select public.register_image($1,$2,$3,$4)", [
+        A,
+        id,
+        `${A}/${id}/6.webp`,
+        "Meal photo",
+      ]),
+    ).rejects.toThrow("Maximum 5");
+    expect(
+      (
+        await db.query<{ public: boolean }>(
+          "select public from storage.buckets where id=$1",
+          ["bhandara-media"],
+        )
+      ).rows[0].public,
+    ).toBe(false);
+  });
+  it("push queue leases jobs and accepts only server execution", async () => {
+    await expect(
+      as("authenticated", A, "select public.claim_push_jobs()"),
+    ).rejects.toThrow(/permission denied/);
+    const jobs = (
+      await as<{ jobs: unknown[] }>(
+        "service_role",
+        null,
+        "select public.claim_push_jobs() jobs",
+      )
+    )[0].jobs;
+    expect(jobs.length).toBeGreaterThan(0);
+    expect(
+      (
+        await as<{ jobs: unknown[] }>(
+          "service_role",
+          null,
+          "select public.claim_push_jobs() jobs",
+        )
+      )[0].jobs,
+    ).toHaveLength(0);
+  });
+  it("private notes, contact messages and reports are invisible to contributors", async () => {
+    for (const table of [
+      "reports",
+      "contact_messages",
+      "moderation_actions",
+      "audit_logs",
+    ])
+      expect(
+        await as("authenticated", A, `select * from public.${table}`),
+      ).toHaveLength(0);
+  });
+  for (const table of [
+    "profiles",
+    "contributors",
+    "bhandaras",
+    "bhandara_images",
+    "reports",
+    "contact_messages",
+    "moderation_actions",
+    "audit_logs",
+    "alert_preferences",
+    "notifications",
+    "site_settings",
+  ])
+    for (const operation of ["insert", "update", "delete"])
+      it(`denies direct ${operation.toUpperCase()} on ${table}`, async () => {
+        const sql =
+          operation === "insert"
+            ? `insert into public.${table} default values`
+            : operation === "update"
+              ? `update public.${table} set ${table === "alert_preferences" ? "user_id=user_id" : "id=id"} where false`
+              : `delete from public.${table} where false`;
+        for (const [role, user, aal] of [
+          ["anon", null, "aal1"],
+          ["authenticated", A, "aal1"],
+          ["authenticated", ADMIN, "aal2"],
+        ] as const)
+          await expect(as(role, user, sql, [], aal)).rejects.toThrow(
+            /permission denied/,
+          );
+      });
+});

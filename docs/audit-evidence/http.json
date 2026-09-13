@@ -1,0 +1,645 @@
+{
+  "time": "2026-09-13T18:18:10.497Z",
+  "environment": {
+    "NEXT_PUBLIC_SUPABASE_URL": true,
+    "NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY": true,
+    "SUPABASE_SERVICE_ROLE_KEY": false,
+    "DATABASE_URL": false,
+    "TURNSTILE_SECRET_KEY": false,
+    "NEXT_PUBLIC_TURNSTILE_SITE_KEY": false,
+    "RATE_LIMIT_SALT": false,
+    "VAPID_PRIVATE_KEY": false,
+    "NEXT_PUBLIC_VAPID_PUBLIC_KEY": false,
+    "CRON_SECRET": false,
+    "TRUSTED_PROXY": false,
+    "BUY_ME_A_COFFEE_URL": false
+  },
+  "requests": [
+    {
+      "path": "/api/command",
+      "method": "POST",
+      "origin": "https://evil.example",
+      "status": 403,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-ZDYwNjExNDktYWQ0Yi00ZGQ2LWJjYTEtMTRmZDA4ZTVkZTFl' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"This request could not be verified. Reload and try again.\"}"
+    },
+    {
+      "path": "/api/command",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 401,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-YzBhZjk3MjUtYTZlNS00Y2UyLTkwNjgtODU1NGM4ZTNiMzNj' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Sign in to continue.\"}"
+    },
+    {
+      "path": "/api/auth",
+      "method": "POST",
+      "origin": "https://evil.example",
+      "status": 403,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-N2Y5M2Q3NzQtOTFkYS00OWM4LWEwY2MtMGI4MTY2Y2ZjZjM3' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"This request could not be verified. Reload and try again.\"}"
+    },
+    {
+      "path": "/api/auth",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 422,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NDEwNDlmNTYtODA5OS00ZjQ5LTk5YmEtMTgxYTk4NDg1NDdk' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Please check the highlighted fields.\",\"fields\":{\"action\":\"Invalid discriminator value. Expected 'login' | 'verify' | 'logout' | 'mfa-enroll' | 'mfa-verify'\"}}"
+    },
+    {
+      "path": "/api/push",
+      "method": "POST",
+      "origin": "https://evil.example",
+      "status": 403,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NGQxNDhmZjgtODdjMi00YzgwLWJhNTUtMzFiYzc2YWViNTc0' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"This request could not be verified. Reload and try again.\"}"
+    },
+    {
+      "path": "/api/push",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 401,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-ODBiN2M4NjMtNGMxMC00MTUzLTk2OGItY2ExZjQxN2VjYjZi' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Sign in to manage alerts.\"}"
+    },
+    {
+      "path": "/api/media",
+      "method": "POST",
+      "origin": "https://evil.example",
+      "status": 403,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-YmNhMWE1OGUtYzhkYS00NGQ2LWFjOWYtY2FiOWYzMmE1MjFm' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"This request could not be verified. Reload and try again.\"}"
+    },
+    {
+      "path": "/api/media",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 401,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-YzQyMDgyMzYtNjU1YS00NWJmLTkzZTQtNGE4MzdlZWViNTEx' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Sign in to add photos.\"}"
+    },
+    {
+      "path": "/api/public/contact",
+      "method": "POST",
+      "origin": "https://evil.example",
+      "status": 403,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-N2JhMTExZTQtMTNjZS00Yjk1LTllNzMtNzk3NDdlYzM1ZDFl' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"This request could not be verified. Reload and try again.\"}"
+    },
+    {
+      "path": "/api/public/contact",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 422,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-OTU2MTg4ZDMtMDE4Ni00MmVmLWJmMWUtZmVkMzIyYjc0MWM0' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Please check the highlighted fields.\",\"fields\":{\"payload\":\"Invalid input: expected object, received undefined\",\"token\":\"Invalid input: expected string, received undefined\"}}"
+    },
+    {
+      "path": "/api/public/report",
+      "method": "POST",
+      "origin": "https://evil.example",
+      "status": 403,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NGE5Y2M0OTMtYTUyYi00N2I0LThjN2YtZWM0ZGM3YmU2OWU2' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"This request could not be verified. Reload and try again.\"}"
+    },
+    {
+      "path": "/api/public/report",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 422,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-YzBhY2RhOWMtZTk5ZC00MjdlLWJlNjctNmI3ZTQ5NmU0M2Iz' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Please check the highlighted fields.\",\"fields\":{\"payload\":\"Invalid input: expected object, received undefined\",\"token\":\"Invalid input: expected string, received undefined\"}}"
+    },
+    {
+      "path": "/api/media/11111111-1111-4111-8111-111111111111",
+      "method": "DELETE",
+      "origin": "http://localhost:3100",
+      "status": 401,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NThkMWQ3ZWEtZjViZC00NDgzLTlmNDAtMTkzNWEyNWJkOGFk' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Sign in to continue.\"}"
+    },
+    {
+      "path": "/api/command",
+      "method": "OPTIONS",
+      "origin": "https://evil.example",
+      "status": 204,
+      "headers": {
+        "allow": "OPTIONS, POST",
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-OTRmNGEwYmQtYWY3Yy00ZGVmLThhYTYtZmE4ZTZiNzk4NmVj' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": ""
+    },
+    {
+      "path": "/api/auth",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 400,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-Y2Q0NGMwMzctOTNjZS00ODVjLWJkZjktNmY4Y2RkYTVkMDdl' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Invalid request.\"}"
+    },
+    {
+      "path": "/api/auth",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 415,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-ZDk5Y2EzMjMtYTY3YS00YmZmLWFiOTItZTBmOWM5NjAwMTUz' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"JSON required.\"}"
+    },
+    {
+      "path": "/api/auth",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 422,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NDMwMzFhMjAtZWZhZC00Y2U3LTk5ZmUtYTg4MjY4NTQ3YTMw' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Please check the highlighted fields.\",\"fields\":{\"email\":\"Invalid email address\"}}"
+    },
+    {
+      "path": "/api/public/contact",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 422,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-YTA0NzM4NWItMWFhNi00ZGNhLWE0ZGEtZGE5ZTcwYTMzMzYy' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Please check the highlighted fields.\",\"fields\":{\"payload.message\":\"Too big: expected string to have <=4000 characters\"}}"
+    },
+    {
+      "path": "/api/public/contact",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 503,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-Zjk1Y2VkNjEtNTZlMS00M2VmLWJmMmYtNmU5M2NiNGU1MmJh' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Request verification is unavailable.\"}"
+    },
+    {
+      "path": "/api/public/contact",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 413,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NWUyZjU0NjQtMTdjNy00M2E2LWFlYjQtMmM0MzYxMTA3Yzc0' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Request too large.\"}"
+    },
+    {
+      "path": "/api/public/invalid",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 404,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-Yjk1MzI2MDgtNGNjYy00MjFmLWJhNzctOTEwYzJmN2JlZDY2' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Not found.\"}"
+    },
+    {
+      "path": "/api/bhandaras?page=-1",
+      "method": "GET",
+      "origin": "http://localhost:3100",
+      "status": 422,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MTFiZTE3YTItNzAwMS00NTM4LThjM2QtMGY1NGJmOGQ5NmFh' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Please check the highlighted fields.\",\"fields\":{\"page\":\"Too small: expected number to be >=1\"}}"
+    },
+    {
+      "path": "/api/bhandaras",
+      "method": "GET",
+      "origin": "http://localhost:3100",
+      "status": 503,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MTBmODY5ZTctZmE0NC00YWMyLWJiYzgtNzBjN2JiYWUzYjNm' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Request verification is unavailable.\"}"
+    },
+    {
+      "path": "/api/bhandaras/not-a-slug",
+      "method": "GET",
+      "origin": "http://localhost:3100",
+      "status": 503,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MjczZDVhNmQtZDM2Ni00OWEzLWI2ZDAtMTJlYzY4MmFjOGZk' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Request verification is unavailable.\"}"
+    },
+    {
+      "path": "/api/media/invalid",
+      "method": "GET",
+      "origin": "http://localhost:3100",
+      "status": 422,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NDBmNTZkMDEtOGM3ZC00NDg4LWJlMWQtOGIwZmU1ZGIwNTVl' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Please check the highlighted fields.\",\"fields\":{\"\":\"Invalid UUID\"}}"
+    },
+    {
+      "path": "/api/jobs/notifications",
+      "method": "POST",
+      "origin": "http://localhost:3100",
+      "status": 503,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-ODllYTM1NWUtODhlMS00N2NiLWI0NzQtMjk0ZGZlZmVjMTc5' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"error\":\"Job not configured.\"}"
+    },
+    {
+      "path": "/api/health",
+      "method": "GET",
+      "origin": "http://localhost:3100",
+      "status": 200,
+      "headers": {
+        "cache-control": "private, no-store",
+        "connection": "keep-alive",
+        "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NDkzZjk1Y2EtNmFiZi00NzJlLWE4MDAtMTAyZTJhODNiOWYy' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+        "content-type": "application/json",
+        "date": "Sun, 13 Sep 2026 18:18:10 GMT",
+        "keep-alive": "timeout=5",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "strict-transport-security": "max-age=31536000; includeSubDomains",
+        "transfer-encoding": "chunked",
+        "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch",
+        "x-content-type-options": "nosniff",
+        "x-robots-tag": "noindex, nofollow"
+      },
+      "body": "{\"status\":\"ok\"}"
+    }
+  ],
+  "supabase": [
+    {
+      "table": "public_bhandaras",
+      "status": 404,
+      "code": "PGRST205"
+    },
+    {
+      "table": "contributors",
+      "status": 404,
+      "code": "PGRST205"
+    },
+    {
+      "table": "reports",
+      "status": 404,
+      "code": "PGRST205"
+    },
+    {
+      "table": "contact_messages",
+      "status": 404,
+      "code": "PGRST205"
+    },
+    {
+      "table": "audit_logs",
+      "status": 404,
+      "code": "PGRST205"
+    },
+    {
+      "table": "bhandaras",
+      "status": 404,
+      "code": "PGRST205"
+    }
+  ],
+  "scan": []
+}

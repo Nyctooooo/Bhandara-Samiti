@@ -1,0 +1,497 @@
+[
+  {
+    "profile": "1440px unthrottled",
+    "visibility": "visible",
+    "lcp": [
+      {
+        "startTime": 1700,
+        "size": 315844
+      }
+    ],
+    "cls": [],
+    "events": [
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 2581
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 2581
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 2581
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      }
+    ],
+    "supported": [
+      "element",
+      "event",
+      "first-input",
+      "interaction-contentful-paint",
+      "largest-contentful-paint",
+      "layout-shift",
+      "long-animation-frame",
+      "longtask",
+      "mark",
+      "measure",
+      "navigation",
+      "paint",
+      "resource",
+      "soft-navigation",
+      "visibility-state"
+    ],
+    "ttfb": 34.899999998509884,
+    "resources": [
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fhero-cutout.png&w=640&q=75",
+        "bytes": 73100
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/14fogg9l9f_ak.css",
+        "bytes": 6036
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+        "bytes": 2651
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+        "bytes": 7914
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+        "bytes": 4603
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/1of8d6q9g7re6.js",
+        "bytes": 7760
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+        "bytes": 71634
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+        "bytes": 45395
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+        "bytes": 5892
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+        "bytes": 776
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+        "bytes": 14408
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+        "bytes": 18912
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+        "bytes": 15188
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+        "bytes": 14512
+      },
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fserving-stack.png&w=384&q=75",
+        "bytes": 31652
+      },
+      {
+        "name": "https://localhost:3143/art/coffee.svg",
+        "bytes": 1187
+      },
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Falerts-cutout.png&w=384&q=75",
+        "bytes": 25704
+      },
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fcampus-pin.png&w=256&q=75",
+        "bytes": 13908
+      },
+      {
+        "name": "https://localhost:3143/bhandaras?_rsc=5CB68i4pnAekjehf",
+        "bytes": 465
+      },
+      {
+        "name": "https://localhost:3143/regular-places?_rsc=5CB68i4pnAekjehf",
+        "bytes": 469
+      },
+      {
+        "name": "https://localhost:3143/about?_rsc=5CB68i4pnAekjehf",
+        "bytes": 463
+      },
+      {
+        "name": "https://localhost:3143/alerts?_rsc=5CB68i4pnAekjehf",
+        "bytes": 464
+      },
+      {
+        "name": "https://localhost:3143/join?_rsc=5CB68i4pnAekjehf",
+        "bytes": 462
+      },
+      {
+        "name": "https://localhost:3143/?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1150
+      },
+      {
+        "name": "https://localhost:3143/bhandaras?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1190
+      },
+      {
+        "name": "https://localhost:3143/regular-places?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1164
+      },
+      {
+        "name": "https://localhost:3143/about?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1158
+      },
+      {
+        "name": "https://localhost:3143/alerts?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1180
+      },
+      {
+        "name": "https://localhost:3143/join?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1155
+      },
+      {
+        "name": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=5CB68i4pnAekjehf",
+        "bytes": 483
+      },
+      {
+        "name": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1203
+      },
+      {
+        "name": "https://localhost:3143/map?_rsc=5CB68i4pnAekjehf",
+        "bytes": 462
+      }
+    ],
+    "note": "Single cold local lab sample with unavailable backend. Event duration is not field INP."
+  },
+  {
+    "profile": "390px,150ms RTT,1.6Mbps,4x CPU",
+    "visibility": "visible",
+    "lcp": [
+      {
+        "startTime": 724,
+        "size": 39680
+      },
+      {
+        "startTime": 1224,
+        "size": 63986
+      }
+    ],
+    "cls": [
+      0.5343601895734598,
+      0.03888858052581352
+    ],
+    "events": [
+      {
+        "duration": 80,
+        "interactionId": 0
+      },
+      {
+        "duration": 80,
+        "interactionId": 0
+      },
+      {
+        "duration": 80,
+        "interactionId": 0
+      },
+      {
+        "duration": 80,
+        "interactionId": 0
+      },
+      {
+        "duration": 80,
+        "interactionId": 0
+      },
+      {
+        "duration": 80,
+        "interactionId": 0
+      },
+      {
+        "duration": 80,
+        "interactionId": 0
+      },
+      {
+        "duration": 80,
+        "interactionId": 0
+      },
+      {
+        "duration": 80,
+        "interactionId": 0
+      },
+      {
+        "duration": 80,
+        "interactionId": 0
+      },
+      {
+        "duration": 80,
+        "interactionId": 1280
+      },
+      {
+        "duration": 80,
+        "interactionId": 0
+      },
+      {
+        "duration": 80,
+        "interactionId": 1280
+      },
+      {
+        "duration": 80,
+        "interactionId": 0
+      },
+      {
+        "duration": 80,
+        "interactionId": 1280
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      }
+    ],
+    "supported": [
+      "element",
+      "event",
+      "first-input",
+      "interaction-contentful-paint",
+      "largest-contentful-paint",
+      "layout-shift",
+      "long-animation-frame",
+      "longtask",
+      "mark",
+      "measure",
+      "navigation",
+      "paint",
+      "resource",
+      "soft-navigation",
+      "visibility-state"
+    ],
+    "ttfb": 18.30000000447035,
+    "resources": [
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fhero-cutout.png&w=384&q=75",
+        "bytes": 35500
+      },
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fhero-cutout.png&w=640&q=75",
+        "bytes": 73100
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/14fogg9l9f_ak.css",
+        "bytes": 6036
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+        "bytes": 2651
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+        "bytes": 7914
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+        "bytes": 71634
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+        "bytes": 45395
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+        "bytes": 4603
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/1of8d6q9g7re6.js",
+        "bytes": 7760
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+        "bytes": 5892
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+        "bytes": 776
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+        "bytes": 14408
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+        "bytes": 18912
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+        "bytes": 15188
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+        "bytes": 14512
+      },
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fcampus-pin.png&w=256&q=75",
+        "bytes": 13908
+      },
+      {
+        "name": "https://localhost:3143/?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1150
+      }
+    ],
+    "note": "Single cold local lab sample with unavailable backend. Event duration is not field INP."
+  }
+]

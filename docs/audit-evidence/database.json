@@ -1,0 +1,714 @@
+{
+  "time": "2026-09-13T18:29:38.582Z",
+  "scope": "Actual migrations in PGlite; simulated JWT claims and Auth sessions, not live Supabase",
+  "matrix": [
+    {
+      "role": "anonymous",
+      "action": "View public Bhandara",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "anonymous",
+      "action": "Create Bhandara",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "action": "Edit owned listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "action": "Read another private listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "action": "Edit another listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "action": "Submit another listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "action": "Approve Bhandara",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "action": "Read reports",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "action": "Read messages",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "action": "Manage contributors",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "action": "Access audit logs",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "action": "Admin settings RPC",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "anonymous",
+      "action": "Forge media actor",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "normal",
+      "action": "View public Bhandara",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "normal",
+      "action": "Create Bhandara",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "normal",
+      "action": "Edit owned listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "normal",
+      "action": "Read another private listing",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "normal",
+      "action": "Edit another listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "normal",
+      "action": "Submit another listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "normal",
+      "action": "Approve Bhandara",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "normal",
+      "action": "Read reports",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "normal",
+      "action": "Read messages",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "normal",
+      "action": "Manage contributors",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "normal",
+      "action": "Access audit logs",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "normal",
+      "action": "Admin settings RPC",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "normal",
+      "action": "Forge media actor",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "pending",
+      "action": "View public Bhandara",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "pending",
+      "action": "Create Bhandara",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "pending",
+      "action": "Edit owned listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "pending",
+      "action": "Read another private listing",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "pending",
+      "action": "Edit another listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "pending",
+      "action": "Submit another listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "pending",
+      "action": "Approve Bhandara",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "pending",
+      "action": "Read reports",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "pending",
+      "action": "Read messages",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "pending",
+      "action": "Manage contributors",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "pending",
+      "action": "Access audit logs",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "pending",
+      "action": "Admin settings RPC",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "pending",
+      "action": "Forge media actor",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "verified",
+      "action": "View public Bhandara",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "verified",
+      "action": "Create Bhandara",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "verified",
+      "action": "Edit owned listing",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "verified",
+      "action": "Read another private listing",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "verified",
+      "action": "Edit another listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "verified",
+      "action": "Submit another listing",
+      "result": "DENIED",
+      "code": "40001"
+    },
+    {
+      "role": "verified",
+      "action": "Approve Bhandara",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "verified",
+      "action": "Read reports",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "verified",
+      "action": "Read messages",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "verified",
+      "action": "Manage contributors",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "verified",
+      "action": "Access audit logs",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "verified",
+      "action": "Admin settings RPC",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "verified",
+      "action": "Forge media actor",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "suspended",
+      "action": "View public Bhandara",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "suspended",
+      "action": "Create Bhandara",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "suspended",
+      "action": "Edit owned listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "suspended",
+      "action": "Read another private listing",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "suspended",
+      "action": "Edit another listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "suspended",
+      "action": "Submit another listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "suspended",
+      "action": "Approve Bhandara",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "suspended",
+      "action": "Read reports",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "suspended",
+      "action": "Read messages",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "suspended",
+      "action": "Manage contributors",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "suspended",
+      "action": "Access audit logs",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "suspended",
+      "action": "Admin settings RPC",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "suspended",
+      "action": "Forge media actor",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "revoked",
+      "action": "View public Bhandara",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "revoked",
+      "action": "Create Bhandara",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "revoked",
+      "action": "Edit owned listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "revoked",
+      "action": "Read another private listing",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "revoked",
+      "action": "Edit another listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "revoked",
+      "action": "Submit another listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "revoked",
+      "action": "Approve Bhandara",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "revoked",
+      "action": "Read reports",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "revoked",
+      "action": "Read messages",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "revoked",
+      "action": "Manage contributors",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "revoked",
+      "action": "Access audit logs",
+      "result": "NO ROWS"
+    },
+    {
+      "role": "revoked",
+      "action": "Admin settings RPC",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "revoked",
+      "action": "Forge media actor",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "admin",
+      "action": "View public Bhandara",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "admin",
+      "action": "Create Bhandara",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "admin",
+      "action": "Edit owned listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "admin",
+      "action": "Read another private listing",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "admin",
+      "action": "Edit another listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "admin",
+      "action": "Submit another listing",
+      "result": "DENIED",
+      "code": "42501"
+    },
+    {
+      "role": "admin",
+      "action": "Approve Bhandara",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "admin",
+      "action": "Read reports",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "admin",
+      "action": "Read messages",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "admin",
+      "action": "Manage contributors",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "admin",
+      "action": "Access audit logs",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "admin",
+      "action": "Admin settings RPC",
+      "result": "ALLOWED"
+    },
+    {
+      "role": "admin",
+      "action": "Forge media actor",
+      "result": "DENIED",
+      "code": "42501"
+    }
+  ],
+  "findings": [
+    {
+      "id": "APPLICATION-PHONE",
+      "reproduced": true,
+      "detail": "The server-used application schema accepts seven hyphens as a phone number."
+    },
+    {
+      "id": "RPC-WHITESPACE",
+      "reproduced": true,
+      "detail": "Direct authenticated save_bhandara accepted whitespace-only title and description."
+    },
+    {
+      "id": "RPC-DUPLICATES",
+      "reproduced": true,
+      "detail": "Identical create payload produced separate draft IDs."
+    },
+    {
+      "id": "RPC-RATE-BYPASS",
+      "reproduced": true,
+      "successfulWrites": 21,
+      "rateLimitRows": 0
+    },
+    {
+      "id": "SEARCH-BEFORE-FIRST-DATE",
+      "reproduced": true,
+      "detail": "A regular meal beginning in 2030 is returned for 2020-01-01."
+    },
+    {
+      "id": "REVOKED-SESSION-CONTRIBUTOR",
+      "reproduced": true,
+      "detail": "Signed unexpired contributor claims still permit writes after auth.sessions row removal. Admin session checks are stricter."
+    },
+    {
+      "id": "SUSPEND-IMMEDIATE",
+      "pass": true,
+      "writeDenied": true,
+      "publicListingHidden": true
+    },
+    {
+      "id": "LARGE-DATA-PAGINATION",
+      "pass": true,
+      "rowsCreated": 1500,
+      "returnedPerPage": [
+        13,
+        13
+      ],
+      "twoQueriesMs": 26,
+      "note": "13th row is the next-page sentinel. PGlite lab timing is not hosted load performance."
+    }
+  ],
+  "rls": [
+    {
+      "relname": "alert_preferences",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "audit_logs",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "bhandara_images",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "bhandaras",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "contact_messages",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "contributors",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "moderation_actions",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "notifications",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "profiles",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "reports",
+      "relrowsecurity": true
+    },
+    {
+      "relname": "site_settings",
+      "relrowsecurity": true
+    }
+  ],
+  "audit": [
+    {
+      "action": "INSERT",
+      "resource_type": "contributors",
+      "actor_role": "member",
+      "metadata": {
+        "status": "pending"
+      }
+    },
+    {
+      "action": "UPDATE",
+      "resource_type": "contributors",
+      "actor_role": "admin",
+      "metadata": {
+        "status": "verified",
+        "previous_status": "pending"
+      }
+    },
+    {
+      "action": "INSERT",
+      "resource_type": "contributors",
+      "actor_role": "member",
+      "metadata": {
+        "status": "pending"
+      }
+    },
+    {
+      "action": "UPDATE",
+      "resource_type": "contributors",
+      "actor_role": "admin",
+      "metadata": {
+        "status": "verified",
+        "previous_status": "pending"
+      }
+    },
+    {
+      "action": "INSERT",
+      "resource_type": "contributors",
+      "actor_role": "member",
+      "metadata": {
+        "status": "pending"
+      }
+    },
+    {
+      "action": "INSERT",
+      "resource_type": "contributors",
+      "actor_role": "member",
+      "metadata": {
+        "status": "pending"
+      }
+    },
+    {
+      "action": "UPDATE",
+      "resource_type": "contributors",
+      "actor_role": "admin",
+      "metadata": {
+        "status": "suspended",
+        "previous_status": "pending"
+      }
+    },
+    {
+      "action": "INSERT",
+      "resource_type": "contributors",
+      "actor_role": "member",
+      "metadata": {
+        "status": "pending"
+      }
+    },
+    {
+      "action": "UPDATE",
+      "resource_type": "contributors",
+      "actor_role": "admin",
+      "metadata": {
+        "status": "revoked",
+        "previous_status": "pending"
+      }
+    },
+    {
+      "action": "INSERT",
+      "resource_type": "bhandaras",
+      "actor_role": "member",
+      "metadata": {
+        "status": "draft"
+      }
+    },
+    {
+      "action": "INSERT",
+      "resource_type": "bhandaras",
+      "actor_role": "member",
+      "metadata": {
+        "status": "draft"
+      }
+    },
+    {
+      "action": "INSERT",
+      "resource_type": "bhandaras",
+      "actor_role": "member",
+      "metadata": {
+        "status": "draft"
+      }
+    }
+  ]
+}

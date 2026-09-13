@@ -1,0 +1,275 @@
+{
+  "entryPoint": "161:21",
+  "screens": [
+    {
+      "id": "161:21",
+      "name": "Home / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:22",
+      "name": "Details / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:23",
+      "name": "Regular places / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:24",
+      "name": "Map / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:25",
+      "name": "Alerts / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:26",
+      "name": "Join / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:27",
+      "name": "About / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:28",
+      "name": "Contact / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:29",
+      "name": "Sign in / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:30",
+      "name": "Workspace / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:31",
+      "name": "Publish / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:32",
+      "name": "Regular service / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:33",
+      "name": "Moderation / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:34",
+      "name": "Privacy / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:35",
+      "name": "Guidelines / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:36",
+      "name": "Choose area / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:37",
+      "name": "Notification permission / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:38",
+      "name": "Alerts enabled / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:39",
+      "name": "Notifications blocked / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:40",
+      "name": "Report / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:41",
+      "name": "Report sent / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:42",
+      "name": "Share / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:43",
+      "name": "Copied / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:44",
+      "name": "Directions / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:45",
+      "name": "Review / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:46",
+      "name": "Published / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:47",
+      "name": "Draft saved / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:48",
+      "name": "Application pending / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:49",
+      "name": "Message sent / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:50",
+      "name": "Serving confirmed / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:51",
+      "name": "Serving ended / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:52",
+      "name": "No results / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:53",
+      "name": "Location denied / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:54",
+      "name": "Form error / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:55",
+      "name": "Menu / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:1581",
+      "name": "Campus results / NSUT East",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:1692",
+      "name": "Campus results / NSUT West",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:1803",
+      "name": "Campus results / DTU",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:1914",
+      "name": "Campus results / IGDTUW",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:2025",
+      "name": "Campus results / IIT Delhi",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:2136",
+      "name": "Campus results / IIIT Delhi",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:2247",
+      "name": "Time filter / Starting soon",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:2361",
+      "name": "Time filter / All nearby",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:2507",
+      "name": "Review regular service",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "178:810",
+      "name": "Responsive reference / 320 px",
+      "width": 320,
+      "height": 844
+    }
+  ]
+}

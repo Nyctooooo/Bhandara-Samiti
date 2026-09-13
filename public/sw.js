@@ -1,0 +1,3 @@
+/* No offline cache: stale serving information must never look live. */
+self.addEventListener('push',event=>{let data;try{data=event.data.json()}catch{return}if(typeof data.title!=='string')return;const url=typeof data.url==='string'&&/^\/(bhandaras\/meal-[a-f0-9-]+|alerts)$/.test(data.url)?data.url:'/alerts';event.waitUntil(self.registration.showNotification(data.title,{body:'Open Bhandara Samiti to check the latest details.',icon:'/icon.svg',data:{url},tag:url}));});
+self.addEventListener('notificationclick',event=>{event.notification.close();const url=new URL(event.notification.data?.url||'/alerts',self.location.origin);if(url.origin!==self.location.origin)return;event.waitUntil(clients.openWindow(url.href));});

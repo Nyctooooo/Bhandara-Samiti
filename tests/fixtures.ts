@@ -1,0 +1,30 @@
+import type { Listing, ListingInput } from "../src/lib/domain";
+export const listingInput: ListingInput = {
+  title: "Community lunch test",
+  description: "A free vegetarian lunch at the community hall.",
+  organizer: "Test Samiti",
+  venue: "Community Hall",
+  address: "1 Test Road, near the main gate",
+  locality: "Dwarka",
+  city: "New Delhi",
+  state: "Delhi",
+  postal_code: "110078",
+  latitude: 28.609,
+  longitude: 77.032,
+  campus: "nsut-main",
+  category: "bhandara",
+  starts_at: "2030-09-13T07:00:00Z",
+  ends_at: "2030-09-13T09:00:00Z",
+  recurring: false,
+  weekdays: [],
+  food: "Rice and dal",
+  access_info: "Free. Everyone is welcome.",
+};
+export const listing: Listing = {
+  ...listingInput,
+  id: "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  slug: "meal-aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+  confirmed_at: null,
+  serving_ended_at: null,
+  updated_at: "2030-09-13T07:00:00Z",
+};

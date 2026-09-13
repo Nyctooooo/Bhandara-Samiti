@@ -1,0 +1,18 @@
+[Unit]
+Description=Bhandara Samiti Node application
+After=network.target
+[Service]
+Type=simple
+User=bhandara
+WorkingDirectory=/srv/bhandara
+Environment=NODE_ENV=production
+EnvironmentFile=/etc/bhandara.env
+ExecStart=/usr/bin/node node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3000
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/srv/bhandara/.next
+[Install]
+WantedBy=multi-user.target

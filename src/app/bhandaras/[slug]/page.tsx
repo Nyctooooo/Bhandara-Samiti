@@ -1,0 +1,99 @@
+import Image from "next/image";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { getListing } from "@/lib/server/data";
+import { publicClient } from "@/lib/server/supabase";
+import { ListingDetails } from "@/components/listing-details";
+import { PageTitle, Unavailable } from "@/components/shell";
+import { ShareButton } from "@/components/tools";
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const { item } = await getListing(slug);
+  return item
+    ? {
+        title: item.title,
+        description: item.description.slice(0, 160),
+        alternates: { canonical: `/bhandaras/${slug}` },
+        openGraph: {
+          title: item.title,
+          description: item.description.slice(0, 160),
+          url: `/bhandaras/${slug}`,
+        },
+      }
+    : { title: "Listing unavailable", robots: { index: false } };
+}
+export default async function Detail({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const { item, unavailable } = await getListing(slug);
+  if (unavailable)
+    return (
+      <div className="section">
+        <Unavailable />
+      </div>
+    );
+  if (!item) notFound();
+  const images = await publicClient()
+    .from("public_images")
+    .select("id,alt")
+    .eq("bhandara_id", item.id)
+    .limit(5);
+  return (
+    <div className="section stack">
+      <Link className="text-link" href="/bhandaras">
+        ← Back to nearby food
+      </Link>
+      <PageTitle
+        eyebrow="A PLACE AT THE TABLE"
+        title="COME WHILE IT’S SERVING."
+      />
+      <div className="workspace-grid">
+        <div className="form-panel">
+          <ListingDetails item={item} />
+        </div>
+        <aside className="aside-card">
+          <Image src="/art/campus-pin.png" width={240} height={240} alt="" />
+          <h3>Know where to go.</h3>
+          <p>
+            {item.venue}
+            <br />
+            {item.address}
+          </p>
+          <a
+            className="btn"
+            href={`https://www.google.com/maps/dir/?api=1&destination=${item.latitude},${item.longitude}`}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Get directions ↗
+          </a>
+          <ShareButton title={item.title} />
+          <Link className="text-link" href={`/report?listing=${item.id}`}>
+            Report incorrect information
+          </Link>
+        </aside>
+      </div>
+      {images.data?.length ? (
+        <div className="media-grid">
+          {images.data.map((img) => (
+            <Image
+              key={img.id}
+              src={`/api/media/${img.id}`}
+              width={800}
+              height={600}
+              alt={img.alt}
+              unoptimized
+            />
+          ))}
+        </div>
+      ) : null}
+    </div>
+  );
+}

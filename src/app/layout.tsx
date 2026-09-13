@@ -1,0 +1,40 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import { Header, Footer } from "@/components/shell";
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  metadataBase: new URL(process.env.APP_ORIGIN || "http://localhost:3000"),
+  title: {
+    default: "Bhandara Samiti — Free food. Good people. Near you.",
+    template: "%s · Bhandara Samiti",
+  },
+  description:
+    "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+  icons: { icon: "/icon.svg" },
+  openGraph: {
+    title: "Bhandara Samiti",
+    description: "Free food. Good people. Near you.",
+    type: "website",
+    locale: "en_IN",
+  },
+};
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" data-scroll-behavior="smooth">
+      <body>
+        <a href="#main" className="skip" tabIndex={0}>
+          Skip to content
+        </a>
+        <div className="shell">
+          <Header />
+          <main id="main">{children}</main>
+          <Footer />
+        </div>
+      </body>
+    </html>
+  );
+}

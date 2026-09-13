@@ -1,0 +1,646 @@
+[
+  {
+    "profile": "1440px unthrottled",
+    "visibility": "visible",
+    "lcp": [
+      {
+        "startTime": 1664,
+        "size": 315844
+      }
+    ],
+    "cls": [],
+    "shifts": [],
+    "events": [
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 32,
+        "interactionId": 4768
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 32,
+        "interactionId": 4768
+      },
+      {
+        "duration": 32,
+        "interactionId": 0
+      },
+      {
+        "duration": 32,
+        "interactionId": 4768
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      }
+    ],
+    "supported": [
+      "element",
+      "event",
+      "first-input",
+      "interaction-contentful-paint",
+      "largest-contentful-paint",
+      "layout-shift",
+      "long-animation-frame",
+      "longtask",
+      "mark",
+      "measure",
+      "navigation",
+      "paint",
+      "resource",
+      "soft-navigation",
+      "visibility-state"
+    ],
+    "ttfb": 30.700000002980232,
+    "resources": [
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fhero-cutout.png&w=640&q=75",
+        "bytes": 73100
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/14fogg9l9f_ak.css",
+        "bytes": 6036
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+        "bytes": 2651
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+        "bytes": 7914
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+        "bytes": 71634
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+        "bytes": 4603
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+        "bytes": 5892
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/1of8d6q9g7re6.js",
+        "bytes": 7760
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+        "bytes": 45395
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+        "bytes": 776
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+        "bytes": 14408
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+        "bytes": 18912
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+        "bytes": 14512
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+        "bytes": 15188
+      },
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fserving-stack.png&w=384&q=75",
+        "bytes": 31652
+      },
+      {
+        "name": "https://localhost:3143/art/coffee.svg",
+        "bytes": 1187
+      },
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Falerts-cutout.png&w=384&q=75",
+        "bytes": 25704
+      },
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fcampus-pin.png&w=256&q=75",
+        "bytes": 13908
+      },
+      {
+        "name": "https://localhost:3143/bhandaras?_rsc=5CB68i4pnAekjehf",
+        "bytes": 465
+      },
+      {
+        "name": "https://localhost:3143/regular-places?_rsc=5CB68i4pnAekjehf",
+        "bytes": 469
+      },
+      {
+        "name": "https://localhost:3143/about?_rsc=5CB68i4pnAekjehf",
+        "bytes": 463
+      },
+      {
+        "name": "https://localhost:3143/alerts?_rsc=5CB68i4pnAekjehf",
+        "bytes": 464
+      },
+      {
+        "name": "https://localhost:3143/join?_rsc=5CB68i4pnAekjehf",
+        "bytes": 462
+      },
+      {
+        "name": "https://localhost:3143/?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1151
+      },
+      {
+        "name": "https://localhost:3143/bhandaras?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1189
+      },
+      {
+        "name": "https://localhost:3143/regular-places?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1164
+      },
+      {
+        "name": "https://localhost:3143/about?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1159
+      },
+      {
+        "name": "https://localhost:3143/alerts?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1180
+      },
+      {
+        "name": "https://localhost:3143/join?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1157
+      },
+      {
+        "name": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=5CB68i4pnAekjehf",
+        "bytes": 483
+      },
+      {
+        "name": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1204
+      },
+      {
+        "name": "https://localhost:3143/map?_rsc=5CB68i4pnAekjehf",
+        "bytes": 462
+      }
+    ],
+    "note": "Single cold local lab sample with unavailable backend. Event duration is not field INP."
+  },
+  {
+    "profile": "390px,150ms RTT,1.6Mbps,4x CPU",
+    "visibility": "visible",
+    "lcp": [
+      {
+        "startTime": 696,
+        "size": 39680
+      },
+      {
+        "startTime": 1164,
+        "size": 63986
+      }
+    ],
+    "cls": [
+      0.5343601895734598,
+      0.03888858052581352
+    ],
+    "shifts": [
+      {
+        "time": 1142.3999999985099,
+        "value": 0.5343601895734598,
+        "sources": [
+          {
+            "tag": "FOOTER",
+            "className": "footer",
+            "previous": {
+              "x": 0,
+              "y": 392.5,
+              "width": 390,
+              "height": 451.5,
+              "top": 392.5,
+              "right": 390,
+              "bottom": 844,
+              "left": 0
+            },
+            "current": {
+              "x": 0,
+              "y": 0,
+              "width": 0,
+              "height": 0,
+              "top": 0,
+              "right": 0,
+              "bottom": 0,
+              "left": 0
+            }
+          }
+        ]
+      },
+      {
+        "time": 1587.6999999955297,
+        "value": 0.03888858052581352,
+        "sources": [
+          {
+            "previous": {
+              "x": 23,
+              "y": 295,
+              "width": 343,
+              "height": 105,
+              "top": 295,
+              "right": 366,
+              "bottom": 400,
+              "left": 23
+            },
+            "current": {
+              "x": 24,
+              "y": 208.5,
+              "width": 342,
+              "height": 105,
+              "top": 208.5,
+              "right": 366,
+              "bottom": 313.5,
+              "left": 24
+            }
+          },
+          {
+            "previous": {
+              "x": 23,
+              "y": 148,
+              "width": 343,
+              "height": 105,
+              "top": 148,
+              "right": 366,
+              "bottom": 253,
+              "left": 23
+            },
+            "current": {
+              "x": 24,
+              "y": 135,
+              "width": 342,
+              "height": 105,
+              "top": 135,
+              "right": 366,
+              "bottom": 240,
+              "left": 24
+            }
+          },
+          {
+            "previous": {
+              "x": 0,
+              "y": 769,
+              "width": 390,
+              "height": 35,
+              "top": 769,
+              "right": 390,
+              "bottom": 804,
+              "left": 0
+            },
+            "current": {
+              "x": 0,
+              "y": 764,
+              "width": 390,
+              "height": 35,
+              "top": 764,
+              "right": 390,
+              "bottom": 799,
+              "left": 0
+            }
+          },
+          {
+            "previous": {
+              "x": 21.761686325073242,
+              "y": 422.48651123046875,
+              "width": 154.5592041015625,
+              "height": 49.110687255859375,
+              "top": 422.48651123046875,
+              "right": 176.32089042663574,
+              "bottom": 471.5971984863281,
+              "left": 21.761686325073242
+            },
+            "current": {
+              "x": 21.32590675354004,
+              "y": 417.50555419921875,
+              "width": 154.55918884277344,
+              "height": 49.11065673828125,
+              "top": 417.50555419921875,
+              "right": 175.88509559631348,
+              "bottom": 466.6162109375,
+              "left": 21.32590675354004
+            }
+          },
+          {
+            "previous": {
+              "x": 23.95692253112793,
+              "y": 447.57818603515625,
+              "width": 154.5592041015625,
+              "height": 49.11065673828125,
+              "top": 447.57818603515625,
+              "right": 178.51612663269043,
+              "bottom": 496.6888427734375,
+              "left": 23.95692253112793
+            },
+            "current": {
+              "x": 23.521142959594727,
+              "y": 442.5971984863281,
+              "width": 154.55918884277344,
+              "height": 49.110687255859375,
+              "top": 442.5971984863281,
+              "right": 178.08033180236816,
+              "bottom": 491.7078857421875,
+              "left": 23.521142959594727
+            }
+          }
+        ]
+      }
+    ],
+    "events": [
+      {
+        "duration": 64,
+        "interactionId": 0
+      },
+      {
+        "duration": 64,
+        "interactionId": 0
+      },
+      {
+        "duration": 64,
+        "interactionId": 0
+      },
+      {
+        "duration": 64,
+        "interactionId": 0
+      },
+      {
+        "duration": 64,
+        "interactionId": 0
+      },
+      {
+        "duration": 64,
+        "interactionId": 0
+      },
+      {
+        "duration": 64,
+        "interactionId": 0
+      },
+      {
+        "duration": 64,
+        "interactionId": 0
+      },
+      {
+        "duration": 64,
+        "interactionId": 0
+      },
+      {
+        "duration": 64,
+        "interactionId": 0
+      },
+      {
+        "duration": 64,
+        "interactionId": 4420
+      },
+      {
+        "duration": 64,
+        "interactionId": 0
+      },
+      {
+        "duration": 64,
+        "interactionId": 4420
+      },
+      {
+        "duration": 64,
+        "interactionId": 0
+      },
+      {
+        "duration": 64,
+        "interactionId": 4420
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 24,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      },
+      {
+        "duration": 16,
+        "interactionId": 0
+      }
+    ],
+    "supported": [
+      "element",
+      "event",
+      "first-input",
+      "interaction-contentful-paint",
+      "largest-contentful-paint",
+      "layout-shift",
+      "long-animation-frame",
+      "longtask",
+      "mark",
+      "measure",
+      "navigation",
+      "paint",
+      "resource",
+      "soft-navigation",
+      "visibility-state"
+    ],
+    "ttfb": 21.100000001490116,
+    "resources": [
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fhero-cutout.png&w=384&q=75",
+        "bytes": 35500
+      },
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fhero-cutout.png&w=640&q=75",
+        "bytes": 73100
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/14fogg9l9f_ak.css",
+        "bytes": 6036
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+        "bytes": 2651
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+        "bytes": 7914
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+        "bytes": 71634
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+        "bytes": 4603
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+        "bytes": 45395
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/1of8d6q9g7re6.js",
+        "bytes": 7760
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+        "bytes": 5892
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+        "bytes": 776
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+        "bytes": 14408
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+        "bytes": 18912
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+        "bytes": 15188
+      },
+      {
+        "name": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+        "bytes": 14512
+      },
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fcampus-pin.png&w=256&q=75",
+        "bytes": 13908
+      },
+      {
+        "name": "https://localhost:3143/?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1151
+      }
+    ],
+    "note": "Single cold local lab sample with unavailable backend. Event duration is not field INP."
+  }
+]

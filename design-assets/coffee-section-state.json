@@ -1,0 +1,148 @@
+{
+  "fileKey": "Kfnyilrq6O0z3turm2fHjk",
+  "placement": "Above the homepage footer",
+  "profileUrl": null,
+  "buttonStatus": "Awaiting the user's Buy Me a Coffee profile URL",
+  "screens": {
+    "desktop": [
+      {
+        "root": "161:2",
+        "section": "228:418",
+        "button": "228:424",
+        "width": 1440
+      },
+      {
+        "root": "175:280",
+        "section": "228:434",
+        "button": "228:440",
+        "width": 1440
+      },
+      {
+        "root": "175:403",
+        "section": "228:450",
+        "button": "228:456",
+        "width": 1440
+      },
+      {
+        "root": "175:526",
+        "section": "228:466",
+        "button": "228:472",
+        "width": 1440
+      },
+      {
+        "root": "175:649",
+        "section": "228:482",
+        "button": "228:488",
+        "width": 1440
+      },
+      {
+        "root": "175:772",
+        "section": "228:498",
+        "button": "228:504",
+        "width": 1440
+      },
+      {
+        "root": "175:895",
+        "section": "228:514",
+        "button": "228:520",
+        "width": 1440
+      },
+      {
+        "root": "175:1018",
+        "section": "228:530",
+        "button": "228:536",
+        "width": 1440
+      },
+      {
+        "root": "175:1144",
+        "section": "228:546",
+        "button": "228:552",
+        "width": 1440
+      }
+    ],
+    "mobile": [
+      {
+        "root": "161:21",
+        "section": "228:970",
+        "button": "228:976",
+        "width": 390
+      },
+      {
+        "root": "175:1581",
+        "section": "228:986",
+        "button": "228:992",
+        "width": 390
+      },
+      {
+        "root": "175:1692",
+        "section": "228:1002",
+        "button": "228:1008",
+        "width": 390
+      },
+      {
+        "root": "175:1803",
+        "section": "228:1018",
+        "button": "228:1024",
+        "width": 390
+      },
+      {
+        "root": "175:1914",
+        "section": "228:1034",
+        "button": "228:1040",
+        "width": 390
+      },
+      {
+        "root": "175:2025",
+        "section": "228:1050",
+        "button": "228:1056",
+        "width": 390
+      },
+      {
+        "root": "175:2136",
+        "section": "228:1066",
+        "button": "228:1072",
+        "width": 390
+      },
+      {
+        "root": "175:2247",
+        "section": "228:1082",
+        "button": "228:1088",
+        "width": 390
+      },
+      {
+        "root": "175:2361",
+        "section": "228:1098",
+        "button": "228:1104",
+        "width": 390
+      },
+      {
+        "root": "178:810",
+        "section": "228:1114",
+        "button": "228:1120",
+        "width": 320
+      }
+    ],
+    "tablet": [
+      {
+        "root": "161:56",
+        "section": "228:1198",
+        "button": "228:1204",
+        "width": 834
+      }
+    ]
+  },
+  "validation": {
+    "desktop": {
+      "overflow": [],
+      "clipped": []
+    },
+    "mobile": {
+      "overflow": [],
+      "clipped": []
+    },
+    "tablet": {
+      "overflow": [],
+      "clipped": []
+    }
+  }
+}

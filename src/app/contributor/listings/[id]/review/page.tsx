@@ -1,0 +1,72 @@
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { requireMember } from "@/lib/server/guards";
+import { uuid, type PrivateListing } from "@/lib/domain";
+import { PageTitle, Unavailable } from "@/components/shell";
+import { ListingDetails } from "@/components/listing-details";
+import { MediaManager } from "@/components/media";
+import { CommandButton } from "@/components/forms";
+export default async function ReviewDraft({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  if (!uuid.safeParse(id).success) notFound();
+  const who = await requireMember();
+  if (!who.access?.contributor) redirect("/contributor");
+  const { data, error } = await who.db
+    .from("bhandaras")
+    .select("*")
+    .eq("id", id)
+    .eq("contributor_id", who.user.id)
+    .maybeSingle();
+  if (error) return <Unavailable />;
+  if (!data) notFound();
+  const item = data as PrivateListing;
+  if (!["draft", "changes_requested"].includes(item.status))
+    redirect(`/contributor/listings/${id}`);
+  const images = await who.db
+    .from("bhandara_images")
+    .select("id,alt")
+    .eq("bhandara_id", id)
+    .limit(5);
+  return (
+    <div className="stack">
+      <PageTitle
+        eyebrow="FINAL CHECK / YOUR SAVED DRAFT"
+        title="READY FOR THE TABLE?"
+      />
+      <p className="notice info">
+        Review the saved details below. Nothing becomes public until an admin
+        approves it.
+      </p>
+      <div className="form-panel">
+        <ListingDetails item={item} />
+      </div>
+      <div className="form-panel">
+        {images.error ? (
+          <Unavailable />
+        ) : (
+          <MediaManager
+            listingId={id}
+            images={images.data ?? []}
+            editable={false}
+          />
+        )}
+      </div>
+      <div className="row">
+        <Link className="btn outline" href={`/contributor/listings/${id}`}>
+          ← Back to editing
+        </Link>
+        <CommandButton
+          body={{ action: "submit", id, version: item.version }}
+          redirectTo={`/contributor/listings/${id}`}
+          className="btn"
+        >
+          Submit for review →
+        </CommandButton>
+      </div>
+    </div>
+  );
+}

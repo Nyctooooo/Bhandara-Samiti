@@ -1,0 +1,638 @@
+{
+  "fileKey": "Kfnyilrq6O0z3turm2fHjk",
+  "updated": "2026-09-13",
+  "status": "Final Figma UI/UX design",
+  "budgetBrief": "USD 50,000 for UI/UX design",
+  "entryPoints": {
+    "desktop": "161:2",
+    "mobile": "161:21",
+    "tablet": "161:56",
+    "handoff": "183:23"
+  },
+  "pages": [
+    {
+      "id": "160:2",
+      "name": "01 / FINAL — Desktop"
+    },
+    {
+      "id": "160:3",
+      "name": "02 / FINAL — Mobile"
+    },
+    {
+      "id": "160:4",
+      "name": "03 / FINAL — Tablet"
+    },
+    {
+      "id": "4:3",
+      "name": "04 / Foundations"
+    },
+    {
+      "id": "4:4",
+      "name": "05 / Buttons"
+    },
+    {
+      "id": "4:5",
+      "name": "06 / Status & tickets"
+    },
+    {
+      "id": "4:6",
+      "name": "07 / Fields"
+    },
+    {
+      "id": "4:7",
+      "name": "08 / FINAL — Handoff"
+    }
+  ],
+  "desktop": [
+    {
+      "id": "161:2",
+      "name": "Home / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:3",
+      "name": "Details / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:4",
+      "name": "Regular places / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:5",
+      "name": "Map / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:6",
+      "name": "Alerts / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:7",
+      "name": "Join / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:8",
+      "name": "About / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:9",
+      "name": "Contact / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:10",
+      "name": "Sign in / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:11",
+      "name": "Workspace / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:12",
+      "name": "Publish / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:13",
+      "name": "Regular service / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:14",
+      "name": "Moderation / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:15",
+      "name": "Privacy / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "161:16",
+      "name": "Guidelines / desktop",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:2",
+      "name": "DIALOG / Choose area",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:3",
+      "name": "DIALOG / Notification permission",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:4",
+      "name": "DIALOG / Alerts enabled",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:5",
+      "name": "DIALOG / Notifications blocked",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:6",
+      "name": "DIALOG / Report",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:7",
+      "name": "DIALOG / Report sent",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:8",
+      "name": "DIALOG / Share",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:9",
+      "name": "DIALOG / Copied",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:10",
+      "name": "DIALOG / Directions",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:11",
+      "name": "DIALOG / Review",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:12",
+      "name": "DIALOG / Published",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:13",
+      "name": "DIALOG / Draft saved",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:14",
+      "name": "DIALOG / Application pending",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:15",
+      "name": "DIALOG / Message sent",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:16",
+      "name": "DIALOG / Serving confirmed",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:17",
+      "name": "DIALOG / Serving ended",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:18",
+      "name": "DIALOG / No results",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:19",
+      "name": "DIALOG / Location denied",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "162:20",
+      "name": "DIALOG / Form error",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "175:280",
+      "name": "Campus results / NSUT East",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "175:403",
+      "name": "Campus results / NSUT West",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "175:526",
+      "name": "Campus results / DTU",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "175:649",
+      "name": "Campus results / IGDTUW",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "175:772",
+      "name": "Campus results / IIT Delhi",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "175:895",
+      "name": "Campus results / IIIT Delhi",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "175:1018",
+      "name": "Time filter / Starting soon",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "175:1144",
+      "name": "Time filter / All nearby",
+      "width": 1440,
+      "height": 1000
+    },
+    {
+      "id": "175:1302",
+      "name": "DIALOG / Review regular service",
+      "width": 1440,
+      "height": 1000
+    }
+  ],
+  "mobile": [
+    {
+      "id": "161:21",
+      "name": "Home / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:22",
+      "name": "Details / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:23",
+      "name": "Regular places / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:24",
+      "name": "Map / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:25",
+      "name": "Alerts / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:26",
+      "name": "Join / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:27",
+      "name": "About / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:28",
+      "name": "Contact / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:29",
+      "name": "Sign in / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:30",
+      "name": "Workspace / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:31",
+      "name": "Publish / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:32",
+      "name": "Regular service / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:33",
+      "name": "Moderation / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:34",
+      "name": "Privacy / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:35",
+      "name": "Guidelines / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:36",
+      "name": "Choose area / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:37",
+      "name": "Notification permission / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:38",
+      "name": "Alerts enabled / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:39",
+      "name": "Notifications blocked / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:40",
+      "name": "Report / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:41",
+      "name": "Report sent / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:42",
+      "name": "Share / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:43",
+      "name": "Copied / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:44",
+      "name": "Directions / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:45",
+      "name": "Review / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:46",
+      "name": "Published / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:47",
+      "name": "Draft saved / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:48",
+      "name": "Application pending / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:49",
+      "name": "Message sent / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:50",
+      "name": "Serving confirmed / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:51",
+      "name": "Serving ended / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:52",
+      "name": "No results / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:53",
+      "name": "Location denied / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:54",
+      "name": "Form error / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "161:55",
+      "name": "Menu / mobile",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:1581",
+      "name": "Campus results / NSUT East",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:1692",
+      "name": "Campus results / NSUT West",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:1803",
+      "name": "Campus results / DTU",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:1914",
+      "name": "Campus results / IGDTUW",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:2025",
+      "name": "Campus results / IIT Delhi",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:2136",
+      "name": "Campus results / IIIT Delhi",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:2247",
+      "name": "Time filter / Starting soon",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:2361",
+      "name": "Time filter / All nearby",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "175:2507",
+      "name": "Review regular service",
+      "width": 390,
+      "height": 844
+    },
+    {
+      "id": "178:810",
+      "name": "Responsive reference / 320 px",
+      "width": 320,
+      "height": 844
+    }
+  ],
+  "tablet": [
+    {
+      "id": "161:56",
+      "name": "Home / tablet"
+    },
+    {
+      "id": "161:57",
+      "name": "Details / tablet"
+    },
+    {
+      "id": "161:58",
+      "name": "Alerts / tablet"
+    },
+    {
+      "id": "161:59",
+      "name": "Publish / tablet"
+    },
+    {
+      "id": "161:60",
+      "name": "Map / tablet"
+    }
+  ],
+  "validation": {
+    "desktop": {
+      "bad": [],
+      "overflow": [],
+      "clipped": [],
+      "empty": [],
+      "actionReferences": 660
+    },
+    "mobile": {
+      "bad": [],
+      "overflow": [],
+      "clipped": [],
+      "empty": [],
+      "actionReferences": 576
+    },
+    "tablet": {
+      "overflow": [],
+      "clipped": [],
+      "stickers": [
+        {
+          "id": "164:56",
+          "fits": true
+        }
+      ]
+    }
+  },
+  "artwork": [
+    "hero-cutout.png",
+    "alerts-cutout.png",
+    "serving-stack.png",
+    "campus-pin.png"
+  ],
+  "limitations": [
+    "Figma design and prototype, not a deployed website.",
+    "Event, location and map content are examples.",
+    "Live authentication, notifications, clipboard, forms, publishing and moderation require implementation.",
+    "Motion keyframes verified through readback; exported video playback not checked."
+  ]
+}
