@@ -22,6 +22,7 @@ const schema = z.discriminatedUnion("action", [
     payload: listingSchema,
     id: uuid.optional(),
     version: z.number().int().positive().optional(),
+    request_id: uuid.optional(),
   }),
   z.strictObject({
     action: z.literal("submit"),
@@ -134,6 +135,7 @@ export async function POST(request: Request) {
           payload: input.payload,
           listing_id: input.id ?? null,
           expected_version: input.version ?? null,
+          request_id: input.request_id ?? null,
         });
         break;
       case "submit":

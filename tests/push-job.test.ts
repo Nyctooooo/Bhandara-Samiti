@@ -66,6 +66,20 @@ it("delivers only allowed subscriptions and acknowledges the job", async () => {
     success: true,
   });
 });
+it("does not mark jobs delivered when every send fails", async () => {
+  mock.send.mockRejectedValue({ statusCode: 503 });
+  await POST(
+    new Request("http://localhost/api/jobs/notifications", {
+      method: "POST",
+      headers: { Authorization: "Bearer test-only-secret" },
+    }),
+  );
+  expect(mock.send).toHaveBeenCalledTimes(1);
+  expect(mock.rpc).toHaveBeenCalledWith("finish_push_job", {
+    job_id: "job",
+    success: false,
+  });
+});
 it("expires gone subscriptions instead of retrying forever", async () => {
   mock.send.mockRejectedValue({ statusCode: 410 });
   await POST(
@@ -79,6 +93,6 @@ it("expires gone subscriptions instead of retrying forever", async () => {
   });
   expect(mock.rpc).toHaveBeenCalledWith("finish_push_job", {
     job_id: "job",
-    success: true,
+    success: false,
   });
 });

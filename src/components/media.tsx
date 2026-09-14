@@ -35,6 +35,7 @@ export function MediaManager({
                   try {
                     const r = await fetch(`/api/media/${img.id}`, {
                       method: "DELETE",
+                      signal: AbortSignal.timeout(15000),
                     });
                     if (!r.ok) throw new Error("Could not remove this photo.");
                     setMessage("Photo removed.");
@@ -68,6 +69,7 @@ export function MediaManager({
               const response = await fetch("/api/media", {
                 method: "POST",
                 body: data,
+                signal: AbortSignal.timeout(30000),
               });
               const r = await response.json();
               if (!response.ok) throw new Error(r.error);
