@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 const mocks = vi.hoisted(() => ({
   identity: vi.fn(),
   rate: vi.fn(),
@@ -16,7 +16,11 @@ vi.mock("../src/lib/server/security", async () => {
   return { ...actual, rateLimit: mocks.rate };
 });
 import { POST } from "../src/app/api/command/route";
-import { jsonBody } from "../src/lib/server/security";
+import {
+  HttpError,
+  ipKey,
+  jsonBody,
+} from "../src/lib/server/security";
 const request = (data: unknown, origin = "http://localhost:3000") =>
   new Request("http://localhost:3000/api/command", {
     method: "POST",
@@ -28,6 +32,62 @@ beforeEach(() => {
   mocks.rate.mockResolvedValue(undefined);
   mocks.rpc.mockResolvedValue({ data: null, error: null });
 });
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
+
+const ipRequest = (headers: Record<string, string> = {}) =>
+  new Request("http://localhost:3000/api/auth", { headers });
+
+describe("Trusted proxy client IP", () => {
+  beforeEach(() => {
+    vi.stubEnv("NODE_ENV", "production");
+  });
+
+  it("accepts the Vercel-controlled client IP header", () => {
+    vi.stubEnv("TRUSTED_PROXY", "vercel");
+    expect(
+      ipKey(ipRequest({ "x-vercel-forwarded-for": "203.0.113.10" })),
+    ).toBe("203.0.113.10");
+  });
+
+  it("fails closed when the Vercel header is missing", () => {
+    vi.stubEnv("TRUSTED_PROXY", "vercel");
+    expect(() => ipKey(ipRequest())).toThrowError(
+      new HttpError(503, "Request verification is unavailable."),
+    );
+  });
+
+  it("fails closed for unsupported or unconfigured proxies", () => {
+    for (const proxy of [undefined, "unknown"]) {
+      if (proxy === undefined) delete process.env.TRUSTED_PROXY;
+      else vi.stubEnv("TRUSTED_PROXY", proxy);
+      expect(() => ipKey(ipRequest())).toThrowError(
+        new HttpError(503, "Request verification is unavailable."),
+      );
+    }
+  });
+
+  it("preserves Cloudflare and nginx client IP headers", () => {
+    vi.stubEnv("TRUSTED_PROXY", "cloudflare");
+    expect(
+      ipKey(ipRequest({ "cf-connecting-ip": "203.0.113.11" })),
+    ).toBe("203.0.113.11");
+
+    vi.stubEnv("TRUSTED_PROXY", "nginx");
+    expect(ipKey(ipRequest({ "x-real-ip": "203.0.113.12" }))).toBe(
+      "203.0.113.12",
+    );
+  });
+});
+
+describe("Local client IP", () => {
+  it("uses the local key outside production", () => {
+    vi.stubEnv("NODE_ENV", "test");
+    expect(ipKey(ipRequest())).toBe("local");
+  });
+});
+
 describe("Server transport authorization", () => {
   it("denies anonymous commands before any DB write", async () => {
     mocks.identity.mockResolvedValue(null);
