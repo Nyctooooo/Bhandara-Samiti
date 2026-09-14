@@ -28,6 +28,7 @@ export async function post(url: string, body: unknown): Promise<ApiResult> {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
+    signal: AbortSignal.timeout(10000),
   });
   let result: ApiResult;
   try {
@@ -216,6 +217,7 @@ export function ApiForm({
     [errors, setErrors] = useState<Record<string, string>>({}),
     [token, setToken] = useState(""),
     [captchaVersion, setCaptchaVersion] = useState(0);
+  const requestId = useRef<string | null>(null);
   const router = useRouter();
   return (
     <form
@@ -237,6 +239,11 @@ export function ApiForm({
               ...(nested ? { payload: values } : values),
               ...extra,
               ...(confirmation ? { confirmed } : {}),
+              ...(action === "save"
+                ? {
+                    request_id: (requestId.current ??= crypto.randomUUID()),
+                  }
+                : {}),
             };
         try {
           const result = await post(url, body);

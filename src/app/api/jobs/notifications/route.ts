@@ -15,7 +15,8 @@ export async function POST(request: Request) {
     if (!timingSafeEqual(expected, supplied))
       throw new HttpError(401, "Unauthorized.");
     const db = serviceClient();
-    await db.rpc("maintenance");
+    const maintenance = await db.rpc("maintenance");
+    if (maintenance.error) throw new HttpError(503, "Queue maintenance failed.");
     if (
       !process.env.VAPID_PRIVATE_KEY ||
       !process.env.NEXT_PUBLIC_VAPID_PUBLIC_KEY ||
@@ -40,7 +41,8 @@ export async function POST(request: Request) {
     for (let offset = 0; offset < jobs.length; offset += 5) {
       const outcomes = await Promise.allSettled(
         jobs.slice(offset, offset + 5).map(async (job) => {
-          let success = true;
+          let sent = 0;
+          let failed = false;
           await Promise.all(
             job.subscriptions.slice(0, 5).map(async (raw) => {
               const parsed = pushSchema.safeParse(raw);
@@ -54,6 +56,7 @@ export async function POST(request: Request) {
                   }),
                   { TTL: 1800, timeout: 5000 },
                 );
+                sent++;
               } catch (e) {
                 const status = (e as { statusCode?: number }).statusCode;
                 if (status === 404 || status === 410) {
@@ -61,11 +64,12 @@ export async function POST(request: Request) {
                     endpoint: parsed.data.endpoint,
                   });
                 } else {
-                  success = false;
+                  failed = true;
                 }
               }
             }),
           );
+          const success = sent > 0 && !failed;
           const saved = await db.rpc("finish_push_job", {
             job_id: job.id,
             success,

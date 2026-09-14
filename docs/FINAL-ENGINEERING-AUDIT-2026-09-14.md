@@ -2,6 +2,34 @@
 
 Audit date: 14 September 2026. Scope: the local working tree, production build, browser fixtures, all seven SQL migrations, and read-only hosted Supabase checks. Evidence: [final-audit-evidence](final-audit-evidence/). This supersedes earlier readiness conclusions where the live configuration has changed. No production accounts, passwords, listings or database schema were changed during this audit. Existing unrelated working-tree changes were preserved. No Docker or redesign was used.
 
+## Final release-hardening pass
+
+This pass remained on `copilot-final-production` and did not apply database
+migrations or change hosted data. CI push triggers now target `main` while
+pull-request checks remain enabled. Client mutations, media operations and
+service-role Supabase calls have bounded deadlines. Push jobs now require at
+least one successful provider send before being marked delivered, and the
+regression suite covers failed delivery. A forward-only migration,
+`202609140001_release_hardening.sql`, adds authenticated write quotas,
+nonblank/phone constraints, owner-scoped Bhandara create idempotency and the
+recurring first-service-date boundary. It is **NOT APPLIED** to hosted data.
+
+Local verification for this pass: typecheck PASS, lint PASS, unit tests PASS
+(124 tests), production build PASS, Edge Playwright E2E PASS (7 tests), and
+dependency audit PASS with zero moderate-or-higher advisories at audit time.
+The full Playwright browser matrix is **NOT VERIFIED** because Chromium,
+Firefox and WebKit binaries are unavailable in this environment. The E2E default is
+`http://localhost:3000`; an external raw `E2E_BASE_URL` is supported, but this
+repository does not define the previously observed `3100` application to `3143`
+TLS-proxy process. That mapping remains **NOT VERIFIED** here.
+
+Hosted migration equivalence, provider authentication limits, real OTP/SMTP,
+storage isolation, notification delivery, contributor-to-public publication,
+production proxy configuration and live browser/device acceptance remain
+**REQUIRES HOSTED ACCEPTANCE**. The safe next step is a read-only schema
+comparison against the hosted project, followed by a reviewed baseline plan;
+do not run the migration runner until that plan is approved.
+
 ## 1. Executive summary
 
 The application has substantial engineering behind its distinctive interface: server-enforced administrator authorization, mandatory MFA checks, private media, transactional moderation and automated policy tests. It is substantially more complete than a visual prototype.

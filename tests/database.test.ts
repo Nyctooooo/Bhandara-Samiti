@@ -1,4 +1,5 @@
 import { PGlite } from "@electric-sql/pglite";
+import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { beforeAll, afterAll, describe, it, expect } from "vitest";
 import { listingInput } from "./fixtures";
@@ -45,8 +46,8 @@ async function draft(user = A, payload = listingInput) {
   const r = await as<{ id: string }>(
     "authenticated",
     user,
-    "select public.save_bhandara($1::jsonb) id",
-    [JSON.stringify(payload)],
+    "select public.save_bhandara($1::jsonb,null,null,$2::uuid) id",
+    [JSON.stringify(payload), randomUUID()],
   );
   return r[0].id;
 }
@@ -63,6 +64,7 @@ beforeAll(async () => {
     "202609130005_admin_sessions.sql",
     "202609130006_session_integrity.sql",
     "202609140007_admin_password.sql",
+    "202609140008_release_hardening.sql",
   ])
     await db.exec(readFileSync(`supabase/migrations/${file}`, "utf8"));
   await db.query("insert into auth.users values($1),($2),($3),($4)", [
@@ -301,6 +303,148 @@ describe("Database grants, RLS and atomic workflow", () => {
       ),
     ).toHaveLength(0);
   });
+  it("prevents duplicate creates while allowing separate request ids", async () => {
+    const requestId = randomUUID();
+    const payload = JSON.stringify(listingInput);
+    const first = await as<{ id: string }>(
+      "authenticated",
+      A,
+      "select public.save_bhandara($1::jsonb,null,null,$2::uuid) id",
+      [payload, requestId],
+    );
+    const retry = await as<{ id: string }>(
+      "authenticated",
+      A,
+      "select public.save_bhandara($1::jsonb,null,null,$2::uuid) id",
+      [payload, requestId],
+    );
+    const separate = await as<{ id: string }>(
+      "authenticated",
+      A,
+      "select public.save_bhandara($1::jsonb,null,null,$2::uuid) id",
+      [payload, randomUUID()],
+    );
+    expect(retry[0].id).toBe(first[0].id);
+    expect(separate[0].id).not.toBe(first[0].id);
+    expect(
+      await as(
+        "authenticated",
+        A,
+        "select id from public.bhandaras where id in ($1,$2)",
+        [first[0].id, separate[0].id],
+      ),
+    ).toHaveLength(2);
+  });
+  it("coalesces concurrent creates and rolls back failed reservations", async () => {
+    const requestId = randomUUID();
+    const payload = JSON.stringify(listingInput);
+    const [first, second] = await Promise.all([
+      as<{ id: string }>(
+        "authenticated",
+        A,
+        "select public.save_bhandara($1::jsonb,null,null,$2::uuid) id",
+        [payload, requestId],
+      ),
+      as<{ id: string }>(
+        "authenticated",
+        A,
+        "select public.save_bhandara($1::jsonb,null,null,$2::uuid) id",
+        [payload, requestId],
+      ),
+    ]);
+    expect(first[0].id).toBe(second[0].id);
+    const created = await db.query<{ count: string }>(
+      "select count(*)::text count from public.bhandaras where id=$1",
+      [first[0].id],
+    );
+    expect(created.rows[0].count).toBe("1");
+    const reservation = await db.query<{ listing_id: string | null }>(
+      "select listing_id from private.command_idempotency where user_id=$1 and request_id=$2",
+      [A, requestId],
+    );
+    expect(reservation.rows).toHaveLength(1);
+    expect(reservation.rows[0].listing_id).toBe(first[0].id);
+
+    const failedRequestId = randomUUID();
+    await expect(
+      as("authenticated", A, "select public.save_bhandara($1::jsonb,null,null,$2::uuid)", [
+        JSON.stringify({ ...listingInput, title: "     " }),
+        failedRequestId,
+      ]),
+    ).rejects.toThrow();
+    const rolledBackReservation = await db.query(
+      "select listing_id from private.command_idempotency where user_id=$1 and request_id=$2",
+      [A, failedRequestId],
+    );
+    expect(rolledBackReservation.rows).toHaveLength(0);
+    const recovered = await as<{ id: string }>(
+      "authenticated",
+      A,
+      "select public.save_bhandara($1::jsonb,null,null,$2::uuid) id",
+      [payload, failedRequestId],
+    );
+    const failedReservation = await db.query<{ listing_id: string | null }>(
+      "select listing_id from private.command_idempotency where user_id=$1 and request_id=$2",
+      [A, failedRequestId],
+    );
+    expect(recovered[0].id).toBe(failedReservation.rows[0].listing_id);
+    expect(failedReservation.rows[0].listing_id).not.toBeNull();
+  });
+  it("enforces hardening validation and the new RPC signature", async () => {
+    await expect(
+      as("authenticated", A, "select public.save_bhandara($1::jsonb)", [
+        JSON.stringify(listingInput),
+      ]),
+    ).rejects.toThrow();
+    await expect(
+      as("authenticated", A, "select public.apply_contributor($1::jsonb)", [
+        JSON.stringify({
+          organization: "   ",
+          motivation: "A valid motivation that is long enough.",
+          phone: "-------",
+        }),
+      ]),
+    ).rejects.toThrow();
+    await expect(
+      as("authenticated", A, "select public.save_bhandara($1::jsonb,null,null,$2::uuid)", [
+        JSON.stringify({ ...listingInput, title: "     " }),
+        randomUUID(),
+      ]),
+    ).rejects.toThrow();
+  });
+  it("does not return a recurring listing before its first service date", async () => {
+    const id = await draft(A, {
+      ...listingInput,
+      starts_at: "2030-09-13T07:00:00Z",
+      ends_at: "2030-09-13T09:00:00Z",
+      recurring: true,
+      weekdays: [5],
+    });
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
+    await as(
+      "authenticated",
+      ADMIN,
+      "select public.moderate_bhandara($1,2,'approved','','')",
+      [id],
+      "aal2",
+    );
+    expect(
+      await as(
+        "anon",
+        null,
+        "select id from public.search_bhandaras(on_date=>'2029-09-14') where id=$1",
+        [id],
+      ),
+    ).toHaveLength(0);
+    expect(
+      await as(
+        "anon",
+        null,
+        "select id from public.search_bhandaras(on_date=>'2030-09-20') where id=$1",
+        [id],
+      ),
+    ).toHaveLength(1);
+  });
   it("denies forged privileged fields at SQL boundary", async () => {
     for (const key of [
       "status",
@@ -316,7 +460,7 @@ describe("Database grants, RLS and atomic workflow", () => {
   it("denies editing another contributor’s listing", async () => {
     const id = await draft();
     await expect(
-      as("authenticated", B, "select public.save_bhandara($1::jsonb,$2,1)", [
+      as("authenticated", B, "select public.save_bhandara($1::jsonb,$2,1,NULL::uuid)", [
         JSON.stringify(listingInput),
         id,
       ]),
@@ -327,7 +471,7 @@ describe("Database grants, RLS and atomic workflow", () => {
     await as(
       "authenticated",
       A,
-      "select public.save_bhandara($1::jsonb,$2,1)",
+      "select public.save_bhandara($1::jsonb,$2,1,NULL::uuid)",
       [
         JSON.stringify({ ...listingInput, title: "Updated community lunch" }),
         id,
@@ -338,7 +482,7 @@ describe("Database grants, RLS and atomic workflow", () => {
     ).rejects.toThrow();
     await as("authenticated", A, "select public.submit_bhandara($1,2)", [id]);
     await expect(
-      as("authenticated", A, "select public.save_bhandara($1::jsonb,$2,3)", [
+      as("authenticated", A, "select public.save_bhandara($1::jsonb,$2,3,NULL::uuid)", [
         JSON.stringify(listingInput),
         id,
       ]),
