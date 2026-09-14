@@ -42,7 +42,9 @@ export default async function Review({
       ) : section === "contributors" ? (
         <div className="workspace-grid">
           <div className="form-panel stack">
-            <span className="status">{data.status}</span>
+            <span className="status" data-status={data.status}>
+              {data.status}
+            </span>
             <h2>{data.organization}</h2>
             <p className="mono">{data.code}</p>
             <p className="whitespace-pre-line">{data.motivation}</p>
@@ -81,7 +83,9 @@ export default async function Review({
       ) : (
         <div className="workspace-grid">
           <div className="form-panel stack">
-            <span className="status">{data.status}</span>
+            <span className="status" data-status={data.status}>
+              {data.status}
+            </span>
             <h2>{data.subject || data.reason}</h2>
             <p className="whitespace-pre-line break-words">
               {data.message || data.details}
@@ -137,7 +141,9 @@ async function ListingReview({ item }: { item: PrivateListing }) {
     <>
       <div className="workspace-grid">
         <div className="form-panel stack">
-          <span className="status">Review status: {item.status}</span>
+          <span className="status" data-status={item.status}>
+            Review status: {item.status}
+          </span>
           <ListingDetails item={item} />
           <Link
             href={`/admin/contributors/${item.contributor_id}`}
@@ -146,6 +152,7 @@ async function ListingReview({ item }: { item: PrivateListing }) {
             Review contributor →
           </Link>
           <div className="media-grid">
+            {images.error && <Unavailable>Listing photos could not load. Retry before making a moderation decision.</Unavailable>}
             {images.data?.map((img) => (
               <Image
                 key={img.id}

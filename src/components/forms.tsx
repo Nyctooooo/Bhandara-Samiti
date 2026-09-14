@@ -20,6 +20,7 @@ type ApiResult = {
   fields?: Record<string, string>;
   id?: string;
   factorId?: string;
+  qrCode?: string;
   secret?: string;
 };
 export async function post(url: string, body: unknown): Promise<ApiResult> {
@@ -60,15 +61,27 @@ export function Captcha({
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [ready, setReady] = useState(false);
+  const [verificationError, setVerificationError] = useState("");
   const key = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
   useEffect(() => {
     if (!ready || !ref.current || !window.turnstile || !key) return;
     const id = window.turnstile.render(ref.current, {
       sitekey: key,
       action,
-      callback: onToken,
-      "expired-callback": () => onToken(""),
-      "error-callback": () => onToken(""),
+      callback: (token: string) => {
+        setVerificationError("");
+        onToken(token);
+      },
+      "expired-callback": () => {
+        onToken("");
+        setVerificationError("Verification expired. Complete the check again.");
+      },
+      "error-callback": () => {
+        onToken("");
+        setVerificationError(
+          "Verification could not load. Check your connection or reload to try again.",
+        );
+      },
       size: "flexible",
     });
     return () => window.turnstile?.remove(id);
@@ -79,8 +92,19 @@ export function Captcha({
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
         nonce={nonce}
         onReady={() => setReady(true)}
+        onError={() => {
+          onToken("");
+          setVerificationError(
+            "Verification could not load. Check your connection or reload to try again.",
+          );
+        }}
       />
       <div ref={ref} />
+      {verificationError && (
+        <p className="notice error" role="status">
+          {verificationError}
+        </p>
+      )}
     </>
   ) : (
     <p className="notice info">

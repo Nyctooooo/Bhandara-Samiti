@@ -1,0 +1,5480 @@
+{
+  "base": "https://localhost:3143",
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    414,
+    430,
+    600,
+    767,
+    768,
+    769,
+    820,
+    1023,
+    1024,
+    1025,
+    1280,
+    1440,
+    1920
+  ],
+  "runs": [
+    {
+      "name": "chromium",
+      "routes": [
+        {
+          "route": "/",
+          "status": 200,
+          "headers": {
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "connection": "keep-alive",
+            "content-encoding": "gzip",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MjAwYjM1MzEtMzQzNS00MmEzLWJiN2UtMWE4YjQ4YWMzOTMz' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "content-type": "text/html; charset=utf-8",
+            "date": "Mon, 14 Sep 2026 11:19:48 GMT",
+            "keep-alive": "timeout=5",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "transfer-encoding": "chunked",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "x-content-type-options": "nosniff"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Bhandara Samiti — Free food. Good people. Near you.",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 2,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 0,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 170.3999999910593,
+                "load": 936.5,
+                "bytes": 9337
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/image?url=%2Fart%2Fhero-cutout.png&w=640&q=75",
+                "bytes": 73100,
+                "duration": 81.09999999403954
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 6289,
+                "duration": 52.20000000298023
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 7914,
+                "duration": 56.5
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 2651,
+                "duration": 61.099999994039536
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 45395,
+                "duration": 65.19999998807907
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 71634,
+                "duration": 70.8999999910593
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 4603,
+                "duration": 63.599999994039536
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 776,
+                "duration": 71.59999999403954
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 7872,
+                "duration": 73.09999999403954
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+                "bytes": 5892,
+                "duration": 73.59999999403954
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+                "bytes": 14408,
+                "duration": 4.5999999940395355
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+                "bytes": 15188,
+                "duration": 4.699999988079071
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+                "bytes": 18912,
+                "duration": 5.299999997019768
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+                "bytes": 14512,
+                "duration": 5.0999999940395355
+              }
+            ]
+          },
+          "landscape": {
+            "width": 844,
+            "height": 390,
+            "overflow": false
+          },
+          "motion": "off"
+        },
+        {
+          "route": "/bhandaras",
+          "status": 200,
+          "headers": {
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "connection": "keep-alive",
+            "content-encoding": "gzip",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-M2Y0ZTNhMGMtODQ0NS00OWQ5LTkwYjQtMTFmZWRjNjZmNTE1' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "content-type": "text/html; charset=utf-8",
+            "date": "Mon, 14 Sep 2026 11:19:51 GMT",
+            "keep-alive": "timeout=5",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "transfer-encoding": "chunked",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "x-content-type-options": "nosniff"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Find food · Bhandara Samiti",
+            "canonical": "http://localhost:3000/bhandaras",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 0,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 396,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 33.1000000089407,
+                "load": 203.90000000596046,
+                "bytes": 6980
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 459,
+                "duration": 8.099999994039536
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 471,
+                "duration": 8.100000008940697
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 465,
+                "duration": 8
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 465,
+                "duration": 8
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 464,
+                "duration": 16.200000002980232
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1151,
+                "duration": 22.099999994039536
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1188,
+                "duration": 21.700000002980232
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1163,
+                "duration": 21.80000001192093
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1161,
+                "duration": 16
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1178,
+                "duration": 10.199999988079071
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1154,
+                "duration": 9.900000005960464
+              },
+              {
+                "url": "https://localhost:3143/_next/image?url=%2Fart%2Fcampus-pin.png&w=256&q=75",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 485,
+                "duration": 4.899999991059303
+              },
+              {
+                "url": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1202,
+                "duration": 6.700000002980232
+              },
+              {
+                "url": "https://localhost:3143/map?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 464,
+                "duration": 8.400000005960464
+              }
+            ]
+          }
+        },
+        {
+          "route": "/map",
+          "status": 200,
+          "headers": {
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "connection": "keep-alive",
+            "content-encoding": "gzip",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-ZjZlNzUzYzMtZWE4Mi00YmFjLWFhY2ItOGQ2OGEwNTNiODMx' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "content-type": "text/html; charset=utf-8",
+            "date": "Mon, 14 Sep 2026 11:19:52 GMT",
+            "keep-alive": "timeout=5",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "transfer-encoding": "chunked",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "x-content-type-options": "nosniff"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Nearby map · Bhandara Samiti",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 1,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 368,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 14.300000011920929,
+                "load": 247.1000000089407,
+                "bytes": 6289
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 459,
+                "duration": 7.899999991059303
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 467,
+                "duration": 7.799999997019768
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 471,
+                "duration": 7.699999988079071
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 465,
+                "duration": 7.700000002980232
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 465,
+                "duration": 14.600000008940697
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 464,
+                "duration": 14.599999994039536
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1149,
+                "duration": 23.799999997019768
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1188,
+                "duration": 24
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1164,
+                "duration": 11.400000005960464
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1159,
+                "duration": 12.5
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1178,
+                "duration": 9.399999991059303
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1157,
+                "duration": 9.199999988079071
+              }
+            ]
+          }
+        },
+        {
+          "route": "/contact",
+          "status": 200,
+          "headers": {
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "connection": "keep-alive",
+            "content-encoding": "gzip",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MzFkYTQ0M2EtODBhYi00ZDgyLWJhOWQtYzc3NzkwMGEzOTYx' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "content-type": "text/html; charset=utf-8",
+            "date": "Mon, 14 Sep 2026 11:19:54 GMT",
+            "keep-alive": "timeout=5",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "transfer-encoding": "chunked",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "x-content-type-options": "nosniff"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Contact · Bhandara Samiti",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 1,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 44,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 14.100000008940697,
+                "load": 44,
+                "bytes": 4856
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19qlo3ug-jf5r.js",
+                "bytes": 3923,
+                "duration": 4
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+                "bytes": 0,
+                "duration": 10.099999994039536
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 459,
+                "duration": 10.399999991059303
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 471,
+                "duration": 10.400000005960464
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 467,
+                "duration": 10.400000005960464
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 465,
+                "duration": 10.400000005960464
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 465,
+                "duration": 12.599999994039536
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 464,
+                "duration": 12.5
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1150,
+                "duration": 13
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1188,
+                "duration": 13
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1165,
+                "duration": 15.299999997019768
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1158,
+                "duration": 15
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1178,
+                "duration": 14.300000011920929
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1156,
+                "duration": 14.299999997019768
+              }
+            ]
+          }
+        },
+        {
+          "route": "/admin/login",
+          "status": 200,
+          "headers": {
+            "cache-control": "private, no-store",
+            "connection": "keep-alive",
+            "content-encoding": "gzip",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-YmYxN2U1YjEtYTgyYy00NjZhLTk3MWEtODU3ZDY4OTQzODFm' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "content-type": "text/html; charset=utf-8",
+            "date": "Mon, 14 Sep 2026 11:19:55 GMT",
+            "keep-alive": "timeout=5",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "transfer-encoding": "chunked",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "x-content-type-options": "nosniff",
+            "x-robots-tag": "noindex, nofollow"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Nycto’s command center · Bhandara Samiti",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 1,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 72,
+              "cls": 0.03538356481481481,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 21.100000008940697,
+                "load": 52.70000000298023,
+                "bytes": 5228
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/image?url=%2Fadmin-art%2Fadmin-hero.webp&w=640&q=75",
+                "bytes": 59164,
+                "duration": 5.700000002980232
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/15qu6vncdd7qo.css",
+                "bytes": 7683,
+                "duration": 5.700000002980232
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2h696l4uw7mkd.js",
+                "bytes": 9588,
+                "duration": 5.5999999940395355
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+                "bytes": 0,
+                "duration": 0.800000011920929
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=PnHBPLeGHW2QbvP1",
+                "bytes": 459,
+                "duration": 8.400000005960464
+              },
+              {
+                "url": "https://localhost:3143/auth/sign-in?next=/contributor&_rsc=PnHBPLeGHW2QbvP1",
+                "bytes": 488,
+                "duration": 8.399999991059303
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=WbcXL7ssmybYGXWz",
+                "bytes": 1150,
+                "duration": 8
+              },
+              {
+                "url": "https://localhost:3143/auth/sign-in?next=/contributor&_rsc=WbcXL7ssmybYGXWz",
+                "bytes": 1217,
+                "duration": 7.700000002980232
+              },
+              {
+                "url": "https://localhost:3143/auth/sign-in?_rsc=PnHBPLeGHW2QbvP1",
+                "bytes": 470,
+                "duration": 4.5
+              }
+            ]
+          }
+        },
+        {
+          "route": "/dev/set-admin-password",
+          "status": 404,
+          "headers": {
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "connection": "keep-alive",
+            "content-encoding": "gzip",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NDU4ZDUxNWQtZjhkMS00ZTQ0LTljMGYtZTlhMTY4OGIzMWU0' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "content-type": "text/html; charset=utf-8",
+            "date": "Mon, 14 Sep 2026 11:19:56 GMT",
+            "keep-alive": "timeout=5",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "transfer-encoding": "chunked",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "x-content-type-options": "nosniff"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Bhandara Samiti — Free food. Good people. Near you.",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 1,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 40,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 11.299999997019768,
+                "load": 35.099999994039536,
+                "bytes": 3942
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 459,
+                "duration": 8.900000005960464
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 467,
+                "duration": 8.900000005960464
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 471,
+                "duration": 9.400000005960464
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 465,
+                "duration": 9.5
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 465,
+                "duration": 6.4000000059604645
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 464,
+                "duration": 6.100000008940697
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1151,
+                "duration": 11.5
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1188,
+                "duration": 11.400000005960464
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1164,
+                "duration": 16.299999997019768
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1157,
+                "duration": 16.200000002980232
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1179,
+                "duration": 10.599999994039536
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1156,
+                "duration": 10.400000005960464
+              }
+            ]
+          }
+        }
+      ],
+      "errors": [
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=tXyZJ52UQVBCVsD3",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=tXyZJ52UQVBCVsD3",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=tXyZJ52UQVBCVsD3",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=2NO4vZBk2I5Lh_s7",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=2NO4vZBk2I5Lh_s7",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=LdGG56o8Fg0_5vN4",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/bhandaras?_rsc=LdGG56o8Fg0_5vN4",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/regular-places?_rsc=LdGG56o8Fg0_5vN4",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/about?_rsc=LdGG56o8Fg0_5vN4",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=LdGG56o8Fg0_5vN4",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=LdGG56o8Fg0_5vN4",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=LdGG56o8Fg0_5vN4",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/map?_rsc=2NO4vZBk2I5Lh_s7",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=GwwRtTerPLiEJR6D",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=GwwRtTerPLiEJR6D",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=d4Wif2ZBQ3Psxrbk",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/bhandaras?_rsc=d4Wif2ZBQ3Psxrbk",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/regular-places?_rsc=d4Wif2ZBQ3Psxrbk",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/about?_rsc=d4Wif2ZBQ3Psxrbk",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=d4Wif2ZBQ3Psxrbk",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=d4Wif2ZBQ3Psxrbk",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+          "message": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "console",
+          "url": "https://localhost:3143/contact",
+          "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=h2vb-LAkAGynSY5z",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=h2vb-LAkAGynSY5z",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=h2vb-LAkAGynSY5z",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=mTa8tpfUvA8h8GpF",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/bhandaras?_rsc=mTa8tpfUvA8h8GpF",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/regular-places?_rsc=mTa8tpfUvA8h8GpF",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/about?_rsc=mTa8tpfUvA8h8GpF",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=mTa8tpfUvA8h8GpF",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=mTa8tpfUvA8h8GpF",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+          "message": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "console",
+          "url": "https://localhost:3143/admin/login",
+          "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=WbcXL7ssmybYGXWz",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/auth/sign-in?next=/contributor&_rsc=WbcXL7ssmybYGXWz",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "console",
+          "url": "https://localhost:3143/dev/set-admin-password",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=OXEfaXsCQr9qpu4a",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/bhandaras?_rsc=OXEfaXsCQr9qpu4a",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/regular-places?_rsc=OXEfaXsCQr9qpu4a",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=OXEfaXsCQr9qpu4a",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=OXEfaXsCQr9qpu4a",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=242tnRB5_IlegzMX",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/bhandaras?_rsc=242tnRB5_IlegzMX",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/regular-places?_rsc=242tnRB5_IlegzMX",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/about?_rsc=242tnRB5_IlegzMX",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=242tnRB5_IlegzMX",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=242tnRB5_IlegzMX",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+          "message": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "console",
+          "url": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+          "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "started": "2026-09-14T11:19:48.597Z",
+      "guards": [
+        {
+          "route": "/alerts",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/alerts"
+        },
+        {
+          "route": "/contributor",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/contributor"
+        },
+        {
+          "route": "/contributor/new",
+          "status": null,
+          "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor"
+        },
+        {
+          "route": "/contributor/profile",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/contributor/profile"
+        },
+        {
+          "route": "/contributor/apply",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/contributor/apply"
+        },
+        {
+          "route": "/contributor/listings/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/contributor/listings/11111111-1111-4111-8111-111111111111"
+        },
+        {
+          "route": "/admin",
+          "status": null,
+          "finalUrl": "https://localhost:3143/admin"
+        },
+        {
+          "route": "/admin/bhandaras",
+          "status": null,
+          "finalUrl": "https://localhost:3143/admin/bhandaras"
+        },
+        {
+          "route": "/admin/contributors",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/admin/contributors"
+        },
+        {
+          "route": "/admin/reports",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/admin/reports"
+        },
+        {
+          "route": "/admin/messages",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/admin/messages"
+        },
+        {
+          "route": "/admin/audit",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/admin/audit"
+        },
+        {
+          "route": "/admin/settings",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/admin/settings"
+        },
+        {
+          "route": "/auth/mfa",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/auth/mfa"
+        }
+      ]
+    },
+    {
+      "name": "edge",
+      "routes": [
+        {
+          "route": "/",
+          "status": 200,
+          "headers": {
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "connection": "keep-alive",
+            "content-encoding": "gzip",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-ZGRiODg1NzctNjIxNS00ODk3LWE5YmMtYTE5ZjE3NmEzNDA3' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "content-type": "text/html; charset=utf-8",
+            "date": "Mon, 14 Sep 2026 11:19:58 GMT",
+            "keep-alive": "timeout=5",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "transfer-encoding": "chunked",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "x-content-type-options": "nosniff"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Bhandara Samiti — Free food. Good people. Near you.",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 2,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 464,
+              "cls": 0.00003960905349794239,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 11.099999994039536,
+                "load": 242.90000000596046,
+                "bytes": 9329
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/image?url=%2Fart%2Fhero-cutout.png&w=640&q=75",
+                "bytes": 73100,
+                "duration": 30.299999997019768
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 6289,
+                "duration": 31.200000002980232
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 2651,
+                "duration": 30.5
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 7914,
+                "duration": 30.899999991059303
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 71634,
+                "duration": 37.3999999910593
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 45395,
+                "duration": 38.8999999910593
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 4603,
+                "duration": 34.79999999701977
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+                "bytes": 5892,
+                "duration": 35.1000000089407
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 7872,
+                "duration": 35.6000000089407
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 776,
+                "duration": 37
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+                "bytes": 18912,
+                "duration": 22
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+                "bytes": 14408,
+                "duration": 22.200000002980232
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+                "bytes": 15188,
+                "duration": 22.599999994039536
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+                "bytes": 14512,
+                "duration": 22.799999997019768
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=5CB68i4pnAekjehf",
+                "bytes": 467,
+                "duration": 15
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=5CB68i4pnAekjehf",
+                "bytes": 471,
+                "duration": 14.900000005960464
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=5CB68i4pnAekjehf",
+                "bytes": 465,
+                "duration": 15
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=5CB68i4pnAekjehf",
+                "bytes": 465,
+                "duration": 15
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=5CB68i4pnAekjehf",
+                "bytes": 464,
+                "duration": 13.5
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=tXyZJ52UQVBCVsD3",
+                "bytes": 1148,
+                "duration": 13.200000002980232
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=tXyZJ52UQVBCVsD3",
+                "bytes": 1187,
+                "duration": 12.700000002980232
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=tXyZJ52UQVBCVsD3",
+                "bytes": 1163,
+                "duration": 12.5
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=tXyZJ52UQVBCVsD3",
+                "bytes": 1160,
+                "duration": 12.099999994039536
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=tXyZJ52UQVBCVsD3",
+                "bytes": 1178,
+                "duration": 11.599999994039536
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=tXyZJ52UQVBCVsD3",
+                "bytes": 1156,
+                "duration": 11.299999997019768
+              },
+              {
+                "url": "https://localhost:3143/icon.svg",
+                "bytes": 519,
+                "duration": 14.200000002980232
+              },
+              {
+                "url": "https://localhost:3143/_next/image?url=%2Fart%2Falerts-cutout.png&w=384&q=75",
+                "bytes": 25704,
+                "duration": 7
+              },
+              {
+                "url": "https://localhost:3143/_next/image?url=%2Fart%2Fserving-stack.png&w=384&q=75",
+                "bytes": 31652,
+                "duration": 7.799999997019768
+              },
+              {
+                "url": "https://localhost:3143/_next/image?url=%2Fart%2Fcampus-pin.png&w=256&q=75",
+                "bytes": 13908,
+                "duration": 8.599999994039536
+              }
+            ]
+          },
+          "landscape": {
+            "width": 844,
+            "height": 390,
+            "overflow": false
+          },
+          "motion": "off"
+        },
+        {
+          "route": "/bhandaras",
+          "status": 200,
+          "headers": {
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "connection": "keep-alive",
+            "content-encoding": "gzip",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MzhjOGZkM2QtN2U3MS00ZWE3LWE3MjEtYjgwYWExYmRkYmZl' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "content-type": "text/html; charset=utf-8",
+            "date": "Mon, 14 Sep 2026 11:20:00 GMT",
+            "keep-alive": "timeout=5",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "transfer-encoding": "chunked",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "x-content-type-options": "nosniff"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Find food · Bhandara Samiti",
+            "canonical": "http://localhost:3000/bhandaras",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 0,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 2324,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 30.299999997019768,
+                "load": 2154.8999999910593,
+                "bytes": 6980
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 459,
+                "duration": 17.799999997019768
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 471,
+                "duration": 18.5
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 465,
+                "duration": 18.5
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 465,
+                "duration": 18.900000005960464
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 464,
+                "duration": 12.599999994039536
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1151,
+                "duration": 11.899999991059303
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1187,
+                "duration": 11.700000002980232
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1163,
+                "duration": 11.5
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1157,
+                "duration": 13.400000005960464
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1177,
+                "duration": 12.900000005960464
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1156,
+                "duration": 12.599999994039536
+              },
+              {
+                "url": "https://localhost:3143/_next/image?url=%2Fart%2Fcampus-pin.png&w=256&q=75",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/icon.svg",
+                "bytes": 519,
+                "duration": 5.5999999940395355
+              },
+              {
+                "url": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 485,
+                "duration": 6.899999991059303
+              },
+              {
+                "url": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1205,
+                "duration": 5.600000008940697
+              },
+              {
+                "url": "https://localhost:3143/map?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 464,
+                "duration": 4.0999999940395355
+              }
+            ]
+          }
+        },
+        {
+          "route": "/map",
+          "status": 200,
+          "headers": {
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "connection": "keep-alive",
+            "content-encoding": "gzip",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NGMxMDBjNmEtY2Y4Ny00YTFiLWJjNmQtNmYwNzc0ZWVmOWU3' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "content-type": "text/html; charset=utf-8",
+            "date": "Mon, 14 Sep 2026 11:20:04 GMT",
+            "keep-alive": "timeout=5",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "transfer-encoding": "chunked",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "x-content-type-options": "nosniff"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Nearby map · Bhandara Samiti",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 1,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 348,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 13.100000008940697,
+                "load": 287.8999999910593,
+                "bytes": 6288
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 459,
+                "duration": 29.5
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 467,
+                "duration": 29.5
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 471,
+                "duration": 29.700000002980232
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 465,
+                "duration": 29.900000005960464
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 465,
+                "duration": 24.799999997019768
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 464,
+                "duration": 24.5
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1150,
+                "duration": 25.30000001192093
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1189,
+                "duration": 25.400000005960464
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1163,
+                "duration": 16.899999991059303
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1158,
+                "duration": 16.5
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1178,
+                "duration": 15.599999994039536
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1154,
+                "duration": 15.200000002980232
+              },
+              {
+                "url": "https://localhost:3143/icon.svg",
+                "bytes": 519,
+                "duration": 3.6000000089406967
+              }
+            ]
+          }
+        },
+        {
+          "route": "/contact",
+          "status": 200,
+          "headers": {
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "connection": "keep-alive",
+            "content-encoding": "gzip",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-MDg5NGFmYzItZWYxNy00NWEwLWExZTEtOThkMzNjOGYwZDI5' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "content-type": "text/html; charset=utf-8",
+            "date": "Mon, 14 Sep 2026 11:20:05 GMT",
+            "keep-alive": "timeout=5",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "transfer-encoding": "chunked",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "x-content-type-options": "nosniff"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Contact · Bhandara Samiti",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 1,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 92,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 6.299999997019768,
+                "load": 28.19999998807907,
+                "bytes": 4855
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19qlo3ug-jf5r.js",
+                "bytes": 3923,
+                "duration": 4.700000002980232
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+                "bytes": 0,
+                "duration": 3046.9000000059605
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 459,
+                "duration": 16.099999994039536
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 467,
+                "duration": 16.299999997019768
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 471,
+                "duration": 16.5
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 465,
+                "duration": 16.900000005960464
+              },
+              {
+                "url": "https://localhost:3143/icon.svg",
+                "bytes": 519,
+                "duration": 7.9000000059604645
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 465,
+                "duration": 18.5
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 464,
+                "duration": 18.599999994039536
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1151,
+                "duration": 27.5
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1188,
+                "duration": 27.599999994039536
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1164,
+                "duration": 14.400000005960464
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1158,
+                "duration": 24.400000005960464
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1178,
+                "duration": 18.399999991059303
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1157,
+                "duration": 18.099999994039536
+              }
+            ]
+          }
+        },
+        {
+          "route": "/admin/login",
+          "status": 200,
+          "headers": {
+            "cache-control": "private, no-store",
+            "connection": "keep-alive",
+            "content-encoding": "gzip",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-OTU4Njc5YzktODgzNi00NjllLWEwZWEtMmRhMDQwM2ZjNTI3' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "content-type": "text/html; charset=utf-8",
+            "date": "Mon, 14 Sep 2026 11:20:09 GMT",
+            "keep-alive": "timeout=5",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "transfer-encoding": "chunked",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "x-content-type-options": "nosniff",
+            "x-robots-tag": "noindex, nofollow"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Nycto’s command center · Bhandara Samiti",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 1,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 100,
+              "cls": 0.03538356481481481,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 22.900000005960464,
+                "load": 56.5,
+                "bytes": 5227
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/image?url=%2Fadmin-art%2Fadmin-hero.webp&w=640&q=75",
+                "bytes": 59164,
+                "duration": 5.200000002980232
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/15qu6vncdd7qo.css",
+                "bytes": 7683,
+                "duration": 5.399999991059303
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2h696l4uw7mkd.js",
+                "bytes": 9588,
+                "duration": 6.9000000059604645
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+                "bytes": 0,
+                "duration": 1.9000000059604645
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/icon.svg",
+                "bytes": 519,
+                "duration": 3.9000000059604645
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=PnHBPLeGHW2QbvP1",
+                "bytes": 459,
+                "duration": 8.200000002980232
+              },
+              {
+                "url": "https://localhost:3143/auth/sign-in?next=/contributor&_rsc=PnHBPLeGHW2QbvP1",
+                "bytes": 488,
+                "duration": 8.200000002980232
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=WbcXL7ssmybYGXWz",
+                "bytes": 1150,
+                "duration": 6.5999999940395355
+              },
+              {
+                "url": "https://localhost:3143/auth/sign-in?next=/contributor&_rsc=WbcXL7ssmybYGXWz",
+                "bytes": 1216,
+                "duration": 6.5999999940395355
+              },
+              {
+                "url": "https://localhost:3143/auth/sign-in?_rsc=PnHBPLeGHW2QbvP1",
+                "bytes": 470,
+                "duration": 5
+              }
+            ]
+          }
+        },
+        {
+          "route": "/dev/set-admin-password",
+          "status": 404,
+          "headers": {
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "connection": "keep-alive",
+            "content-encoding": "gzip",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-YzM2MGNlOTItYzhhNC00M2U0LTkwOTYtMTg5YTE2NjE4NDc5' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "content-type": "text/html; charset=utf-8",
+            "date": "Mon, 14 Sep 2026 11:20:10 GMT",
+            "keep-alive": "timeout=5",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "transfer-encoding": "chunked",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "x-content-type-options": "nosniff"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Bhandara Samiti — Free food. Good people. Near you.",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 1,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 36,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 6.100000008940697,
+                "load": 26.19999998807907,
+                "bytes": 3936
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/icon.svg",
+                "bytes": 519,
+                "duration": 3.699999988079071
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 459,
+                "duration": 11.400000005960464
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 467,
+                "duration": 11.5
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 471,
+                "duration": 11.5
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 465,
+                "duration": 11.599999994039536
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 465,
+                "duration": 8.299999997019768
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 464,
+                "duration": 8.100000008940697
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1189,
+                "duration": 7.799999997019768
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1151,
+                "duration": 7.5
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1165,
+                "duration": 16.799999997019768
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1159,
+                "duration": 16.900000005960464
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1178,
+                "duration": 16.799999997019768
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1155,
+                "duration": 16.599999994039536
+              }
+            ]
+          }
+        }
+      ],
+      "errors": [
+        {
+          "type": "network",
+          "url": "https://localhost:3143/bhandaras?_rsc=5CB68i4pnAekjehf",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=tXyZJ52UQVBCVsD3",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/bhandaras?_rsc=tXyZJ52UQVBCVsD3",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=tXyZJ52UQVBCVsD3",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=tXyZJ52UQVBCVsD3",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/contact?_rsc=5CB68i4pnAekjehf",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/privacy?_rsc=5CB68i4pnAekjehf",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/terms?_rsc=5CB68i4pnAekjehf",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/guidelines?_rsc=5CB68i4pnAekjehf",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=2NO4vZBk2I5Lh_s7",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/regular-places?_rsc=2NO4vZBk2I5Lh_s7",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/about?_rsc=2NO4vZBk2I5Lh_s7",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=2NO4vZBk2I5Lh_s7",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=LdGG56o8Fg0_5vN4",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=GwwRtTerPLiEJR6D",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/bhandaras?_rsc=GwwRtTerPLiEJR6D",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/regular-places?_rsc=GwwRtTerPLiEJR6D",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/about?_rsc=GwwRtTerPLiEJR6D",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=GwwRtTerPLiEJR6D",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=GwwRtTerPLiEJR6D",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=d4Wif2ZBQ3Psxrbk",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/bhandaras?_rsc=d4Wif2ZBQ3Psxrbk",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=h2vb-LAkAGynSY5z",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/bhandaras?_rsc=h2vb-LAkAGynSY5z",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/regular-places?_rsc=h2vb-LAkAGynSY5z",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/about?_rsc=h2vb-LAkAGynSY5z",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=h2vb-LAkAGynSY5z",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=h2vb-LAkAGynSY5z",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=mTa8tpfUvA8h8GpF",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/bhandaras?_rsc=mTa8tpfUvA8h8GpF",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/regular-places?_rsc=mTa8tpfUvA8h8GpF",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/about?_rsc=mTa8tpfUvA8h8GpF",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=mTa8tpfUvA8h8GpF",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=mTa8tpfUvA8h8GpF",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+          "message": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "console",
+          "url": "https://localhost:3143/contact",
+          "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "network",
+          "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+          "message": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "console",
+          "url": "https://localhost:3143/admin/login",
+          "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/auth/sign-in?_rsc=PnHBPLeGHW2QbvP1",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "console",
+          "url": "https://localhost:3143/dev/set-admin-password",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/regular-places?_rsc=242tnRB5_IlegzMX",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/about?_rsc=242tnRB5_IlegzMX",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/alerts?_rsc=242tnRB5_IlegzMX",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/join?_rsc=242tnRB5_IlegzMX",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/about?_rsc=JF0E-R0oFR3BR0MY",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=BbRYdXEoPaxkRJR3",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/bhandaras?_rsc=pATyVa2jDId7fxkB",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/?_rsc=pATyVa2jDId7fxkB",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/regular-places?_rsc=pATyVa2jDId7fxkB",
+          "message": "net::ERR_ABORTED"
+        },
+        {
+          "type": "network",
+          "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+          "message": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "console",
+          "url": "https://localhost:3143/admin/login",
+          "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "network",
+          "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+          "message": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "console",
+          "url": "https://localhost:3143/admin/login",
+          "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "network",
+          "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+          "message": "net::ERR_NETWORK_ACCESS_DENIED"
+        },
+        {
+          "type": "console",
+          "url": "https://localhost:3143/admin/login",
+          "message": "Failed to load resource: net::ERR_NETWORK_ACCESS_DENIED"
+        }
+      ],
+      "started": "2026-09-14T11:19:58.507Z",
+      "guards": [
+        {
+          "route": "/alerts",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/alerts"
+        },
+        {
+          "route": "/contributor",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/contributor"
+        },
+        {
+          "route": "/contributor/new",
+          "status": null,
+          "finalUrl": "https://localhost:3143/contributor/new"
+        },
+        {
+          "route": "/contributor/profile",
+          "status": null,
+          "finalUrl": "https://localhost:3143/contributor/profile"
+        },
+        {
+          "route": "/contributor/apply",
+          "status": null,
+          "finalUrl": "https://localhost:3143/contributor/apply"
+        },
+        {
+          "route": "/contributor/listings/11111111-1111-4111-8111-111111111111",
+          "status": null,
+          "finalUrl": "https://localhost:3143/contributor/listings/11111111-1111-4111-8111-111111111111"
+        },
+        {
+          "route": "/admin",
+          "status": null,
+          "finalUrl": "https://localhost:3143/admin/login"
+        },
+        {
+          "route": "/admin/bhandaras",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/admin/bhandaras"
+        },
+        {
+          "route": "/admin/contributors",
+          "status": null,
+          "finalUrl": "https://localhost:3143/admin/contributors"
+        },
+        {
+          "route": "/admin/reports",
+          "status": null,
+          "finalUrl": "https://localhost:3143/admin/login"
+        },
+        {
+          "route": "/admin/messages",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/admin/messages"
+        },
+        {
+          "route": "/admin/audit",
+          "status": null,
+          "finalUrl": "https://localhost:3143/admin/login"
+        },
+        {
+          "route": "/admin/settings",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/admin/settings"
+        },
+        {
+          "route": "/auth/mfa",
+          "status": null,
+          "finalUrl": "https://localhost:3143/auth/mfa"
+        }
+      ]
+    },
+    {
+      "name": "webkit",
+      "routes": [
+        {
+          "route": "/",
+          "status": 200,
+          "headers": {
+            "x-content-type-options": "nosniff",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-OTY1MTBlYzMtOThkYy00N2ExLWFhZWUtMWUwMzg5Mjk3MmU1' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "content-type": "text/html; charset=utf-8",
+            "content-encoding": "gzip",
+            "date": "Mon, 14 Sep 2026 11:20:13 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Bhandara Samiti — Free food. Good people. Near you.",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 2,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 1668,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 7,
+                "load": 1527,
+                "bytes": 9331
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/image?url=%2Fart%2Fhero-cutout.png&w=640&q=75",
+                "bytes": 73100,
+                "duration": 449
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 6289,
+                "duration": 450
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 2651,
+                "duration": 448
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 7914,
+                "duration": 447
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 71634,
+                "duration": 453
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 4603,
+                "duration": 234
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 7872,
+                "duration": 236
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+                "bytes": 5892,
+                "duration": 236
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 45395,
+                "duration": 237
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 776,
+                "duration": 235
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
+                "bytes": 14408,
+                "duration": 2
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+                "bytes": 14512,
+                "duration": 3
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/anton-latin-400-normal.2c_xnsc2yf3c2.woff2",
+                "bytes": 18912,
+                "duration": 3
+              },
+              {
+                "url": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
+                "bytes": 15188,
+                "duration": 2
+              },
+              {
+                "url": "https://localhost:3143/_next/image?url=%2Fart%2Fcampus-pin.png&w=256&q=75",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=5CB68i4pnAekjehf",
+                "bytes": 467,
+                "duration": 5
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=5CB68i4pnAekjehf",
+                "bytes": 471,
+                "duration": 5
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=5CB68i4pnAekjehf",
+                "bytes": 465,
+                "duration": 218
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=5CB68i4pnAekjehf",
+                "bytes": 465,
+                "duration": 217
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=5CB68i4pnAekjehf",
+                "bytes": 464,
+                "duration": 5
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=tXyZJ52UQVBCVsD3",
+                "bytes": 1151,
+                "duration": 5
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=tXyZJ52UQVBCVsD3",
+                "bytes": 1188,
+                "duration": 5
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=tXyZJ52UQVBCVsD3",
+                "bytes": 1165,
+                "duration": 5
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=tXyZJ52UQVBCVsD3",
+                "bytes": 1159,
+                "duration": 7
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=tXyZJ52UQVBCVsD3",
+                "bytes": 1179,
+                "duration": 9
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=tXyZJ52UQVBCVsD3",
+                "bytes": 1156,
+                "duration": 4
+              }
+            ]
+          },
+          "landscape": {
+            "width": 844,
+            "height": 390,
+            "overflow": false
+          },
+          "motion": "off"
+        },
+        {
+          "route": "/bhandaras",
+          "status": 200,
+          "headers": {
+            "x-content-type-options": "nosniff",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-NGI5ZTM0YmUtNTE5Ny00NTZkLWFkNTItYzUzMjIwNTMzYWU4' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "content-type": "text/html; charset=utf-8",
+            "content-encoding": "gzip",
+            "date": "Mon, 14 Sep 2026 11:20:17 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Find food · Bhandara Samiti",
+            "canonical": "http://localhost:3000/bhandaras",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 0,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 621,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 24,
+                "load": 603,
+                "bytes": 6982
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/image?url=%2Fart%2Fcampus-pin.png&w=256&q=75",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 459,
+                "duration": 3
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 471,
+                "duration": 13
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 465,
+                "duration": 14
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 465,
+                "duration": 14
+              },
+              {
+                "url": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 485,
+                "duration": 3
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 464,
+                "duration": 7
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?when=now&page=1&radius=3&_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1241,
+                "duration": 9
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?when=soon&page=1&radius=3&_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1241,
+                "duration": 9
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?when=all&page=1&radius=3&_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1240,
+                "duration": 4
+              },
+              {
+                "url": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1204,
+                "duration": 7
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1151,
+                "duration": 8
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1164,
+                "duration": 8
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1158,
+                "duration": 7
+              },
+              {
+                "url": "https://localhost:3143/map?_rsc=2NO4vZBk2I5Lh_s7",
+                "bytes": 464,
+                "duration": 12
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1179,
+                "duration": 13
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=LdGG56o8Fg0_5vN4",
+                "bytes": 1157,
+                "duration": 13
+              }
+            ]
+          }
+        },
+        {
+          "route": "/map",
+          "status": 200,
+          "headers": {
+            "x-content-type-options": "nosniff",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-ZDM3YzlhZjctODQ2Ny00ZTJkLWIzYWYtN2FhMjQ1NzkzZjY1' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "content-type": "text/html; charset=utf-8",
+            "content-encoding": "gzip",
+            "date": "Mon, 14 Sep 2026 11:20:21 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Nearby map · Bhandara Samiti",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 1,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 588,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 5,
+                "load": 525,
+                "bytes": 6291
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 459,
+                "duration": 3
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 467,
+                "duration": 8
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 471,
+                "duration": 9
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 465,
+                "duration": 9
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?when=all&page=1&radius=3&_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 488,
+                "duration": 3
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 465,
+                "duration": 12
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=GwwRtTerPLiEJR6D",
+                "bytes": 464,
+                "duration": 11
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1149,
+                "duration": 12
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?when=all&page=1&radius=3&_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1241,
+                "duration": 6
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1187,
+                "duration": 18
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1163,
+                "duration": 17
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1160,
+                "duration": 17
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1178,
+                "duration": 3
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=d4Wif2ZBQ3Psxrbk",
+                "bytes": 1156,
+                "duration": 3
+              }
+            ]
+          }
+        },
+        {
+          "route": "/contact",
+          "status": 200,
+          "headers": {
+            "x-content-type-options": "nosniff",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-YWYyYjJhN2QtM2VjNy00MDg4LWIzM2EtMzljM2JjZTA3Yzk1' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "content-type": "text/html; charset=utf-8",
+            "content-encoding": "gzip",
+            "date": "Mon, 14 Sep 2026 11:20:24 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Contact · Bhandara Samiti",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 1,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 249,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 6,
+                "load": 483,
+                "bytes": 4856
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19qlo3ug-jf5r.js",
+                "bytes": 3923,
+                "duration": 2
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 459,
+                "duration": 2
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 467,
+                "duration": 15
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 471,
+                "duration": 15
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 465,
+                "duration": 11
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 465,
+                "duration": 3
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=h2vb-LAkAGynSY5z",
+                "bytes": 464,
+                "duration": 10
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1151,
+                "duration": 14
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1188,
+                "duration": 14
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1164,
+                "duration": 4
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1157,
+                "duration": 10
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1157,
+                "duration": 10
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=mTa8tpfUvA8h8GpF",
+                "bytes": 1178,
+                "duration": 10
+              }
+            ]
+          }
+        },
+        {
+          "route": "/admin/login",
+          "status": 200,
+          "headers": {
+            "x-content-type-options": "nosniff",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "cache-control": "private, no-store",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-ZWZkMWMwNjAtYjNkYS00YTA5LWExMTYtODM5ZGYyYThjNDM1' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "link": "</>; rel=preconnect; crossorigin=\"\"",
+            "content-type": "text/html; charset=utf-8",
+            "content-encoding": "gzip",
+            "date": "Mon, 14 Sep 2026 11:20:28 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "strict-transport-security": "max-age=31536000; includeSubDomains",
+            "x-robots-tag": "noindex, nofollow"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Nycto’s command center · Bhandara Samiti",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 1,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 700.0000000000001,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 8,
+                "load": 683,
+                "bytes": 5229
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/image?url=%2Fadmin-art%2Fadmin-hero.webp&w=640&q=75",
+                "bytes": 59164,
+                "duration": 3
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/15qu6vncdd7qo.css",
+                "bytes": 7683,
+                "duration": 2
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2h696l4uw7mkd.js",
+                "bytes": 9588,
+                "duration": 2
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=PnHBPLeGHW2QbvP1",
+                "bytes": 459,
+                "duration": 5
+              },
+              {
+                "url": "https://localhost:3143/auth/sign-in?next=/contributor&_rsc=PnHBPLeGHW2QbvP1",
+                "bytes": 488,
+                "duration": 4
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=WbcXL7ssmybYGXWz",
+                "bytes": 1150,
+                "duration": 6
+              },
+              {
+                "url": "https://localhost:3143/auth/sign-in?next=/contributor&_rsc=WbcXL7ssmybYGXWz",
+                "bytes": 1211,
+                "duration": 5
+              },
+              {
+                "url": "https://localhost:3143/auth/sign-in?_rsc=PnHBPLeGHW2QbvP1",
+                "bytes": 470,
+                "duration": 4
+              }
+            ]
+          }
+        },
+        {
+          "route": "/dev/set-admin-password",
+          "status": 404,
+          "headers": {
+            "x-content-type-options": "nosniff",
+            "referrer-policy": "strict-origin-when-cross-origin",
+            "content-security-policy": "default-src 'self'; script-src 'self' 'nonce-YTQwNzc0NTMtZWE2Mi00OTRmLWIwYzktODg3OGMxYTQ4MzY4' 'strict-dynamic' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://qzmfuawizagwhgumipgd.supabase.co https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests;",
+            "cache-control": "private, no-cache, no-store, max-age=0, must-revalidate",
+            "vary": "rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch, Accept-Encoding",
+            "content-type": "text/html; charset=utf-8",
+            "content-encoding": "gzip",
+            "date": "Mon, 14 Sep 2026 11:20:31 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "transfer-encoding": "chunked",
+            "permissions-policy": "camera=(), microphone=(), geolocation=(self)",
+            "strict-transport-security": "max-age=31536000; includeSubDomains"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Bhandara Samiti — Free food. Good people. Near you.",
+            "description": "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+            "h1": 1,
+            "viewport": "width=device-width, initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 240,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 9,
+                "load": 242,
+                "bytes": 3941
+              }
+            ],
+            "resources": [
+              {
+                "url": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+                "bytes": 0,
+                "duration": 1
+              },
+              {
+                "url": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 459,
+                "duration": 3
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 467,
+                "duration": 12
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 471,
+                "duration": 10
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 465,
+                "duration": 7
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 465,
+                "duration": 3
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=OXEfaXsCQr9qpu4a",
+                "bytes": 464,
+                "duration": 7
+              },
+              {
+                "url": "https://localhost:3143/bhandaras?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1188,
+                "duration": 6
+              },
+              {
+                "url": "https://localhost:3143/?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1150,
+                "duration": 6
+              },
+              {
+                "url": "https://localhost:3143/regular-places?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1163,
+                "duration": 5
+              },
+              {
+                "url": "https://localhost:3143/about?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1158,
+                "duration": 7
+              },
+              {
+                "url": "https://localhost:3143/alerts?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1178,
+                "duration": 7
+              },
+              {
+                "url": "https://localhost:3143/join?_rsc=242tnRB5_IlegzMX",
+                "bytes": 1156,
+                "duration": 7
+              }
+            ]
+          }
+        }
+      ],
+      "errors": [
+        {
+          "type": "network",
+          "url": "https://localhost:3143/contact?_rsc=5CB68i4pnAekjehf",
+          "message": "Load request cancelled"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/art/coffee.svg",
+          "message": "Load request cancelled"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/privacy?_rsc=5CB68i4pnAekjehf",
+          "message": "Load request cancelled"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/terms?_rsc=5CB68i4pnAekjehf",
+          "message": "Load request cancelled"
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/guidelines?_rsc=5CB68i4pnAekjehf",
+          "message": "Load request cancelled"
+        },
+        {
+          "type": "pageerror",
+          "url": "https://localhost:3143/",
+          "message": "/localhost:3143/contributor?_rsc=5CB68i4pnAekjehf due to access control checks."
+        },
+        {
+          "type": "network",
+          "url": "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit",
+          "message": "Could not connect to server"
+        },
+        {
+          "type": "console",
+          "url": "https://localhost:3143/contact",
+          "message": "Failed to load resource: Could not connect to server"
+        },
+        {
+          "type": "console",
+          "url": "https://localhost:3143/admin/login",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        },
+        {
+          "type": "pageerror",
+          "url": "https://localhost:3143/contributor",
+          "message": "/localhost:3143/?_rsc=9A1YNDf3vL_6gJQI due to access control checks."
+        },
+        {
+          "type": "pageerror",
+          "url": "https://localhost:3143/contributor",
+          "message": "/localhost:3143/bhandaras?_rsc=9A1YNDf3vL_6gJQI due to access control checks."
+        },
+        {
+          "type": "pageerror",
+          "url": "https://localhost:3143/contributor",
+          "message": "/localhost:3143/regular-places?_rsc=9A1YNDf3vL_6gJQI due to access control checks."
+        },
+        {
+          "type": "pageerror",
+          "url": "https://localhost:3143/contributor",
+          "message": "/localhost:3143/about?_rsc=9A1YNDf3vL_6gJQI due to access control checks."
+        },
+        {
+          "type": "pageerror",
+          "url": "https://localhost:3143/contributor",
+          "message": "/localhost:3143/alerts?_rsc=9A1YNDf3vL_6gJQI due to access control checks."
+        },
+        {
+          "type": "pageerror",
+          "url": "https://localhost:3143/contributor",
+          "message": "/localhost:3143/join?_rsc=9A1YNDf3vL_6gJQI due to access control checks."
+        },
+        {
+          "type": "network",
+          "url": "https://localhost:3143/contributor/new",
+          "message": "Load request cancelled"
+        }
+      ],
+      "started": "2026-09-14T11:20:12.665Z",
+      "guards": [
+        {
+          "route": "/alerts",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/alerts"
+        },
+        {
+          "route": "/contributor",
+          "status": 200,
+          "finalUrl": "https://localhost:3143/contributor"
+        }
+      ],
+      "failure": "Error: page.goto: Navigation to \"https://localhost:3143/contributor/new\" is interrupted by another navigation to \"https://localhost:3143/auth/sign-in?next=%2Fcontributor\"\nCall log:\n\u001b[2m  - navigating to \"https://localhost:3143/contributor/new\", waiting until \"load\"\u001b[22m\n"
+    },
+    {
+      "name": "firefox",
+      "routes": [],
+      "errors": [],
+      "started": "2026-09-14T11:20:35.404Z",
+      "failure": "Error: browserType.launch: spawn UNKNOWN\nCall log:\n\u001b[2m  - <launching> C:\\Users\\nycto\\AppData\\Local\\ms-playwright\\firefox-1543\\firefox\\firefox.exe -no-remote -headless -profile C:\\Users\\nycto\\AppData\\Local\\Temp\\playwright_firefoxdev_profile-G3a4MH -juggler-pipe -silent\u001b[22m\n"
+    }
+  ]
+}

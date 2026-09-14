@@ -13,12 +13,25 @@ async function as<T = Record<string, unknown>>(
   sql: string,
   params: unknown[] = [],
   aal = "aal1",
+  methods = user === ADMIN
+    ? aal === "aal2"
+      ? ["password", "totp"]
+      : ["password"]
+    : ["otp"],
 ) {
   await db.exec("begin");
   try {
     await db.exec(`set local role ${role}`);
     await db.query("select set_config('request.jwt.claims',$1,true)", [
-      JSON.stringify({ sub: user, aal, session_id: user }),
+      JSON.stringify({
+        sub: user,
+        aal,
+        session_id: user,
+        amr: methods.map((method) => ({
+          method,
+          timestamp: Math.floor(Date.now() / 1000),
+        })),
+      }),
     ]);
     const r = await db.query<T>(sql, params);
     await db.exec("commit");
@@ -49,6 +62,7 @@ beforeAll(async () => {
     "202609130004_auth_audit.sql",
     "202609130005_admin_sessions.sql",
     "202609130006_session_integrity.sql",
+    "202609140007_admin_password.sql",
   ])
     await db.exec(readFileSync(`supabase/migrations/${file}`, "utf8"));
   await db.query("insert into auth.users values($1),($2),($3),($4)", [
@@ -88,9 +102,167 @@ afterAll(async () => {
   await db?.close();
 });
 describe("Database grants, RLS and atomic workflow", () => {
-  it('serving confirmation is limited to a real current session and ends correctly',async()=>{
-    const future=await draft();await as('authenticated',A,'select public.submit_bhandara($1,1)',[future]);await as('authenticated',ADMIN,"select public.moderate_bhandara($1,2,'approved','','')",[future],'aal2');await expect(as('authenticated',A,'select public.confirm_serving($1,false)',[future])).rejects.toThrow('no current serving session');
-    const now=Date.now();const id=await draft(A,{...listingInput,starts_at:new Date(now-600000).toISOString(),ends_at:new Date(now+3600000).toISOString()});await as('authenticated',A,'select public.submit_bhandara($1,1)',[id]);await as('authenticated',ADMIN,"select public.moderate_bhandara($1,2,'approved','','')",[id],'aal2');await as('authenticated',A,'select public.confirm_serving($1,false)',[id]);expect((await as('anon',null,"select id from public.search_bhandaras(timing=>'now') where id=$1",[id])).length).toBe(1);await as('authenticated',A,'select public.confirm_serving($1,true)',[id]);expect(await as('anon',null,"select id from public.search_bhandaras(timing=>'now') where id=$1",[id])).toHaveLength(0);
+  it("requires password AND TOTP claims, not merely an admin UUID and AAL2", async () => {
+    for (const methods of [
+      ["otp", "totp"],
+      ["password", "phone"],
+      ["password"],
+      ["totp"],
+      [],
+    ]) {
+      const [{ access }] = await as<{
+        access: { admin: boolean; adminEligible: boolean };
+      }>(
+        "authenticated",
+        ADMIN,
+        "select public.my_access() access",
+        [],
+        "aal2",
+        methods,
+      );
+      expect(access.adminEligible).toBe(true);
+      expect(access.admin).toBe(false);
+      await expect(
+        as(
+          "authenticated",
+          ADMIN,
+          "select public.set_submissions(false)",
+          [],
+          "aal2",
+          methods,
+        ),
+      ).rejects.toThrow();
+      await expect(
+        as(
+          "authenticated",
+          ADMIN,
+          "select public.admin_delivery_summary()",
+          [],
+          "aal2",
+          methods,
+        ),
+      ).rejects.toThrow();
+    }
+  });
+  it("only a fully verified admin can read aggregate deliveries or audit MFA completion", async () => {
+    await expect(
+      as(
+        "authenticated",
+        A,
+        "select public.admin_delivery_summary()",
+        [],
+        "aal2",
+        ["password", "totp"],
+      ),
+    ).rejects.toThrow();
+    await expect(
+      as(
+        "authenticated",
+        ADMIN,
+        "select public.record_auth_event('ADMIN_MFA_VERIFIED')",
+      ),
+    ).rejects.toThrow();
+    await as(
+      "authenticated",
+      ADMIN,
+      "select public.record_auth_event('ADMIN_PASSWORD_VERIFIED')",
+    );
+    await as(
+      "authenticated",
+      ADMIN,
+      "select public.record_auth_event('ADMIN_MFA_VERIFIED')",
+      [],
+      "aal2",
+    );
+    const [{ summary }] = await as<{ summary: Record<string, number> }>(
+      "authenticated",
+      ADMIN,
+      "select public.admin_delivery_summary() summary",
+      [],
+      "aal2",
+    );
+    expect(Object.keys(summary).sort()).toEqual([
+      "delivered",
+      "exhausted",
+      "queued",
+    ]);
+  });
+  it("admin access stops at twelve hours even when the JWT otherwise looks valid", async () => {
+    await db.query(
+      "update auth.sessions set created_at=now()-interval '13 hours' where id=$1",
+      [ADMIN],
+    );
+    try {
+      await expect(
+        as(
+          "authenticated",
+          ADMIN,
+          "select public.admin_delivery_summary()",
+          [],
+          "aal2",
+        ),
+      ).rejects.toThrow();
+    } finally {
+      await db.query("update auth.sessions set created_at=now() where id=$1", [
+        ADMIN,
+      ]);
+    }
+  });
+  it("serving confirmation is limited to a real current session and ends correctly", async () => {
+    const future = await draft();
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [
+      future,
+    ]);
+    await as(
+      "authenticated",
+      ADMIN,
+      "select public.moderate_bhandara($1,2,'approved','','')",
+      [future],
+      "aal2",
+    );
+    await expect(
+      as("authenticated", A, "select public.confirm_serving($1,false)", [
+        future,
+      ]),
+    ).rejects.toThrow("no current serving session");
+    const now = Date.now();
+    const id = await draft(A, {
+      ...listingInput,
+      starts_at: new Date(now - 600000).toISOString(),
+      ends_at: new Date(now + 3600000).toISOString(),
+    });
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
+    await as(
+      "authenticated",
+      ADMIN,
+      "select public.moderate_bhandara($1,2,'approved','','')",
+      [id],
+      "aal2",
+    );
+    await as("authenticated", A, "select public.confirm_serving($1,false)", [
+      id,
+    ]);
+    expect(
+      (
+        await as(
+          "anon",
+          null,
+          "select id from public.search_bhandaras(timing=>'now') where id=$1",
+          [id],
+        )
+      ).length,
+    ).toBe(1);
+    await as("authenticated", A, "select public.confirm_serving($1,true)", [
+      id,
+    ]);
+    expect(
+      await as(
+        "anon",
+        null,
+        "select id from public.search_bhandaras(timing=>'now') where id=$1",
+        [id],
+      ),
+    ).toHaveLength(0);
   });
   it("anonymous cannot read contributor records", async () => {
     await expect(

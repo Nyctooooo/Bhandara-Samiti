@@ -10,7 +10,7 @@ export default async function Workspace({
   const who = await requireMember();
   const page = Math.min(
     1000,
-    Math.max(1, Number((await searchParams).page) || 1),
+    Math.max(1, Math.floor(Number((await searchParams).page) || 1)),
   );
   const [application, listings, approved, pending, drafts] = await Promise.all([
     who.db

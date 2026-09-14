@@ -1,5 +1,5 @@
 {
-  "time": "2026-09-13T18:29:38.582Z",
+  "time": "2026-09-14T11:10:12.887Z",
   "scope": "Actual migrations in PGlite; simulated JWT claims and Auth sessions, not live Supabase",
   "matrix": [
     {
@@ -559,7 +559,7 @@
         13,
         13
       ],
-      "twoQueriesMs": 26,
+      "twoQueriesMs": 27,
       "note": "13th row is the next-page sentinel. PGlite lab timing is not hosted load performance."
     }
   ],

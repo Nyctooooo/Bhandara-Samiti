@@ -2,6 +2,7 @@ import { writeFile, mkdir, readdir, readFile } from "node:fs/promises";
 process.loadEnvFile(".env.local");
 const base = "http://localhost:3100",
   out = "docs/audit-evidence";
+const expectedOrigin = process.env.APP_ORIGIN || base;
 await mkdir(out, { recursive: true });
 const report = {
   time: new Date().toISOString(),
@@ -29,7 +30,7 @@ async function probe(
   path,
   method = "GET",
   body,
-  origin = base,
+  origin = expectedOrigin,
   contentType = "application/json",
 ) {
   const r = await fetch(base + path, {
@@ -56,6 +57,7 @@ async function probe(
 for (const route of [
   "/api/command",
   "/api/auth",
+  "/api/admin/auth",
   "/api/push",
   "/api/media",
   "/api/public/contact",
@@ -67,7 +69,7 @@ for (const route of [
 await probe("/api/media/11111111-1111-4111-8111-111111111111", "DELETE");
 await probe("/api/command", "OPTIONS", undefined, "https://evil.example");
 await probe("/api/auth", "POST", "{");
-await probe("/api/auth", "POST", "{}", base, "text/plain");
+await probe("/api/auth", "POST", "{}", expectedOrigin, "text/plain");
 await probe("/api/auth", "POST", {
   action: "login",
   email: "invalid",

@@ -25,9 +25,9 @@ test("private routes require sign in and mutations deny cross-origin requests", 
   request,
 }) => {
   await page.goto("/admin");
-  await expect(page).toHaveURL(/auth\/sign-in/);
+  await expect(page).toHaveURL(/admin\/login/);
   await expect(
-    page.getByRole("heading", { name: "WELCOME BACK." }),
+    page.getByRole("heading", { name: "WELCOME TO CONTROL." }),
   ).toBeVisible();
   const response = await request.post("/api/command", {
     headers: { Origin: "https://evil.example" },

@@ -24,6 +24,11 @@ export async function sessionClient() {
         sameSite: "lax",
         path: "/",
       },
+      auth: {
+        persistSession: true,
+        autoRefreshToken: true,
+        detectSessionInUrl: false,
+      },
       cookies: {
         getAll: () => jar.getAll(),
         setAll: (list) => {
@@ -74,6 +79,7 @@ export async function identity() {
     access: access.data as {
       admin: boolean;
       adminEligible: boolean;
+      adminPassword: boolean;
       sessionActive: boolean;
       contributor: boolean;
     } | null,

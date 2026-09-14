@@ -113,6 +113,10 @@ summary:focus-visible {
   max-width: 1600px;
   margin: auto;
 }
+.shell > main {
+  /* Keep the footer below the first viewport while streamed content loads. */
+  min-height: 100svh;
+}
 .section {
   padding: 48px var(--gutter);
 }
@@ -1090,7 +1094,7 @@ html[data-motion="off"] *::before {
     font-size: 55px;
   }
   .mobile-hero .sticker {
-    font-size: 22px;
+    font-size: 24px;
     width: 128px;
   }
   .coffee h2 {

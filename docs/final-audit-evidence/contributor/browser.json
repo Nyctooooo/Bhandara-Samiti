@@ -1,0 +1,1150 @@
+{
+  "base": "http://127.0.0.1:3102",
+  "widths": [
+    320,
+    360,
+    375,
+    390,
+    414,
+    430,
+    600,
+    767,
+    768,
+    769,
+    820,
+    1023,
+    1024,
+    1025,
+    1280,
+    1440,
+    1920
+  ],
+  "runs": [
+    {
+      "name": "chromium",
+      "routes": [
+        {
+          "route": "/contributor/new",
+          "status": 200,
+          "headers": {
+            "cache-control": "no-cache",
+            "connection": "keep-alive",
+            "content-length": "449",
+            "content-type": "text/html",
+            "date": "Mon, 14 Sep 2026 11:21:09 GMT",
+            "etag": "W/\"1c1-DeELF8nYn3YsBGYOJGok4IvMLdI\"",
+            "keep-alive": "timeout=5",
+            "vary": "Origin\nSec-Fetch-Dest"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Admin design fixture — synthetic data",
+            "h1": 1,
+            "viewport": "width=device-width,initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 0,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 23.599999994039536,
+                "load": 276.69999998807907,
+                "bytes": 300
+              }
+            ],
+            "resources": [
+              {
+                "url": "http://127.0.0.1:3102/@vite/client",
+                "bytes": 300,
+                "duration": 5.299999997019768
+              },
+              {
+                "url": "http://127.0.0.1:3102/main.tsx?t=1789384868698",
+                "bytes": 300,
+                "duration": 5.300000011920929
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/vite/dist/client/env.mjs",
+                "bytes": 300,
+                "duration": 2.199999988079071
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/react-dom_client.js?v=16abfeeb",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/navigation.tsx",
+                "bytes": 300,
+                "duration": 3
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/dashboard.tsx",
+                "bytes": 300,
+                "duration": 3.300000011920929
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/auth-frame.tsx",
+                "bytes": 300,
+                "duration": 3.5
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/login.tsx",
+                "bytes": 300,
+                "duration": 4.200000002980232
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/auth.tsx",
+                "bytes": 300,
+                "duration": 3.5
+              },
+              {
+                "url": "http://127.0.0.1:3102/navigation.ts",
+                "bytes": 300,
+                "duration": 6.5
+              },
+              {
+                "url": "http://127.0.0.1:3102/contributor.tsx",
+                "bytes": 300,
+                "duration": 6.5999999940395355
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/forms.tsx",
+                "bytes": 300,
+                "duration": 6.700000002980232
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/app/globals.css?t=1789384868698",
+                "bytes": 31558,
+                "duration": 194.5
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=16abfeeb",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/app/admin/admin.css",
+                "bytes": 300,
+                "duration": 6.799999997019768
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/app/admin/admin-theme.css",
+                "bytes": 300,
+                "duration": 7.5
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/rolldown-runtime-EAsCxrDo.js?v=16abfeeb",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/react.js?v=16abfeeb",
+                "bytes": 0,
+                "duration": 0
+              },
+              {
+                "url": "http://127.0.0.1:3102/link.tsx",
+                "bytes": 300,
+                "duration": 3.6000000089406967
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/lib/admin-config.ts",
+                "bytes": 300,
+                "duration": 3
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/art.tsx",
+                "bytes": 300,
+                "duration": 3.300000011920929
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/lib/domain.ts",
+                "bytes": 300,
+                "duration": 3.9000000059604645
+              },
+              {
+                "url": "http://127.0.0.1:3102/image.tsx",
+                "bytes": 300,
+                "duration": 4.200000002980232
+              },
+              {
+                "url": "http://127.0.0.1:3102/script.tsx",
+                "bytes": 300,
+                "duration": 4.0999999940395355
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/listing-editor.tsx",
+                "bytes": 20305,
+                "duration": 3.0999999940395355
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/media.tsx",
+                "bytes": 12621,
+                "duration": 3.5
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/shell.tsx",
+                "bytes": 13606,
+                "duration": 3.7999999970197678
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/zod.js?v=16abfeeb",
+                "bytes": 0,
+                "duration": 1.7000000029802322
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/tools.tsx",
+                "bytes": 9190,
+                "duration": 182.59999999403954
+              }
+            ]
+          }
+        }
+      ],
+      "errors": [],
+      "started": "2026-09-14T11:21:09.692Z",
+      "guards": [
+        {
+          "route": "/alerts",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/alerts"
+        },
+        {
+          "route": "/contributor",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor"
+        },
+        {
+          "route": "/contributor/new",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor/new"
+        },
+        {
+          "route": "/contributor/profile",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor/profile"
+        },
+        {
+          "route": "/contributor/apply",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor/apply"
+        },
+        {
+          "route": "/contributor/listings/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor/listings/11111111-1111-4111-8111-111111111111"
+        },
+        {
+          "route": "/admin",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin"
+        },
+        {
+          "route": "/admin/bhandaras",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/bhandaras"
+        },
+        {
+          "route": "/admin/contributors",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/contributors"
+        },
+        {
+          "route": "/admin/reports",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/reports"
+        },
+        {
+          "route": "/admin/messages",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/messages"
+        },
+        {
+          "route": "/admin/audit",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/audit"
+        },
+        {
+          "route": "/admin/settings",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/settings"
+        },
+        {
+          "route": "/auth/mfa",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/auth/mfa"
+        }
+      ]
+    },
+    {
+      "name": "edge",
+      "routes": [
+        {
+          "route": "/contributor/new",
+          "status": 200,
+          "headers": {
+            "cache-control": "no-cache",
+            "connection": "keep-alive",
+            "content-length": "449",
+            "content-type": "text/html",
+            "date": "Mon, 14 Sep 2026 11:21:13 GMT",
+            "etag": "W/\"1c1-DeELF8nYn3YsBGYOJGok4IvMLdI\"",
+            "keep-alive": "timeout=5",
+            "vary": "Origin\nSec-Fetch-Dest"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Admin design fixture — synthetic data",
+            "h1": 1,
+            "viewport": "width=device-width,initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 252,
+              "cls": 0.0019776127400548695,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 2.6000000089406967,
+                "load": 152.5,
+                "bytes": 749
+              }
+            ],
+            "resources": [
+              {
+                "url": "http://127.0.0.1:3102/@vite/client",
+                "bytes": 211201,
+                "duration": 12.399999991059303
+              },
+              {
+                "url": "http://127.0.0.1:3102/main.tsx?t=1789384868698",
+                "bytes": 21261,
+                "duration": 13
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/navigation.tsx",
+                "bytes": 19042,
+                "duration": 24.700000002980232
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/react-dom_client.js?v=16abfeeb",
+                "bytes": 3183029,
+                "duration": 43.79999999701977
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/auth-frame.tsx",
+                "bytes": 10091,
+                "duration": 25.799999997019768
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/dashboard.tsx",
+                "bytes": 42186,
+                "duration": 25.599999994039536
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/login.tsx",
+                "bytes": 12230,
+                "duration": 25.599999994039536
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/auth.tsx",
+                "bytes": 25706,
+                "duration": 26.299999997019768
+              },
+              {
+                "url": "http://127.0.0.1:3102/contributor.tsx",
+                "bytes": 7106,
+                "duration": 27.700000002980232
+              },
+              {
+                "url": "http://127.0.0.1:3102/navigation.ts",
+                "bytes": 2352,
+                "duration": 27.100000008940697
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/forms.tsx",
+                "bytes": 30706,
+                "duration": 27.200000002980232
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/app/globals.css?t=1789384868698",
+                "bytes": 31558,
+                "duration": 28
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/app/admin/admin.css",
+                "bytes": 28610,
+                "duration": 28.799999997019768
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/app/admin/admin-theme.css",
+                "bytes": 15990,
+                "duration": 29
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=16abfeeb",
+                "bytes": 36115,
+                "duration": 29.799999997019768
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/vite/dist/client/env.mjs",
+                "bytes": 4018,
+                "duration": 30
+              },
+              {
+                "url": "http://127.0.0.1:3102/link.tsx",
+                "bytes": 2165,
+                "duration": 2.7000000029802322
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/react.js?v=16abfeeb",
+                "bytes": 135666,
+                "duration": 3.7000000029802322
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/art.tsx",
+                "bytes": 6023,
+                "duration": 3.8999999910593033
+              },
+              {
+                "url": "http://127.0.0.1:3102/image.tsx",
+                "bytes": 1659,
+                "duration": 3.7999999970197678
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/lib/admin-config.ts",
+                "bytes": 2591,
+                "duration": 4.0999999940395355
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/lib/domain.ts",
+                "bytes": 21004,
+                "duration": 5.100000008940697
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/media.tsx",
+                "bytes": 12621,
+                "duration": 5.299999997019768
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/listing-editor.tsx",
+                "bytes": 20305,
+                "duration": 5.200000002980232
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/shell.tsx",
+                "bytes": 13606,
+                "duration": 5.700000002980232
+              },
+              {
+                "url": "http://127.0.0.1:3102/script.tsx",
+                "bytes": 1993,
+                "duration": 13.5
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/rolldown-runtime-EAsCxrDo.js?v=16abfeeb",
+                "bytes": 3155,
+                "duration": 10.799999997019768
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/zod.js?v=16abfeeb",
+                "bytes": 2342173,
+                "duration": 29.799999997019768
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/tools.tsx",
+                "bytes": 9190,
+                "duration": 24.80000001192093
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff2",
+                "bytes": 14408,
+                "duration": 23.799999997019768
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2",
+                "bytes": 18912,
+                "duration": 22
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2",
+                "bytes": 15188,
+                "duration": 22.099999994039536
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2",
+                "bytes": 14512,
+                "duration": 22.099999994039536
+              },
+              {
+                "url": "http://127.0.0.1:3102/favicon.ico",
+                "bytes": 300,
+                "duration": 2.5
+              }
+            ]
+          }
+        }
+      ],
+      "errors": [
+        {
+          "type": "console",
+          "url": "http://127.0.0.1:3102/contributor/new",
+          "message": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+        }
+      ],
+      "started": "2026-09-14T11:21:13.052Z",
+      "guards": [
+        {
+          "route": "/alerts",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/alerts"
+        },
+        {
+          "route": "/contributor",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor"
+        },
+        {
+          "route": "/contributor/new",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor/new"
+        },
+        {
+          "route": "/contributor/profile",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor/profile"
+        },
+        {
+          "route": "/contributor/apply",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor/apply"
+        },
+        {
+          "route": "/contributor/listings/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor/listings/11111111-1111-4111-8111-111111111111"
+        },
+        {
+          "route": "/admin",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin"
+        },
+        {
+          "route": "/admin/bhandaras",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/bhandaras"
+        },
+        {
+          "route": "/admin/contributors",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/contributors"
+        },
+        {
+          "route": "/admin/reports",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/reports"
+        },
+        {
+          "route": "/admin/messages",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/messages"
+        },
+        {
+          "route": "/admin/audit",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/audit"
+        },
+        {
+          "route": "/admin/settings",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/settings"
+        },
+        {
+          "route": "/auth/mfa",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/auth/mfa"
+        }
+      ]
+    },
+    {
+      "name": "webkit",
+      "routes": [
+        {
+          "route": "/contributor/new",
+          "status": 200,
+          "headers": {
+            "vary": "Origin, Sec-Fetch-Dest",
+            "content-type": "text/html",
+            "cache-control": "no-cache",
+            "etag": "W/\"1c1-DeELF8nYn3YsBGYOJGok4IvMLdI\"",
+            "date": "Mon, 14 Sep 2026 11:21:16 GMT",
+            "connection": "keep-alive",
+            "keep-alive": "timeout=5",
+            "content-length": "449"
+          },
+          "widths": [
+            {
+              "width": 320,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 360,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 375,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 390,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 414,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 430,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 600,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 767,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 768,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 769,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 820,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1023,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1024,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1025,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1280,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1440,
+              "overflow": false,
+              "clipped": []
+            },
+            {
+              "width": 1920,
+              "overflow": false,
+              "clipped": []
+            }
+          ],
+          "axe": [
+            {
+              "width": 320,
+              "violations": []
+            },
+            {
+              "width": 1440,
+              "violations": []
+            }
+          ],
+          "metadata": {
+            "title": "Admin design fixture — synthetic data",
+            "h1": 1,
+            "viewport": "width=device-width,initial-scale=1"
+          },
+          "performance": {
+            "vitals": {
+              "lcp": 227,
+              "cls": 0,
+              "events": []
+            },
+            "navigation": [
+              {
+                "ttfb": 2,
+                "load": 165,
+                "bytes": 749
+              }
+            ],
+            "resources": [
+              {
+                "url": "http://127.0.0.1:3102/@vite/client",
+                "bytes": 211201,
+                "duration": 23
+              },
+              {
+                "url": "http://127.0.0.1:3102/main.tsx?t=1789384868698",
+                "bytes": 21261,
+                "duration": 23
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/vite/dist/client/env.mjs",
+                "bytes": 4018,
+                "duration": 1
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/navigation.tsx",
+                "bytes": 19042,
+                "duration": 19
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/dashboard.tsx",
+                "bytes": 42186,
+                "duration": 19
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/react-dom_client.js?v=16abfeeb",
+                "bytes": 3183029,
+                "duration": 20
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/auth.tsx",
+                "bytes": 25706,
+                "duration": 20
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/forms.tsx",
+                "bytes": 30706,
+                "duration": 21
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/auth-frame.tsx",
+                "bytes": 10091,
+                "duration": 21
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/login.tsx",
+                "bytes": 12230,
+                "duration": 21
+              },
+              {
+                "url": "http://127.0.0.1:3102/navigation.ts",
+                "bytes": 2352,
+                "duration": 21
+              },
+              {
+                "url": "http://127.0.0.1:3102/contributor.tsx",
+                "bytes": 7106,
+                "duration": 21
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/app/globals.css?t=1789384868698",
+                "bytes": 31558,
+                "duration": 21
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/app/admin/admin.css",
+                "bytes": 28610,
+                "duration": 21
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/app/admin/admin-theme.css",
+                "bytes": 15990,
+                "duration": 21
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=16abfeeb",
+                "bytes": 36115,
+                "duration": 21
+              },
+              {
+                "url": "http://127.0.0.1:3102/link.tsx",
+                "bytes": 2165,
+                "duration": 0
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/react.js?v=16abfeeb",
+                "bytes": 135666,
+                "duration": 1
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/lib/admin-config.ts",
+                "bytes": 2591,
+                "duration": 1
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/admin/art.tsx",
+                "bytes": 6023,
+                "duration": 1
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/lib/domain.ts",
+                "bytes": 21004,
+                "duration": 1
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/rolldown-runtime-EAsCxrDo.js?v=16abfeeb",
+                "bytes": 3155,
+                "duration": 1
+              },
+              {
+                "url": "http://127.0.0.1:3102/image.tsx",
+                "bytes": 1659,
+                "duration": 1
+              },
+              {
+                "url": "http://127.0.0.1:3102/script.tsx",
+                "bytes": 1993,
+                "duration": 1
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/listing-editor.tsx",
+                "bytes": 20305,
+                "duration": 0
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/media.tsx",
+                "bytes": 12621,
+                "duration": 1
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/shell.tsx",
+                "bytes": 13606,
+                "duration": 1
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/.vite/deps/zod.js?v=16abfeeb",
+                "bytes": 2342173,
+                "duration": 12
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/src/components/tools.tsx",
+                "bytes": 9190,
+                "duration": 10
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/@fontsource/manrope/files/manrope-latin-400-normal.woff2",
+                "bytes": 14408,
+                "duration": 1
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/@fontsource/manrope/files/manrope-latin-700-normal.woff2",
+                "bytes": 14512,
+                "duration": 1
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2",
+                "bytes": 18912,
+                "duration": 1
+              },
+              {
+                "url": "http://127.0.0.1:3102/@fs/C:/Coding/site%20bhandara/node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-500-normal.woff2",
+                "bytes": 15188,
+                "duration": 1
+              }
+            ]
+          }
+        }
+      ],
+      "errors": [],
+      "started": "2026-09-14T11:21:16.030Z",
+      "guards": [
+        {
+          "route": "/alerts",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/alerts"
+        },
+        {
+          "route": "/contributor",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor"
+        },
+        {
+          "route": "/contributor/new",
+          "status": 304,
+          "finalUrl": "http://127.0.0.1:3102/contributor/new"
+        },
+        {
+          "route": "/contributor/profile",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor/profile"
+        },
+        {
+          "route": "/contributor/apply",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor/apply"
+        },
+        {
+          "route": "/contributor/listings/11111111-1111-4111-8111-111111111111",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/contributor/listings/11111111-1111-4111-8111-111111111111"
+        },
+        {
+          "route": "/admin",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin"
+        },
+        {
+          "route": "/admin/bhandaras",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/bhandaras"
+        },
+        {
+          "route": "/admin/contributors",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/contributors"
+        },
+        {
+          "route": "/admin/reports",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/reports"
+        },
+        {
+          "route": "/admin/messages",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/messages"
+        },
+        {
+          "route": "/admin/audit",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/audit"
+        },
+        {
+          "route": "/admin/settings",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/admin/settings"
+        },
+        {
+          "route": "/auth/mfa",
+          "status": 200,
+          "finalUrl": "http://127.0.0.1:3102/auth/mfa"
+        }
+      ]
+    },
+    {
+      "name": "firefox",
+      "routes": [],
+      "errors": [],
+      "started": "2026-09-14T11:21:19.314Z",
+      "failure": "Error: browserType.launch: spawn UNKNOWN\nCall log:\n\u001b[2m  - <launching> C:\\Users\\nycto\\AppData\\Local\\ms-playwright\\firefox-1543\\firefox\\firefox.exe -no-remote -headless -profile C:\\Users\\nycto\\AppData\\Local\\Temp\\playwright_firefoxdev_profile-VCEiF6 -juggler-pipe -silent\u001b[22m\n"
+    }
+  ]
+}

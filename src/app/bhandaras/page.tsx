@@ -17,6 +17,7 @@ export default async function Listings({
   const result = filterSchema.safeParse(clean);
   return (
     <>
+      <h1 className="sr-only">Find nearby free meals</h1>
       {!result.success && (
         <div className="section">
           <p className="notice error">

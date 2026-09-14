@@ -34,14 +34,14 @@ for (const [name, engine, options] of [
       navigationError = String(e);
     }
     try {
-      await page.waitForURL("**/auth/sign-in?**");
+      await page.waitForURL(route.startsWith("/admin") || route === "/auth/mfa" ? "**/admin/login" : "**/auth/sign-in?**");
       await page.waitForLoadState("networkidle");
       results.push({
         name,
         route,
         finalUrl: page.url(),
         signInVisible: await page
-          .getByRole("heading", { name: "WELCOME BACK." })
+          .getByRole("heading", { name: route.startsWith("/admin") || route === "/auth/mfa" ? "WELCOME TO CONTROL." : "WELCOME BACK." })
           .isVisible(),
         errors: [...errors],
         navigationError,

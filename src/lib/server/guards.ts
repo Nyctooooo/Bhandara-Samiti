@@ -7,10 +7,15 @@ export async function requireMember(next = "/contributor") {
   return who;
 }
 export async function requireAdmin() {
-  const who = await requireMember("/admin");
-  if (!who.access?.adminEligible) redirect("/forbidden");
-  if (!who.access.sessionActive)
-    redirect("/auth/sign-in?next=/admin&reason=expired");
-  if (!who.access.admin) redirect("/auth/mfa");
+  const who = await requireAdminPassword();
+  if (!who.access?.admin) redirect("/admin/mfa");
+  return who;
+}
+export async function requireAdminPassword() {
+  const who = await identity();
+  if (!who) redirect("/admin/login");
+  if (!who.access?.adminEligible) redirect("/admin/login?reason=restricted");
+  if (!who.access.sessionActive) redirect("/admin/login?reason=expired");
+  if (!who.access.adminPassword) redirect("/admin/login?reason=password");
   return who;
 }

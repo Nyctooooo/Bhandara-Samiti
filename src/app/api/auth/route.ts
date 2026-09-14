@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { identity, sessionClient } from "@/lib/server/supabase";
+import { sessionClient } from "@/lib/server/supabase";
+import { adminMfa } from "@/lib/server/admin-auth";
 import {
   assertOrigin,
   fail,
@@ -76,40 +77,12 @@ export async function POST(request: Request) {
       await db.rpc("record_auth_event", { event_name: "SIGNED_IN" });
       return Response.json({ ok: true });
     }
-    const who = await identity();
-    if (!who || !who.access?.adminEligible)
-      throw new HttpError(403, "Admin access is required.");
-    await rateLimit("mfa", who.user.id, 10, 600);
-    if (input.action === "mfa-enroll") {
-      const factors = await db.auth.mfa.listFactors();
-      if (factors.error) throw new HttpError(503, "MFA is unavailable.");
-      const verified = factors.data.totp.find((f) => f.status === "verified");
-      if (verified) return Response.json({ ok: true, factorId: verified.id });
-      for (const factor of factors.data.all.filter(
-        (f) => f.status === "unverified",
-      )) {
-        await db.auth.mfa.unenroll({ factorId: factor.id });
-      }
-      const { data, error } = await db.auth.mfa.enroll({
-        factorType: "totp",
-        issuer: "Bhandara Samiti",
-        friendlyName: "Admin authenticator",
-      });
-      if (error)
-        throw new HttpError(422, "Could not enroll your authenticator.");
-      return Response.json({
-        ok: true,
-        factorId: data.id,
-        secret: data.totp.secret,
-      });
-    }
-    const { error } = await db.auth.mfa.challengeAndVerify({
-      factorId: input.factorId,
-      code: input.code,
-    });
-    if (error) throw new HttpError(422, "That authenticator code is invalid.");
-    await db.rpc("record_auth_event", { event_name: "ADMIN_MFA_VERIFIED" });
-    return Response.json({ ok: true });
+    // Legacy clients use the same password-gated MFA implementation.
+    return await adminMfa(
+      input.action,
+      input.action === "mfa-verify" ? input.factorId : undefined,
+      input.action === "mfa-verify" ? input.code : undefined,
+    );
   } catch (error) {
     return fail(error);
   }

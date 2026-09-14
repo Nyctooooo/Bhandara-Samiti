@@ -1,0 +1,918 @@
+{
+  "date": "2026-09-14T11:15:32.015Z",
+  "scope": "Live anonymous routes plus isolated real-component fixtures with synthetic data and mocked UI responses. Not hosted Supabase acceptance.",
+  "browsers": [
+    {
+      "name": "chromium",
+      "widths": [
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 320,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 360,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 375,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 414,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 430,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 820,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1280,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1920,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 320,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 360,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 375,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 414,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 430,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 820,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1280,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1920,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 320,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 360,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 375,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 414,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 430,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 820,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1280,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1920,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 320,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 360,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 375,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 414,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 430,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 820,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1280,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1920,
+          "overflow": false
+        }
+      ],
+      "guards": [
+        "/admin",
+        "/admin/mfa",
+        "/admin/settings",
+        "/admin/security",
+        "/admin/notifications",
+        "/admin/bhandaras",
+        "/admin/contributors",
+        "/admin/reports",
+        "/admin/messages",
+        "/admin/audit",
+        "/auth/mfa"
+      ],
+      "accessibility": [
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 390,
+          "violations": []
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1440,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 390,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1440,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 390,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1440,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 390,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1440,
+          "violations": []
+        }
+      ],
+      "errors": [],
+      "drawer": "Escape, focus restoration and navigation passed",
+      "authUI": "Wrong password, valid password, enrollment key, wrong TOTP and valid TOTP UI transitions passed using mocked responses",
+      "contributor": "Anonymous contributor still routes to email OTP"
+    },
+    {
+      "name": "edge",
+      "widths": [
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 320,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 360,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 375,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 414,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 430,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 820,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1280,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1920,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 320,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 360,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 375,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 414,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 430,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 820,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1280,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1920,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 320,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 360,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 375,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 414,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 430,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 820,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1280,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1920,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 320,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 360,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 375,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 414,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 430,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 820,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1280,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1920,
+          "overflow": false
+        }
+      ],
+      "guards": [
+        "/admin",
+        "/admin/mfa",
+        "/admin/settings",
+        "/admin/security",
+        "/admin/notifications",
+        "/admin/bhandaras",
+        "/admin/contributors",
+        "/admin/reports",
+        "/admin/messages",
+        "/admin/audit",
+        "/auth/mfa"
+      ],
+      "accessibility": [
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 390,
+          "violations": []
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1440,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 390,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1440,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 390,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1440,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 390,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1440,
+          "violations": []
+        }
+      ],
+      "errors": [],
+      "drawer": "Escape, focus restoration and navigation passed",
+      "authUI": "Wrong password, valid password, enrollment key, wrong TOTP and valid TOTP UI transitions passed using mocked responses",
+      "contributor": "Anonymous contributor still routes to email OTP"
+    },
+    {
+      "name": "webkit",
+      "widths": [
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 320,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 360,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 375,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 414,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 430,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 820,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1280,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1920,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 320,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 360,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 375,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 414,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 430,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 820,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1280,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1920,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 320,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 360,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 375,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 414,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 430,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 820,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1280,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1920,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 320,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 360,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 375,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 390,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 414,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 430,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 768,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 820,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1024,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1280,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1440,
+          "overflow": false
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1920,
+          "overflow": false
+        }
+      ],
+      "guards": [
+        "/admin",
+        "/admin/mfa",
+        "/admin/settings",
+        "/admin/security",
+        "/admin/notifications",
+        "/admin/bhandaras",
+        "/admin/contributors",
+        "/admin/reports",
+        "/admin/messages",
+        "/admin/audit",
+        "/auth/mfa"
+      ],
+      "accessibility": [
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 390,
+          "violations": []
+        },
+        {
+          "target": "http://localhost:3000/admin/login",
+          "width": 1440,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 390,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin",
+          "width": 1440,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 390,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin/bhandaras",
+          "width": 1440,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 390,
+          "violations": []
+        },
+        {
+          "target": "http://127.0.0.1:3102/admin?empty",
+          "width": 1440,
+          "violations": []
+        }
+      ],
+      "errors": [],
+      "drawer": "Escape, focus restoration and navigation passed",
+      "authUI": "Wrong password, valid password, enrollment key, wrong TOTP and valid TOTP UI transitions passed using mocked responses",
+      "contributor": "Anonymous contributor still routes to email OTP"
+    }
+  ]
+}

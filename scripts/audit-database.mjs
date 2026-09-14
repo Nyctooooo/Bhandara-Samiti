@@ -51,6 +51,7 @@ async function as(name, sql, params = [], commit = false) {
         sub: users[name],
         session_id: users[name],
         aal: name === "admin" ? "aal2" : "aal1",
+        amr: (name === "admin" ? ["password", "totp"] : ["otp"]).map(method => ({ method })),
       }),
     ]);
     const r = await db.query(sql, params);

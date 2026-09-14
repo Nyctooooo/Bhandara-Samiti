@@ -1,0 +1,104 @@
+
+> bhandara-samiti@1.0.0 check
+> npm run lint && npm run typecheck && npm test && npm run build
+
+
+> bhandara-samiti@1.0.0 lint
+> eslint .
+
+
+> bhandara-samiti@1.0.0 typecheck
+> tsc --noEmit
+
+
+> bhandara-samiti@1.0.0 test
+> vitest run
+
+
+ RUN  v5.0.0 C:/Coding/site bhandara
+
+
+ Test Files  7 passed (7)
+      Tests  123 passed (123)
+   Start at  16:56:19
+   Duration  2.75s (tests 79%, import 14%, transform 6%, worker 1%)
+
+    Isolate  7 workers spawned · ~78ms startup each (spawn + environment, per file)
+             at least ~468ms faster with isolate: false — reuses workers across files instead of one per file
+
+
+> bhandara-samiti@1.0.0 build
+> next build
+
+▲ Next.js 16.3.5 (Turbopack)
+- Environments: .env.local
+✓ Running next.config.ts took 23ms
+- Experiments (use with caution):
+  · serverActions
+
+  Creating an optimized production build ...
+✓ Compiled successfully in 753ms
+  Running TypeScript ...
+  Finished TypeScript in 1121ms ...
+  Collecting page data using 31 workers ...
+  Generating static pages using 31 workers (0/11) ...
+  Generating static pages using 31 workers (2/11) 
+  Generating static pages using 31 workers (5/11) 
+  Generating static pages using 31 workers (8/11) 
+✓ Generating static pages using 31 workers (11/11) in 193ms
+  Finalizing page optimization ...
+
+Route (app)
+┌ ƒ /
+├ ƒ /_not-found
+├ ƒ /about
+├ ƒ /admin
+├ ƒ /admin/[section]
+├ ƒ /admin/[section]/[id]
+├ ƒ /admin/login
+├ ƒ /admin/mfa
+├ ƒ /admin/notifications
+├ ƒ /admin/security
+├ ƒ /admin/settings
+├ ƒ /alerts
+├ ƒ /api/admin/auth
+├ ƒ /api/auth
+├ ƒ /api/bhandaras
+├ ƒ /api/bhandaras/[slug]
+├ ƒ /api/command
+├ ƒ /api/health
+├ ƒ /api/jobs/notifications
+├ ƒ /api/media
+├ ƒ /api/media/[id]
+├ ƒ /api/public/[kind]
+├ ƒ /api/push
+├ ƒ /auth/mfa
+├ ƒ /auth/sign-in
+├ ƒ /bhandaras
+├ ƒ /bhandaras/[slug]
+├ ƒ /contact
+├ ƒ /contributor
+├ ƒ /contributor/apply
+├ ƒ /contributor/listings/[id]
+├ ƒ /contributor/listings/[id]/review
+├ ƒ /contributor/new
+├ ƒ /contributor/profile
+├ ƒ /forbidden
+├ ƒ /guidelines
+├ ○ /icon.svg
+├ ƒ /join
+├ ƒ /map
+├ ƒ /privacy
+├ ƒ /regular-places
+├ ƒ /report
+├ ○ /robots.txt
+├ ƒ /search
+├ ƒ /sitemap.xml
+└ ƒ /terms
+
+
+ƒ Proxy (Middleware)
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

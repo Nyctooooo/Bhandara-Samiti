@@ -3,12 +3,12 @@
 ## Enforced in code
 
 - HttpOnly, SameSite=Lax session cookies; Secure in production. No browser-side Supabase session store.
-- Server user validation and database authorization on privileged operations. Admins require AAL2 plus active role and live Auth session, capped at 12 hours.
+- Server user validation and database authorization on privileged operations. Admins require signed password and TOTP authentication-method claims, AAL2, an active role and a live Auth session capped at 12 hours. Email OTP alone cannot establish admin access, even after TOTP elevation.
 - Strict Zod allowlists and separate database allowlists. Contributors cannot supply ownership, verification, approval or status fields.
 - RLS and SELECT-only grants on exposed base tables. Private tables are outside the exposed schema. Explicit RPC grants replace broad direct DML.
 - Version checks and transactional moderation. Approved records cannot be edited in place by contributors.
 - Exact origin checks for cookie-authenticated state changes; no permissive CORS.
-- Endpoint/action-specific distributed rate limits backed by an atomic PostgreSQL function. Turnstile verifies hostname and action for public message/report and OTP entry forms. Auth email limits use HMAC identifiers.
+- Endpoint/action-specific distributed rate limits backed by an atomic PostgreSQL function. Turnstile verifies hostname and action for public message/report, contributor OTP and admin password entry forms. Auth email limits use HMAC identifiers. Successful nonadmin password sign-ins through the admin endpoint are denied and their newly created session is signed out locally.
 - Nonce-based script CSP with `strict-dynamic`, object blocking, frame-ancestors none, base-uri/form-action restrictions, HSTS, nosniff, referrer and permissions policies. `unsafe-eval` is development-only. Inline style permission is intentionally retained for responsive map positions, Next Image sizing and Turnstile; arbitrary scripts are never permitted.
 - Plain-text user content rendered through React escaping. No application `dangerouslySetInnerHTML`, user-authored HTML or SQL interpolation.
 - Bounded request streams, file size/pixel limits, actual decoder/extension/MIME matching, still-image validation, WebP re-encoding and metadata stripping. Random object paths, five images per editable owned listing, private bucket, ownership/status recheck after upload.

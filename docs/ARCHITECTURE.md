@@ -17,7 +17,9 @@ Figma source: https://www.figma.com/design/Kfnyilrq6O0z3turm2fHjk?node-id=161-2.
 
 Email OTP sign-in creates a normal member account. Session tokens live in server-managed HttpOnly cookies; no Supabase browser client or localStorage token persistence is used. The proxy refreshes sessions, and the server validates the user independently. Contributor applications begin pending. Only an operator-provisioned admin can verify them.
 
-An admin must also have AAL2, an active `private.admins` record and a live Auth session younger than 12 hours. Admin eligibility alone grants no access to administrative data. The same predicate applies inside PostgreSQL, independently of the UI and route guards.
+An admin signs in at `/admin/login` with Supabase email/password and then completes TOTP at `/admin/mfa`. Admin access requires signed password and TOTP AMR claims, AAL2, an active `private.admins` record and a live Auth session younger than 12 hours. Admin eligibility alone grants no access to administrative data. The same predicate applies inside PostgreSQL, independently of the UI and route guards. Legacy `/auth/mfa` redirects to the new route; legacy MFA API actions delegate to the password-gated helper.
+
+The `(console)` route group protects dashboard, queues, settings, notifications and security without wrapping `/admin/login` in its own authentication guard. `SiteFrame` selects public or admin presentation only; it makes no authorization decisions. Dashboard data stays server-rendered. Sidebar/drawer and forms are small client components. All admin CSS is scoped under `.admin-root`.
 
 ## Writes
 

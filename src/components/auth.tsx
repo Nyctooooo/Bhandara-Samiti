@@ -1,7 +1,25 @@
 "use client";
+import Image from "next/image";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Captcha, post } from "./forms";
+
+function normalizeQrCodeDataUri(value: string) {
+  const trimmed = value.trim();
+  if (!trimmed.startsWith("data:image/svg+xml")) return trimmed;
+
+  const commaIndex = trimmed.indexOf(",");
+  if (commaIndex === -1) return trimmed;
+
+  const prefix = trimmed.slice(0, commaIndex).replace(/;utf-8$/i, ";charset=utf-8");
+  const payload = trimmed
+    .slice(commaIndex + 1)
+    .replace(/^[\s\u0000-\u001F\u007F]+|[\s\u0000-\u001F\u007F]+$/g, "");
+
+  const safePayload = payload.includes("<") ? encodeURIComponent(payload) : payload;
+  return `${prefix},${safePayload}`;
+}
+
 export function SignInForm({ nonce, next }: { nonce: string; next: string }) {
   const [email, setEmail] = useState(""),
     [sent, setSent] = useState(false),
@@ -103,24 +121,32 @@ export function SignInForm({ nonce, next }: { nonce: string; next: string }) {
     </form>
   );
 }
-export function Logout() {
+export function Logout({ admin = false }: { admin?: boolean }) {
   const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
   const router = useRouter();
   return (
     <>
       <button
         className="btn outline"
+        disabled={busy}
         onClick={async () => {
+          setBusy(true);
+          setError("");
           try {
-            await post("/api/auth", { action: "logout" });
-            router.push("/");
+            await post(admin ? "/api/admin/auth" : "/api/auth", {
+              action: "logout",
+            });
+            router.push(admin ? "/admin/login" : "/");
             router.refresh();
           } catch (e) {
             setError(e instanceof Error ? e.message : "Please try again.");
+          } finally {
+            setBusy(false);
           }
         }}
       >
-        Sign out everywhere
+        {busy ? "Signing out…" : "Sign out everywhere"}
       </button>
       <p role="status">{error}</p>
     </>
@@ -128,6 +154,7 @@ export function Logout() {
 }
 export function MFAForm() {
   const [factor, setFactor] = useState(""),
+    [qrCode, setQrCode] = useState(""),
     [secret, setSecret] = useState(""),
     [error, setError] = useState(""),
     [busy, setBusy] = useState(false);
@@ -140,9 +167,11 @@ export function MFAForm() {
           disabled={busy}
           onClick={async () => {
             setBusy(true);
+            setError("");
             try {
-              const r = await post("/api/auth", { action: "mfa-enroll" });
+              const r = await post("/api/admin/auth", { action: "mfa-enroll" });
               setFactor(r.factorId!);
+              setQrCode(r.qrCode || "");
               setSecret(r.secret || "");
             } catch (e) {
               setError(e instanceof Error ? e.message : "Please try again.");
@@ -159,14 +188,16 @@ export function MFAForm() {
           onSubmit={async (e) => {
             e.preventDefault();
             setBusy(true);
+            setError("");
             const code = new FormData(e.currentTarget).get("code");
             try {
-              await post("/api/auth", {
+              await post("/api/admin/auth", {
                 action: "mfa-verify",
                 factorId: factor,
                 code,
               });
               setSecret("");
+              setQrCode("");
               router.push("/admin");
               router.refresh();
             } catch (e) {
@@ -178,6 +209,15 @@ export function MFAForm() {
         >
           {secret && (
             <div className="notice">
+              {qrCode && (
+                <Image
+                  unoptimized
+                  src={normalizeQrCodeDataUri(qrCode)}
+                  alt="Authenticator setup QR code"
+                  width={220}
+                  height={220}
+                />
+              )}
               <p>
                 Add this setup key to your authenticator as a time-based code.
                 Keep it private.

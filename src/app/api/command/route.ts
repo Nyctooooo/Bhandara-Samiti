@@ -93,8 +93,18 @@ export async function POST(request: Request) {
       "inbox",
       "settings",
     ].includes(input.action);
-    if (admin && !who.access?.admin)
-      throw new HttpError(403, "An active admin session with MFA is required.");
+    if (
+      admin &&
+      !(
+        who.access?.admin &&
+        who.access.adminPassword &&
+        who.access.sessionActive
+      )
+    )
+      throw new HttpError(
+        403,
+        "An active admin password session with TOTP MFA is required.",
+      );
     if (
       ["save", "submit", "revise", "confirm"].includes(input.action) &&
       !who.access?.contributor &&

@@ -2,7 +2,8 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { adminSections, type AdminSection } from "@/lib/admin";
 import { requireAdmin } from "@/lib/server/guards";
-import { PageTitle, Unavailable } from "@/components/shell";
+import { Unavailable } from "@/components/shell";
+import { AdminEmpty, AdminSectionIntro } from "@/components/admin/dashboard";
 import { formatDate, formatTime } from "@/lib/domain";
 export default async function Queue({
   params,
@@ -33,9 +34,25 @@ export default async function Queue({
   const rows = data as unknown as Record<string, unknown>[] | null;
   return (
     <div className="stack">
-      <PageTitle
+      <AdminSectionIntro
         eyebrow={`ADMIN / ${section.toUpperCase()}`}
         title={cfg.title}
+        art={
+          section === "reports" || section === "audit"
+            ? "security"
+            : section === "messages"
+              ? "messages"
+              : "approvals"
+        }
+        copy={
+          section === "audit"
+            ? "Authentication and moderation events, recorded as they happen."
+            : section === "reports"
+              ? "Review community flags and keep meal information reliable."
+              : section === "messages"
+                ? "Listen, respond through your usual channels, and keep enquiries organized."
+                : "Review the people and places making free meals possible."
+        }
       />
       {cfg.statuses.length > 0 && (
         <form className="filters">
@@ -56,13 +73,16 @@ export default async function Queue({
       {error ? (
         <Unavailable />
       ) : !rows?.length ? (
-        <p className="notice">Nothing in this queue right now.</p>
+        <AdminEmpty>
+          Nothing matches this queue. Try another status or check back after the
+          next submission.
+        </AdminEmpty>
       ) : (
         rows.slice(0, 20).map((row) => (
           <article className="review-row" key={String(row.id)}>
             <div className="stack-sm">
               {row.status ? (
-                <span className="status">
+                <span className="status" data-status={String(row.status)}>
                   {String(row.status).replaceAll("_", " ")}
                 </span>
               ) : null}

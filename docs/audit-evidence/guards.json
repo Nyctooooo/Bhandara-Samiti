@@ -44,56 +44,56 @@
   {
     "name": "chromium",
     "route": "/admin",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "chromium",
     "route": "/admin/bhandaras",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "chromium",
     "route": "/admin/contributors",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "chromium",
     "route": "/admin/reports",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "chromium",
     "route": "/admin/messages",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "chromium",
     "route": "/admin/audit",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "chromium",
     "route": "/admin/settings",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "chromium",
     "route": "/auth/mfa",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=/auth/mfa",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
@@ -142,56 +142,56 @@
   {
     "name": "edge",
     "route": "/admin",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "edge",
     "route": "/admin/bhandaras",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "edge",
     "route": "/admin/contributors",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "edge",
     "route": "/admin/reports",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "edge",
     "route": "/admin/messages",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "edge",
     "route": "/admin/audit",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "edge",
     "route": "/admin/settings",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
   {
     "name": "edge",
     "route": "/auth/mfa",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=/auth/mfa",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": []
   },
@@ -206,12 +206,7 @@
       "/localhost:3143/regular-places?_rsc=9A1YNDf3vL_6gJQI due to access control checks.",
       "/localhost:3143/about?_rsc=9A1YNDf3vL_6gJQI due to access control checks.",
       "/localhost:3143/alerts?_rsc=9A1YNDf3vL_6gJQI due to access control checks.",
-      "/localhost:3143/join?_rsc=9A1YNDf3vL_6gJQI due to access control checks.",
-      "/localhost:3143/contact?_rsc=9A1YNDf3vL_6gJQI due to access control checks.",
-      "/localhost:3143/privacy?_rsc=9A1YNDf3vL_6gJQI due to access control checks.",
-      "/localhost:3143/terms?_rsc=9A1YNDf3vL_6gJQI due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=9A1YNDf3vL_6gJQI due to access control checks.",
-      "/localhost:3143/contributor?_rsc=fIfqsiWOfUFRY46p due to access control checks."
+      "/localhost:3143/join?_rsc=9A1YNDf3vL_6gJQI due to access control checks."
     ]
   },
   {
@@ -220,13 +215,12 @@
     "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
     "signInVisible": true,
     "errors": [
+      "/localhost:3143/?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
+      "/localhost:3143/bhandaras?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
+      "/localhost:3143/regular-places?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
+      "/localhost:3143/about?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
       "/localhost:3143/alerts?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
-      "/localhost:3143/join?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
-      "/localhost:3143/contact?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
-      "/localhost:3143/privacy?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
-      "/localhost:3143/terms?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
-      "/localhost:3143/contributor?_rsc=tmAE-fhwXl3BGj78 due to access control checks."
+      "/localhost:3143/join?_rsc=tmAE-fhwXl3BGj78 due to access control checks."
     ]
   },
   {
@@ -240,12 +234,7 @@
       "/localhost:3143/regular-places?_rsc=BbRYdXEoPaxkRJR3 due to access control checks.",
       "/localhost:3143/about?_rsc=BbRYdXEoPaxkRJR3 due to access control checks.",
       "/localhost:3143/alerts?_rsc=BbRYdXEoPaxkRJR3 due to access control checks.",
-      "/localhost:3143/join?_rsc=BbRYdXEoPaxkRJR3 due to access control checks.",
-      "/localhost:3143/contact?_rsc=BbRYdXEoPaxkRJR3 due to access control checks.",
-      "/localhost:3143/privacy?_rsc=BbRYdXEoPaxkRJR3 due to access control checks.",
-      "/localhost:3143/terms?_rsc=BbRYdXEoPaxkRJR3 due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=BbRYdXEoPaxkRJR3 due to access control checks.",
-      "/localhost:3143/contributor?_rsc=BbRYdXEoPaxkRJR3 due to access control checks."
+      "/localhost:3143/join?_rsc=BbRYdXEoPaxkRJR3 due to access control checks."
     ]
   },
   {
@@ -259,12 +248,7 @@
       "/localhost:3143/regular-places?_rsc=iSOvMqEskKpLaSa7 due to access control checks.",
       "/localhost:3143/about?_rsc=iSOvMqEskKpLaSa7 due to access control checks.",
       "/localhost:3143/alerts?_rsc=iSOvMqEskKpLaSa7 due to access control checks.",
-      "/localhost:3143/join?_rsc=iSOvMqEskKpLaSa7 due to access control checks.",
-      "/localhost:3143/contact?_rsc=iSOvMqEskKpLaSa7 due to access control checks.",
-      "/localhost:3143/privacy?_rsc=iSOvMqEskKpLaSa7 due to access control checks.",
-      "/localhost:3143/terms?_rsc=iSOvMqEskKpLaSa7 due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=iSOvMqEskKpLaSa7 due to access control checks.",
-      "/localhost:3143/contributor?_rsc=iSOvMqEskKpLaSa7 due to access control checks."
+      "/localhost:3143/join?_rsc=iSOvMqEskKpLaSa7 due to access control checks."
     ]
   },
   {
@@ -273,17 +257,8 @@
     "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
     "signInVisible": true,
     "errors": [
-      "/localhost:3143/?_rsc=pATyVa2jDId7fxkB due to access control checks.",
-      "/localhost:3143/bhandaras?_rsc=pATyVa2jDId7fxkB due to access control checks.",
-      "/localhost:3143/regular-places?_rsc=pATyVa2jDId7fxkB due to access control checks.",
-      "/localhost:3143/about?_rsc=pATyVa2jDId7fxkB due to access control checks.",
       "/localhost:3143/alerts?_rsc=pATyVa2jDId7fxkB due to access control checks.",
-      "/localhost:3143/join?_rsc=pATyVa2jDId7fxkB due to access control checks.",
-      "/localhost:3143/contact?_rsc=pATyVa2jDId7fxkB due to access control checks.",
-      "/localhost:3143/privacy?_rsc=pATyVa2jDId7fxkB due to access control checks.",
-      "/localhost:3143/terms?_rsc=pATyVa2jDId7fxkB due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=pATyVa2jDId7fxkB due to access control checks.",
-      "/localhost:3143/contributor?_rsc=pATyVa2jDId7fxkB due to access control checks."
+      "/localhost:3143/join?_rsc=pATyVa2jDId7fxkB due to access control checks."
     ]
   },
   {
@@ -292,165 +267,71 @@
     "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
     "signInVisible": true,
     "errors": [
+      "/localhost:3143/?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
+      "/localhost:3143/bhandaras?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
+      "/localhost:3143/regular-places?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
+      "/localhost:3143/about?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
       "/localhost:3143/alerts?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
-      "/localhost:3143/join?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
-      "/localhost:3143/contact?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
-      "/localhost:3143/privacy?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
-      "/localhost:3143/terms?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
-      "/localhost:3143/contributor?_rsc=2F0Glc0P6dc7AJqX due to access control checks."
+      "/localhost:3143/join?_rsc=2F0Glc0P6dc7AJqX due to access control checks."
     ]
   },
   {
     "name": "webkit",
     "route": "/admin",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
-    "errors": [
-      "/localhost:3143/?_rsc=xFVjKFL12UrVWmwy due to access control checks.",
-      "/localhost:3143/bhandaras?_rsc=xFVjKFL12UrVWmwy due to access control checks.",
-      "/localhost:3143/regular-places?_rsc=xFVjKFL12UrVWmwy due to access control checks.",
-      "/localhost:3143/about?_rsc=xFVjKFL12UrVWmwy due to access control checks.",
-      "/localhost:3143/alerts?_rsc=xFVjKFL12UrVWmwy due to access control checks.",
-      "/localhost:3143/join?_rsc=xFVjKFL12UrVWmwy due to access control checks.",
-      "/localhost:3143/contact?_rsc=xFVjKFL12UrVWmwy due to access control checks.",
-      "/localhost:3143/privacy?_rsc=xFVjKFL12UrVWmwy due to access control checks.",
-      "/localhost:3143/terms?_rsc=xFVjKFL12UrVWmwy due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=xFVjKFL12UrVWmwy due to access control checks.",
-      "/localhost:3143/contributor?_rsc=xFVjKFL12UrVWmwy due to access control checks."
-    ]
+    "errors": []
   },
   {
     "name": "webkit",
     "route": "/admin/bhandaras",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
-    "errors": [
-      "/localhost:3143/?_rsc=ZdIP-Jtr4WLXwmSs due to access control checks.",
-      "/localhost:3143/bhandaras?_rsc=ZdIP-Jtr4WLXwmSs due to access control checks.",
-      "/localhost:3143/regular-places?_rsc=ZdIP-Jtr4WLXwmSs due to access control checks.",
-      "/localhost:3143/about?_rsc=ZdIP-Jtr4WLXwmSs due to access control checks.",
-      "/localhost:3143/alerts?_rsc=ZdIP-Jtr4WLXwmSs due to access control checks.",
-      "/localhost:3143/join?_rsc=ZdIP-Jtr4WLXwmSs due to access control checks.",
-      "/localhost:3143/contact?_rsc=ZdIP-Jtr4WLXwmSs due to access control checks.",
-      "/localhost:3143/privacy?_rsc=ZdIP-Jtr4WLXwmSs due to access control checks.",
-      "/localhost:3143/terms?_rsc=ZdIP-Jtr4WLXwmSs due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=ZdIP-Jtr4WLXwmSs due to access control checks.",
-      "/localhost:3143/contributor?_rsc=ZdIP-Jtr4WLXwmSs due to access control checks."
-    ]
+    "errors": []
   },
   {
     "name": "webkit",
     "route": "/admin/contributors",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
-    "errors": [
-      "/localhost:3143/?_rsc=P7bUBuGRVrVbVtcr due to access control checks.",
-      "/localhost:3143/bhandaras?_rsc=P7bUBuGRVrVbVtcr due to access control checks.",
-      "/localhost:3143/regular-places?_rsc=P7bUBuGRVrVbVtcr due to access control checks.",
-      "/localhost:3143/about?_rsc=P7bUBuGRVrVbVtcr due to access control checks.",
-      "/localhost:3143/alerts?_rsc=P7bUBuGRVrVbVtcr due to access control checks.",
-      "/localhost:3143/join?_rsc=P7bUBuGRVrVbVtcr due to access control checks.",
-      "/localhost:3143/contact?_rsc=P7bUBuGRVrVbVtcr due to access control checks.",
-      "/localhost:3143/privacy?_rsc=P7bUBuGRVrVbVtcr due to access control checks.",
-      "/localhost:3143/terms?_rsc=P7bUBuGRVrVbVtcr due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=P7bUBuGRVrVbVtcr due to access control checks.",
-      "/localhost:3143/contributor?_rsc=P7bUBuGRVrVbVtcr due to access control checks."
-    ]
+    "errors": []
   },
   {
     "name": "webkit",
     "route": "/admin/reports",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
-    "errors": [
-      "/localhost:3143/?_rsc=whAqLDjI5WGXfW0J due to access control checks.",
-      "/localhost:3143/bhandaras?_rsc=whAqLDjI5WGXfW0J due to access control checks.",
-      "/localhost:3143/regular-places?_rsc=whAqLDjI5WGXfW0J due to access control checks.",
-      "/localhost:3143/about?_rsc=whAqLDjI5WGXfW0J due to access control checks.",
-      "/localhost:3143/alerts?_rsc=whAqLDjI5WGXfW0J due to access control checks.",
-      "/localhost:3143/join?_rsc=whAqLDjI5WGXfW0J due to access control checks.",
-      "/localhost:3143/contact?_rsc=whAqLDjI5WGXfW0J due to access control checks.",
-      "/localhost:3143/privacy?_rsc=whAqLDjI5WGXfW0J due to access control checks.",
-      "/localhost:3143/terms?_rsc=whAqLDjI5WGXfW0J due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=whAqLDjI5WGXfW0J due to access control checks.",
-      "/localhost:3143/contributor?_rsc=whAqLDjI5WGXfW0J due to access control checks."
-    ]
+    "errors": []
   },
   {
     "name": "webkit",
     "route": "/admin/messages",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
-    "errors": [
-      "/localhost:3143/?_rsc=hVJup_MpuGFa_jAU due to access control checks.",
-      "/localhost:3143/bhandaras?_rsc=hVJup_MpuGFa_jAU due to access control checks.",
-      "/localhost:3143/regular-places?_rsc=hVJup_MpuGFa_jAU due to access control checks.",
-      "/localhost:3143/about?_rsc=hVJup_MpuGFa_jAU due to access control checks.",
-      "/localhost:3143/alerts?_rsc=hVJup_MpuGFa_jAU due to access control checks.",
-      "/localhost:3143/join?_rsc=hVJup_MpuGFa_jAU due to access control checks.",
-      "/localhost:3143/contact?_rsc=hVJup_MpuGFa_jAU due to access control checks.",
-      "/localhost:3143/privacy?_rsc=hVJup_MpuGFa_jAU due to access control checks.",
-      "/localhost:3143/terms?_rsc=hVJup_MpuGFa_jAU due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=hVJup_MpuGFa_jAU due to access control checks.",
-      "/localhost:3143/contributor?_rsc=hVJup_MpuGFa_jAU due to access control checks."
-    ]
+    "errors": []
   },
   {
     "name": "webkit",
     "route": "/admin/audit",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
-    "errors": [
-      "/localhost:3143/?_rsc=6D6bIml12D019o5Y due to access control checks.",
-      "/localhost:3143/bhandaras?_rsc=6D6bIml12D019o5Y due to access control checks.",
-      "/localhost:3143/regular-places?_rsc=6D6bIml12D019o5Y due to access control checks.",
-      "/localhost:3143/about?_rsc=6D6bIml12D019o5Y due to access control checks.",
-      "/localhost:3143/alerts?_rsc=6D6bIml12D019o5Y due to access control checks.",
-      "/localhost:3143/join?_rsc=6D6bIml12D019o5Y due to access control checks.",
-      "/localhost:3143/contact?_rsc=6D6bIml12D019o5Y due to access control checks.",
-      "/localhost:3143/privacy?_rsc=6D6bIml12D019o5Y due to access control checks.",
-      "/localhost:3143/terms?_rsc=6D6bIml12D019o5Y due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=6D6bIml12D019o5Y due to access control checks.",
-      "/localhost:3143/contributor?_rsc=6D6bIml12D019o5Y due to access control checks."
-    ]
+    "errors": []
   },
   {
     "name": "webkit",
     "route": "/admin/settings",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fadmin",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
-    "errors": [
-      "/localhost:3143/?_rsc=wjdkQ0cNoTs8x99W due to access control checks.",
-      "/localhost:3143/bhandaras?_rsc=wjdkQ0cNoTs8x99W due to access control checks.",
-      "/localhost:3143/regular-places?_rsc=wjdkQ0cNoTs8x99W due to access control checks.",
-      "/localhost:3143/about?_rsc=wjdkQ0cNoTs8x99W due to access control checks.",
-      "/localhost:3143/alerts?_rsc=wjdkQ0cNoTs8x99W due to access control checks.",
-      "/localhost:3143/join?_rsc=wjdkQ0cNoTs8x99W due to access control checks.",
-      "/localhost:3143/contact?_rsc=wjdkQ0cNoTs8x99W due to access control checks.",
-      "/localhost:3143/privacy?_rsc=wjdkQ0cNoTs8x99W due to access control checks.",
-      "/localhost:3143/terms?_rsc=wjdkQ0cNoTs8x99W due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=wjdkQ0cNoTs8x99W due to access control checks.",
-      "/localhost:3143/contributor?_rsc=wjdkQ0cNoTs8x99W due to access control checks."
-    ]
+    "errors": []
   },
   {
     "name": "webkit",
     "route": "/auth/mfa",
-    "finalUrl": "https://localhost:3143/auth/sign-in?next=/auth/mfa",
+    "finalUrl": "https://localhost:3143/admin/login",
     "signInVisible": true,
     "errors": [
-      "/localhost:3143/?_rsc=8embtl4KFJ7xqUla due to access control checks.",
-      "/localhost:3143/bhandaras?_rsc=8embtl4KFJ7xqUla due to access control checks.",
-      "/localhost:3143/regular-places?_rsc=8embtl4KFJ7xqUla due to access control checks.",
-      "/localhost:3143/about?_rsc=8embtl4KFJ7xqUla due to access control checks.",
       "/localhost:3143/alerts?_rsc=8embtl4KFJ7xqUla due to access control checks.",
-      "/localhost:3143/join?_rsc=8embtl4KFJ7xqUla due to access control checks.",
-      "/localhost:3143/contact?_rsc=8embtl4KFJ7xqUla due to access control checks.",
-      "/localhost:3143/privacy?_rsc=8embtl4KFJ7xqUla due to access control checks.",
-      "/localhost:3143/terms?_rsc=8embtl4KFJ7xqUla due to access control checks.",
-      "/localhost:3143/guidelines?_rsc=8embtl4KFJ7xqUla due to access control checks.",
-      "/localhost:3143/contributor?_rsc=8embtl4KFJ7xqUla due to access control checks."
+      "/localhost:3143/join?_rsc=8embtl4KFJ7xqUla due to access control checks."
     ]
   }
 ]

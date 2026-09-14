@@ -1,0 +1,1211 @@
+{
+  "time": "2026-09-14T11:16:30.908Z",
+  "scope": "Read-only hosted catalog and anonymous HTTP probes; no account or data mutation",
+  "environment": {
+    "SUPABASE_SERVICE_ROLE_KEY": true,
+    "DATABASE_URL": true,
+    "TURNSTILE_SECRET_KEY": true,
+    "NEXT_PUBLIC_TURNSTILE_SITE_KEY": true,
+    "RATE_LIMIT_SALT": true,
+    "TRUSTED_PROXY": false,
+    "VAPID_PRIVATE_KEY": false,
+    "NEXT_PUBLIC_VAPID_PUBLIC_KEY": false,
+    "CRON_SECRET": false,
+    "VAPID_SUBJECT": false,
+    "BUY_ME_A_COFFEE_URL": false,
+    "originIsHttps": false
+  },
+  "catalog": {
+    "tables": [
+      {
+        "schema": "private",
+        "table": "admins",
+        "rls": false,
+        "force_rls": false
+      },
+      {
+        "schema": "private",
+        "table": "push_jobs",
+        "rls": false,
+        "force_rls": false
+      },
+      {
+        "schema": "private",
+        "table": "push_subscriptions",
+        "rls": false,
+        "force_rls": false
+      },
+      {
+        "schema": "private",
+        "table": "rate_limits",
+        "rls": false,
+        "force_rls": false
+      },
+      {
+        "schema": "public",
+        "table": "alert_preferences",
+        "rls": true,
+        "force_rls": false
+      },
+      {
+        "schema": "public",
+        "table": "audit_logs",
+        "rls": true,
+        "force_rls": false
+      },
+      {
+        "schema": "public",
+        "table": "bhandara_images",
+        "rls": true,
+        "force_rls": false
+      },
+      {
+        "schema": "public",
+        "table": "bhandaras",
+        "rls": true,
+        "force_rls": false
+      },
+      {
+        "schema": "public",
+        "table": "contact_messages",
+        "rls": true,
+        "force_rls": false
+      },
+      {
+        "schema": "public",
+        "table": "contributors",
+        "rls": true,
+        "force_rls": false
+      },
+      {
+        "schema": "public",
+        "table": "moderation_actions",
+        "rls": true,
+        "force_rls": false
+      },
+      {
+        "schema": "public",
+        "table": "notifications",
+        "rls": true,
+        "force_rls": false
+      },
+      {
+        "schema": "public",
+        "table": "profiles",
+        "rls": true,
+        "force_rls": false
+      },
+      {
+        "schema": "public",
+        "table": "reports",
+        "rls": true,
+        "force_rls": false
+      },
+      {
+        "schema": "public",
+        "table": "site_settings",
+        "rls": true,
+        "force_rls": false
+      }
+    ],
+    "policies": [
+      {
+        "schemaname": "public",
+        "tablename": "alert_preferences",
+        "policyname": "own_alerts",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "qual": "(user_id = auth.uid())",
+        "with_check": null
+      },
+      {
+        "schemaname": "public",
+        "tablename": "audit_logs",
+        "policyname": "admin_audit",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "qual": "private.is_admin()",
+        "with_check": null
+      },
+      {
+        "schemaname": "public",
+        "tablename": "bhandara_images",
+        "policyname": "own_image",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "qual": "(EXISTS ( SELECT 1\n   FROM bhandaras b\n  WHERE ((b.id = bhandara_images.bhandara_id) AND ((b.contributor_id = auth.uid()) OR private.is_admin()))))",
+        "with_check": null
+      },
+      {
+        "schemaname": "public",
+        "tablename": "bhandaras",
+        "policyname": "own_listing",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "qual": "((contributor_id = auth.uid()) OR private.is_admin())",
+        "with_check": null
+      },
+      {
+        "schemaname": "public",
+        "tablename": "contact_messages",
+        "policyname": "admin_messages",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "qual": "private.is_admin()",
+        "with_check": null
+      },
+      {
+        "schemaname": "public",
+        "tablename": "contributors",
+        "policyname": "own_contributor",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "qual": "((id = auth.uid()) OR private.is_admin())",
+        "with_check": null
+      },
+      {
+        "schemaname": "public",
+        "tablename": "moderation_actions",
+        "policyname": "admin_moderation",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "qual": "private.is_admin()",
+        "with_check": null
+      },
+      {
+        "schemaname": "public",
+        "tablename": "notifications",
+        "policyname": "own_notifications",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "qual": "(user_id = auth.uid())",
+        "with_check": null
+      },
+      {
+        "schemaname": "public",
+        "tablename": "profiles",
+        "policyname": "own_profile",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "qual": "((id = auth.uid()) OR private.is_admin())",
+        "with_check": null
+      },
+      {
+        "schemaname": "public",
+        "tablename": "reports",
+        "policyname": "admin_reports",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "qual": "private.is_admin()",
+        "with_check": null
+      },
+      {
+        "schemaname": "public",
+        "tablename": "site_settings",
+        "policyname": "admin_settings",
+        "roles": "{authenticated}",
+        "cmd": "SELECT",
+        "qual": "private.is_admin()",
+        "with_check": null
+      }
+    ],
+    "tableGrants": [
+      {
+        "table_schema": "public",
+        "table_name": "alert_preferences",
+        "grantee": "authenticated",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "audit_logs",
+        "grantee": "authenticated",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "bhandara_images",
+        "grantee": "authenticated",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "bhandaras",
+        "grantee": "authenticated",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "contact_messages",
+        "grantee": "authenticated",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "contributors",
+        "grantee": "authenticated",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "moderation_actions",
+        "grantee": "authenticated",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "notifications",
+        "grantee": "authenticated",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "profiles",
+        "grantee": "authenticated",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "anon",
+        "privilege_type": "DELETE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "anon",
+        "privilege_type": "INSERT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "anon",
+        "privilege_type": "REFERENCES"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "anon",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "anon",
+        "privilege_type": "TRIGGER"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "anon",
+        "privilege_type": "TRUNCATE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "anon",
+        "privilege_type": "UPDATE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "authenticated",
+        "privilege_type": "DELETE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "authenticated",
+        "privilege_type": "INSERT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "authenticated",
+        "privilege_type": "REFERENCES"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "authenticated",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "authenticated",
+        "privilege_type": "TRIGGER"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "authenticated",
+        "privilege_type": "TRUNCATE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_bhandaras",
+        "grantee": "authenticated",
+        "privilege_type": "UPDATE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "anon",
+        "privilege_type": "DELETE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "anon",
+        "privilege_type": "INSERT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "anon",
+        "privilege_type": "REFERENCES"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "anon",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "anon",
+        "privilege_type": "TRIGGER"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "anon",
+        "privilege_type": "TRUNCATE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "anon",
+        "privilege_type": "UPDATE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "authenticated",
+        "privilege_type": "DELETE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "authenticated",
+        "privilege_type": "INSERT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "authenticated",
+        "privilege_type": "REFERENCES"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "authenticated",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "authenticated",
+        "privilege_type": "TRIGGER"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "authenticated",
+        "privilege_type": "TRUNCATE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "public_images",
+        "grantee": "authenticated",
+        "privilege_type": "UPDATE"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "reports",
+        "grantee": "authenticated",
+        "privilege_type": "SELECT"
+      },
+      {
+        "table_schema": "public",
+        "table_name": "site_settings",
+        "grantee": "authenticated",
+        "privilege_type": "SELECT"
+      }
+    ],
+    "functions": [
+      {
+        "schema": "private",
+        "proname": "admin_password_session",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "schema": "private",
+        "proname": "assert_keys",
+        "security_definer": false,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "schema": "private",
+        "proname": "audit_change",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "schema": "private",
+        "proname": "is_admin",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "private",
+        "proname": "is_contributor",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "private",
+        "proname": "notify_listing",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "schema": "private",
+        "proname": "session_start",
+        "security_definer": false,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "accept_public_message",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "admin_delivery_summary",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "apply_contributor",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "claim_push_jobs",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "confirm_serving",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "consume_rate_limit",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "expire_push",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "finish_push_job",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "maintenance",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "manage_inbox",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "media_path",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "moderate_bhandara",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "my_access",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "read_notifications",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "record_auth_event",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "register_image",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "remove_image",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "remove_push",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "revise_bhandara",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "rls_auto_enable",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=pg_catalog"
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "save_bhandara",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "save_profile",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "save_push",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "search_bhandaras",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "set_alerts",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "set_contributor_status",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "set_submissions",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+      },
+      {
+        "schema": "public",
+        "proname": "submit_bhandara",
+        "security_definer": true,
+        "proconfig": [
+          "search_path=\"\""
+        ],
+        "acl": "{postgres=X/postgres,service_role=X/postgres,authenticated=X/postgres}"
+      }
+    ],
+    "bucket": [
+      {
+        "id": "bhandara-media",
+        "public": false,
+        "file_size_limit": "5242880",
+        "allowed_mime_types": [
+          "image/webp"
+        ]
+      }
+    ],
+    "migrations": {
+      "errorCode": "42P01"
+    },
+    "counts": [
+      {
+        "public_listings": "0",
+        "active_admins": "1",
+        "verified_contributors": "0"
+      }
+    ],
+    "indexes": [
+      {
+        "schemaname": "private",
+        "tablename": "admins",
+        "indexname": "admins_pkey",
+        "indexdef": "CREATE UNIQUE INDEX admins_pkey ON private.admins USING btree (user_id)"
+      },
+      {
+        "schemaname": "private",
+        "tablename": "push_jobs",
+        "indexname": "push_jobs_notification_id_key",
+        "indexdef": "CREATE UNIQUE INDEX push_jobs_notification_id_key ON private.push_jobs USING btree (notification_id)"
+      },
+      {
+        "schemaname": "private",
+        "tablename": "push_jobs",
+        "indexname": "push_jobs_pkey",
+        "indexdef": "CREATE UNIQUE INDEX push_jobs_pkey ON private.push_jobs USING btree (id)"
+      },
+      {
+        "schemaname": "private",
+        "tablename": "push_subscriptions",
+        "indexname": "push_subscriptions_pkey",
+        "indexdef": "CREATE UNIQUE INDEX push_subscriptions_pkey ON private.push_subscriptions USING btree (endpoint)"
+      },
+      {
+        "schemaname": "private",
+        "tablename": "rate_limits",
+        "indexname": "rate_limits_pkey",
+        "indexdef": "CREATE UNIQUE INDEX rate_limits_pkey ON private.rate_limits USING btree (key)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "alert_preferences",
+        "indexname": "alert_preferences_pkey",
+        "indexdef": "CREATE UNIQUE INDEX alert_preferences_pkey ON public.alert_preferences USING btree (user_id)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "alert_preferences",
+        "indexname": "preferences_campus",
+        "indexdef": "CREATE INDEX preferences_campus ON public.alert_preferences USING btree (campus) WHERE enabled"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "audit_logs",
+        "indexname": "audit_logs_pkey",
+        "indexdef": "CREATE UNIQUE INDEX audit_logs_pkey ON public.audit_logs USING btree (id)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "audit_logs",
+        "indexname": "audit_recent",
+        "indexdef": "CREATE INDEX audit_recent ON public.audit_logs USING btree (created_at DESC)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "bhandara_images",
+        "indexname": "bhandara_images_object_path_key",
+        "indexdef": "CREATE UNIQUE INDEX bhandara_images_object_path_key ON public.bhandara_images USING btree (object_path)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "bhandara_images",
+        "indexname": "bhandara_images_pkey",
+        "indexdef": "CREATE UNIQUE INDEX bhandara_images_pkey ON public.bhandara_images USING btree (id)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "bhandara_images",
+        "indexname": "images_listing",
+        "indexdef": "CREATE INDEX images_listing ON public.bhandara_images USING btree (bhandara_id)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "bhandaras",
+        "indexname": "bhandara_owner",
+        "indexdef": "CREATE INDEX bhandara_owner ON public.bhandaras USING btree (contributor_id, created_at DESC)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "bhandaras",
+        "indexname": "bhandara_public_filter",
+        "indexdef": "CREATE INDEX bhandara_public_filter ON public.bhandaras USING btree (status, campus, starts_at)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "bhandaras",
+        "indexname": "bhandara_search",
+        "indexdef": "CREATE INDEX bhandara_search ON public.bhandaras USING gin (to_tsvector('english'::regconfig, ((((((title || ' '::text) || venue) || ' '::text) || locality) || ' '::text) || city)))"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "bhandaras",
+        "indexname": "bhandaras_pkey",
+        "indexdef": "CREATE UNIQUE INDEX bhandaras_pkey ON public.bhandaras USING btree (id)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "bhandaras",
+        "indexname": "bhandaras_slug_key",
+        "indexdef": "CREATE UNIQUE INDEX bhandaras_slug_key ON public.bhandaras USING btree (slug)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "bhandaras",
+        "indexname": "one_open_revision",
+        "indexdef": "CREATE UNIQUE INDEX one_open_revision ON public.bhandaras USING btree (replaces_id) WHERE (status = ANY (ARRAY['draft'::text, 'pending'::text, 'changes_requested'::text]))"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "contact_messages",
+        "indexname": "contact_messages_pkey",
+        "indexdef": "CREATE UNIQUE INDEX contact_messages_pkey ON public.contact_messages USING btree (id)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "contact_messages",
+        "indexname": "messages_queue",
+        "indexdef": "CREATE INDEX messages_queue ON public.contact_messages USING btree (status, created_at DESC)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "contributors",
+        "indexname": "contributors_code_key",
+        "indexdef": "CREATE UNIQUE INDEX contributors_code_key ON public.contributors USING btree (code)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "contributors",
+        "indexname": "contributors_pkey",
+        "indexdef": "CREATE UNIQUE INDEX contributors_pkey ON public.contributors USING btree (id)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "moderation_actions",
+        "indexname": "moderation_actions_pkey",
+        "indexdef": "CREATE UNIQUE INDEX moderation_actions_pkey ON public.moderation_actions USING btree (id)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "moderation_actions",
+        "indexname": "moderation_listing",
+        "indexdef": "CREATE INDEX moderation_listing ON public.moderation_actions USING btree (bhandara_id, created_at DESC)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "notifications",
+        "indexname": "notifications_owner",
+        "indexdef": "CREATE INDEX notifications_owner ON public.notifications USING btree (user_id, created_at DESC)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "notifications",
+        "indexname": "notifications_pkey",
+        "indexdef": "CREATE UNIQUE INDEX notifications_pkey ON public.notifications USING btree (id)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "profiles",
+        "indexname": "profiles_pkey",
+        "indexdef": "CREATE UNIQUE INDEX profiles_pkey ON public.profiles USING btree (id)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "reports",
+        "indexname": "reports_pkey",
+        "indexdef": "CREATE UNIQUE INDEX reports_pkey ON public.reports USING btree (id)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "reports",
+        "indexname": "reports_queue",
+        "indexdef": "CREATE INDEX reports_queue ON public.reports USING btree (status, created_at DESC)"
+      },
+      {
+        "schemaname": "public",
+        "tablename": "site_settings",
+        "indexname": "site_settings_pkey",
+        "indexdef": "CREATE UNIQUE INDEX site_settings_pkey ON public.site_settings USING btree (id)"
+      }
+    ]
+  },
+  "publicProbes": [
+    {
+      "path": "/auth/v1/settings",
+      "status": 200,
+      "code": null,
+      "emailEnabled": true,
+      "disableSignup": false
+    },
+    {
+      "path": "/rest/v1/public_bhandaras?select=id&limit=0",
+      "status": 200,
+      "code": null
+    },
+    {
+      "path": "/rest/v1/bhandaras?select=id&limit=0",
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "path": "/rest/v1/contributors?select=id&limit=0",
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "path": "/rest/v1/audit_logs?select=id&limit=0",
+      "status": 401,
+      "code": "42501"
+    },
+    {
+      "path": "/storage/v1/object/public/bhandara-media/audit-nonexistent.webp",
+      "status": 400,
+      "code": "NoSuchBucket"
+    }
+  ],
+  "localMigrationMatch": [
+    {
+      "name": "202609130001_core.sql",
+      "applied": null,
+      "matches": null
+    },
+    {
+      "name": "202609130002_search_media.sql",
+      "applied": null,
+      "matches": null
+    },
+    {
+      "name": "202609130003_storage.sql",
+      "applied": null,
+      "matches": null
+    },
+    {
+      "name": "202609130004_auth_audit.sql",
+      "applied": null,
+      "matches": null
+    },
+    {
+      "name": "202609130005_admin_sessions.sql",
+      "applied": null,
+      "matches": null
+    },
+    {
+      "name": "202609130006_session_integrity.sql",
+      "applied": null,
+      "matches": null
+    },
+    {
+      "name": "202609140007_admin_password.sql",
+      "applied": null,
+      "matches": null
+    }
+  ],
+  "functionComparison": [
+    {
+      "signature": "private.notify_listing(b bhandaras)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "private.is_contributor()",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.save_profile(display_name text)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.apply_contributor(payload jsonb)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.read_notifications()",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.remove_image(actor uuid, image_id uuid)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.my_access()",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "private.audit_change()",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "private.assert_keys(payload jsonb, keys text[])",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "private.is_admin()",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.save_bhandara(payload jsonb, listing_id uuid, expected_version integer)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.submit_bhandara(listing_id uuid, expected_version integer)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.revise_bhandara(listing_id uuid)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.moderate_bhandara(listing_id uuid, expected_version integer, decision text, feedback text, private_note text)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.set_contributor_status(contributor_id uuid, new_status text, feedback text)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.set_alerts(area text, enabled boolean)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.manage_inbox(kind text, item_id uuid, new_status text)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.set_submissions(enabled boolean)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.consume_rate_limit(key text, maximum integer, seconds integer)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.accept_public_message(kind text, payload jsonb)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.search_bhandaras(query text, area text, timing text, food_category text, regular_only boolean, on_date date, lat double precision, lng double precision, radius double precision, page_number integer)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.register_image(actor uuid, listing_id uuid, object_path text, alt text)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.remove_push(actor uuid, endpoint text)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.media_path(image_id uuid, actor uuid, admin_access boolean)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.save_push(actor uuid, subscription jsonb)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.claim_push_jobs()",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.finish_push_job(job_id uuid, success boolean)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.expire_push(endpoint text)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.maintenance()",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "private.session_start(first_start timestamp with time zone, first_end timestamp with time zone, repeats boolean, days integer[], at_time timestamp with time zone)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.record_auth_event(event_name text)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.confirm_serving(listing_id uuid, ended boolean)",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "private.admin_password_session()",
+      "present": true,
+      "bodyMatchesLocal": true
+    },
+    {
+      "signature": "public.admin_delivery_summary()",
+      "present": true,
+      "bodyMatchesLocal": true
+    }
+  ]
+}

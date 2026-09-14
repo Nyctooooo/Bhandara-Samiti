@@ -20,7 +20,7 @@ try {
     id,
   ]);
   if (!user.rows.length)
-    throw new Error("Sign in normally first; that user does not exist.");
+    throw new Error("Create the Auth user in Supabase first; that user does not exist.");
   await client.query(
     "insert into private.admins(user_id) values($1) on conflict(user_id) do update set active=true",
     [id],
@@ -30,7 +30,7 @@ try {
     [id],
   );
   await client.query("commit");
-  console.log("Admin role provisioned. MFA enrollment is still mandatory.");
+  console.log("Admin role provisioned. Set a strong password through Supabase Auth, then use /admin/login. TOTP MFA remains mandatory.");
 } catch (e) {
   await client.query("rollback");
   console.error(

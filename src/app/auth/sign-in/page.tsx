@@ -24,7 +24,7 @@ export default async function SignIn({
       <div className="form-panel">
         {params.reason === "expired" && (
           <p className="notice info">
-            Your admin session has expired. Sign in again to start a fresh
+            Your session has expired. Sign in again to start a fresh
             session.
           </p>
         )}

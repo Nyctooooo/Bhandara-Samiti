@@ -20,4 +20,5 @@ test("security headers and client hydration work together", async ({
   const privateResponse = await request.get("/api/health");
   expect(privateResponse.headers()["cache-control"]).toContain("no-store");
   expect(await privateResponse.json()).toEqual({ status: "ok" });
+  expect((await request.get("/dev/set-admin-password")).status()).toBe(404);
 });

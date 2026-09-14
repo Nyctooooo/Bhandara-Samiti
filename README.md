@@ -16,7 +16,7 @@ Open http://localhost:3000. `.env.local` already contains the owner-supplied pub
 - Approved desktop/mobile visual identity, 3D artwork, reduced-motion support, keyboard navigation, area filters and coffee section.
 - Public search, meal details, recurring places, coordinate map/directions, sharing, reporting, contact, about and community pages.
 - Email OTP accounts, private profiles, contributor applications, draft editing, image processing, review submissions and feedback.
-- Admin MFA/session checks, contributor verification/suspension, approval/rejection/changes, archives, report/message queues, audit log and submission settings.
+- Separate admin email/password + mandatory TOTP sign-in, a responsive editorial command center, contributor verification/suspension, approval/rejection/changes, archives, report/message queues, notification delivery totals, audit and security/settings.
 - In-app area alerts and optional device Web Push with a leased delivery queue.
 - SQL migrations, RLS/grants, strict validation, CSRF/origin protection, distributed limits, CAPTCHA hooks, nonce CSP, private media and redacted errors.
 
@@ -35,6 +35,7 @@ Tests use synthetic local fixtures. The PostgreSQL policy tests run through PGli
 
 ## Handover
 
+- [Admin redesign, setup and test instructions](docs/ADMIN-HANDOVER.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Environment and Supabase setup](docs/ENVIRONMENT.md)
 - [Database and migrations](docs/DATABASE.md)

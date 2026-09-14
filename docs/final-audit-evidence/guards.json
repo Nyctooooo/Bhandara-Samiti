@@ -1,0 +1,337 @@
+[
+  {
+    "name": "chromium",
+    "route": "/contributor",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "route": "/contributor/new",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "route": "/contributor/profile",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "route": "/contributor/apply",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "route": "/contributor/listings/11111111-1111-4111-8111-111111111111",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "route": "/contributor/listings/11111111-1111-4111-8111-111111111111/review",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "route": "/admin",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "route": "/admin/bhandaras",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "route": "/admin/contributors",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "route": "/admin/reports",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "route": "/admin/messages",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "route": "/admin/audit",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "route": "/admin/settings",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "chromium",
+    "route": "/auth/mfa",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/contributor",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/contributor/new",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/contributor/profile",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/contributor/apply",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/contributor/listings/11111111-1111-4111-8111-111111111111",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/contributor/listings/11111111-1111-4111-8111-111111111111/review",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/admin",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/admin/bhandaras",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/admin/contributors",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/admin/reports",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/admin/messages",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/admin/audit",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/admin/settings",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "edge",
+    "route": "/auth/mfa",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "webkit",
+    "route": "/contributor",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": [
+      "/localhost:3143/?_rsc=9A1YNDf3vL_6gJQI due to access control checks.",
+      "/localhost:3143/bhandaras?_rsc=9A1YNDf3vL_6gJQI due to access control checks.",
+      "/localhost:3143/regular-places?_rsc=9A1YNDf3vL_6gJQI due to access control checks.",
+      "/localhost:3143/about?_rsc=9A1YNDf3vL_6gJQI due to access control checks.",
+      "/localhost:3143/alerts?_rsc=9A1YNDf3vL_6gJQI due to access control checks.",
+      "/localhost:3143/join?_rsc=9A1YNDf3vL_6gJQI due to access control checks."
+    ]
+  },
+  {
+    "name": "webkit",
+    "route": "/contributor/new",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": [
+      "/localhost:3143/?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
+      "/localhost:3143/bhandaras?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
+      "/localhost:3143/regular-places?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
+      "/localhost:3143/about?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
+      "/localhost:3143/alerts?_rsc=tmAE-fhwXl3BGj78 due to access control checks.",
+      "/localhost:3143/join?_rsc=tmAE-fhwXl3BGj78 due to access control checks."
+    ]
+  },
+  {
+    "name": "webkit",
+    "route": "/contributor/profile",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": [
+      "/localhost:3143/?_rsc=BbRYdXEoPaxkRJR3 due to access control checks.",
+      "/localhost:3143/bhandaras?_rsc=BbRYdXEoPaxkRJR3 due to access control checks.",
+      "/localhost:3143/regular-places?_rsc=BbRYdXEoPaxkRJR3 due to access control checks.",
+      "/localhost:3143/about?_rsc=BbRYdXEoPaxkRJR3 due to access control checks.",
+      "/localhost:3143/alerts?_rsc=BbRYdXEoPaxkRJR3 due to access control checks.",
+      "/localhost:3143/join?_rsc=BbRYdXEoPaxkRJR3 due to access control checks."
+    ]
+  },
+  {
+    "name": "webkit",
+    "route": "/contributor/apply",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": [
+      "/localhost:3143/?_rsc=iSOvMqEskKpLaSa7 due to access control checks.",
+      "/localhost:3143/bhandaras?_rsc=iSOvMqEskKpLaSa7 due to access control checks.",
+      "/localhost:3143/regular-places?_rsc=iSOvMqEskKpLaSa7 due to access control checks.",
+      "/localhost:3143/about?_rsc=iSOvMqEskKpLaSa7 due to access control checks.",
+      "/localhost:3143/alerts?_rsc=iSOvMqEskKpLaSa7 due to access control checks.",
+      "/localhost:3143/join?_rsc=iSOvMqEskKpLaSa7 due to access control checks."
+    ]
+  },
+  {
+    "name": "webkit",
+    "route": "/contributor/listings/11111111-1111-4111-8111-111111111111",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": [
+      "/localhost:3143/alerts?_rsc=pATyVa2jDId7fxkB due to access control checks.",
+      "/localhost:3143/join?_rsc=pATyVa2jDId7fxkB due to access control checks."
+    ]
+  },
+  {
+    "name": "webkit",
+    "route": "/contributor/listings/11111111-1111-4111-8111-111111111111/review",
+    "finalUrl": "https://localhost:3143/auth/sign-in?next=%2Fcontributor",
+    "signInVisible": true,
+    "errors": [
+      "/localhost:3143/?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
+      "/localhost:3143/bhandaras?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
+      "/localhost:3143/regular-places?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
+      "/localhost:3143/about?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
+      "/localhost:3143/alerts?_rsc=2F0Glc0P6dc7AJqX due to access control checks.",
+      "/localhost:3143/join?_rsc=2F0Glc0P6dc7AJqX due to access control checks."
+    ]
+  },
+  {
+    "name": "webkit",
+    "route": "/admin",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "webkit",
+    "route": "/admin/bhandaras",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "webkit",
+    "route": "/admin/contributors",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "webkit",
+    "route": "/admin/reports",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "webkit",
+    "route": "/admin/messages",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "webkit",
+    "route": "/admin/audit",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "webkit",
+    "route": "/admin/settings",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": []
+  },
+  {
+    "name": "webkit",
+    "route": "/auth/mfa",
+    "finalUrl": "https://localhost:3143/admin/login",
+    "signInVisible": true,
+    "errors": [
+      "/localhost:3143/alerts?_rsc=8embtl4KFJ7xqUla due to access control checks.",
+      "/localhost:3143/join?_rsc=8embtl4KFJ7xqUla due to access control checks."
+    ]
+  }
+]

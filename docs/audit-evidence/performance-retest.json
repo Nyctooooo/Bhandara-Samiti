@@ -4,12 +4,47 @@
     "visibility": "visible",
     "lcp": [
       {
-        "startTime": 1664,
+        "startTime": 556,
+        "size": 6840
+      },
+      {
+        "startTime": 884,
         "size": 315844
       }
     ],
-    "cls": [],
-    "shifts": [],
+    "cls": [
+      0.00003960905349794239
+    ],
+    "shifts": [
+      {
+        "time": 552.5,
+        "value": 0.00003960905349794239,
+        "sources": [
+          {
+            "previous": {
+              "x": 48,
+              "y": 25.484375,
+              "width": 224,
+              "height": 49,
+              "top": 25.484375,
+              "right": 272,
+              "bottom": 74.484375,
+              "left": 48
+            },
+            "current": {
+              "x": 48,
+              "y": 19.484375,
+              "width": 224,
+              "height": 49,
+              "top": 19.484375,
+              "right": 272,
+              "bottom": 68.484375,
+              "left": 48
+            }
+          }
+        ]
+      }
+    ],
     "events": [
       {
         "duration": 32,
@@ -57,7 +92,7 @@
       },
       {
         "duration": 32,
-        "interactionId": 4768
+        "interactionId": 2407
       },
       {
         "duration": 32,
@@ -65,7 +100,7 @@
       },
       {
         "duration": 32,
-        "interactionId": 4768
+        "interactionId": 2407
       },
       {
         "duration": 32,
@@ -73,7 +108,7 @@
       },
       {
         "duration": 32,
-        "interactionId": 4768
+        "interactionId": 2407
       },
       {
         "duration": 24,
@@ -81,50 +116,6 @@
       },
       {
         "duration": 24,
-        "interactionId": 0
-      },
-      {
-        "duration": 16,
-        "interactionId": 0
-      },
-      {
-        "duration": 16,
-        "interactionId": 0
-      },
-      {
-        "duration": 16,
-        "interactionId": 0
-      },
-      {
-        "duration": 16,
-        "interactionId": 0
-      },
-      {
-        "duration": 16,
-        "interactionId": 0
-      },
-      {
-        "duration": 16,
-        "interactionId": 0
-      },
-      {
-        "duration": 16,
-        "interactionId": 0
-      },
-      {
-        "duration": 16,
-        "interactionId": 0
-      },
-      {
-        "duration": 16,
-        "interactionId": 0
-      },
-      {
-        "duration": 16,
-        "interactionId": 0
-      },
-      {
-        "duration": 16,
         "interactionId": 0
       }
     ],
@@ -145,23 +136,27 @@
       "soft-navigation",
       "visibility-state"
     ],
-    "ttfb": 30.700000002980232,
+    "ttfb": 25.400000005960464,
     "resources": [
       {
         "name": "https://localhost:3143/_next/image?url=%2Fart%2Fhero-cutout.png&w=640&q=75",
         "bytes": 73100
       },
       {
-        "name": "https://localhost:3143/_next/static/chunks/14fogg9l9f_ak.css",
-        "bytes": 6036
+        "name": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+        "bytes": 6289
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
+        "bytes": 7914
       },
       {
         "name": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
         "bytes": 2651
       },
       {
-        "name": "https://localhost:3143/_next/static/chunks/19mx3mg6lkumu.js",
-        "bytes": 7914
+        "name": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
+        "bytes": 45395
       },
       {
         "name": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
@@ -172,16 +167,12 @@
         "bytes": 4603
       },
       {
+        "name": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+        "bytes": 7872
+      },
+      {
         "name": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
         "bytes": 5892
-      },
-      {
-        "name": "https://localhost:3143/_next/static/chunks/1of8d6q9g7re6.js",
-        "bytes": 7760
-      },
-      {
-        "name": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
-        "bytes": 45395
       },
       {
         "name": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
@@ -196,20 +187,64 @@
         "bytes": 18912
       },
       {
-        "name": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
-        "bytes": 14512
-      },
-      {
         "name": "https://localhost:3143/_next/static/media/ibm-plex-mono-latin-500-normal.11q3guvgd1r20.woff2",
         "bytes": 15188
       },
       {
-        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fserving-stack.png&w=384&q=75",
-        "bytes": 31652
+        "name": "https://localhost:3143/_next/static/media/manrope-latin-700-normal.22dwiag9_pj68.woff2",
+        "bytes": 14512
+      },
+      {
+        "name": "https://localhost:3143/bhandaras?_rsc=5CB68i4pnAekjehf",
+        "bytes": 467
+      },
+      {
+        "name": "https://localhost:3143/regular-places?_rsc=5CB68i4pnAekjehf",
+        "bytes": 471
+      },
+      {
+        "name": "https://localhost:3143/about?_rsc=5CB68i4pnAekjehf",
+        "bytes": 465
+      },
+      {
+        "name": "https://localhost:3143/alerts?_rsc=5CB68i4pnAekjehf",
+        "bytes": 465
+      },
+      {
+        "name": "https://localhost:3143/join?_rsc=5CB68i4pnAekjehf",
+        "bytes": 464
+      },
+      {
+        "name": "https://localhost:3143/?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1151
+      },
+      {
+        "name": "https://localhost:3143/bhandaras?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1187
+      },
+      {
+        "name": "https://localhost:3143/regular-places?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1162
+      },
+      {
+        "name": "https://localhost:3143/about?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1158
+      },
+      {
+        "name": "https://localhost:3143/alerts?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1178
+      },
+      {
+        "name": "https://localhost:3143/join?_rsc=tXyZJ52UQVBCVsD3",
+        "bytes": 1156
       },
       {
         "name": "https://localhost:3143/art/coffee.svg",
         "bytes": 1187
+      },
+      {
+        "name": "https://localhost:3143/_next/image?url=%2Fart%2Fserving-stack.png&w=384&q=75",
+        "bytes": 31652
       },
       {
         "name": "https://localhost:3143/_next/image?url=%2Fart%2Falerts-cutout.png&w=384&q=75",
@@ -220,52 +255,8 @@
         "bytes": 13908
       },
       {
-        "name": "https://localhost:3143/bhandaras?_rsc=5CB68i4pnAekjehf",
-        "bytes": 465
-      },
-      {
-        "name": "https://localhost:3143/regular-places?_rsc=5CB68i4pnAekjehf",
-        "bytes": 469
-      },
-      {
-        "name": "https://localhost:3143/about?_rsc=5CB68i4pnAekjehf",
-        "bytes": 463
-      },
-      {
-        "name": "https://localhost:3143/alerts?_rsc=5CB68i4pnAekjehf",
-        "bytes": 464
-      },
-      {
-        "name": "https://localhost:3143/join?_rsc=5CB68i4pnAekjehf",
-        "bytes": 462
-      },
-      {
-        "name": "https://localhost:3143/?_rsc=tXyZJ52UQVBCVsD3",
-        "bytes": 1151
-      },
-      {
-        "name": "https://localhost:3143/bhandaras?_rsc=tXyZJ52UQVBCVsD3",
-        "bytes": 1189
-      },
-      {
-        "name": "https://localhost:3143/regular-places?_rsc=tXyZJ52UQVBCVsD3",
-        "bytes": 1164
-      },
-      {
-        "name": "https://localhost:3143/about?_rsc=tXyZJ52UQVBCVsD3",
-        "bytes": 1159
-      },
-      {
-        "name": "https://localhost:3143/alerts?_rsc=tXyZJ52UQVBCVsD3",
-        "bytes": 1180
-      },
-      {
-        "name": "https://localhost:3143/join?_rsc=tXyZJ52UQVBCVsD3",
-        "bytes": 1157
-      },
-      {
         "name": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=5CB68i4pnAekjehf",
-        "bytes": 483
+        "bytes": 485
       },
       {
         "name": "https://localhost:3143/map?when=all&page=1&radius=3&_rsc=tXyZJ52UQVBCVsD3",
@@ -273,7 +264,7 @@
       },
       {
         "name": "https://localhost:3143/map?_rsc=5CB68i4pnAekjehf",
-        "bytes": 462
+        "bytes": 464
       }
     ],
     "note": "Single cold local lab sample with unavailable backend. Event duration is not field INP."
@@ -283,51 +274,20 @@
     "visibility": "visible",
     "lcp": [
       {
-        "startTime": 696,
-        "size": 39680
+        "startTime": 596,
+        "size": 3996
       },
       {
-        "startTime": 1164,
+        "startTime": 984,
         "size": 63986
       }
     ],
     "cls": [
-      0.5343601895734598,
       0.03888858052581352
     ],
     "shifts": [
       {
-        "time": 1142.3999999985099,
-        "value": 0.5343601895734598,
-        "sources": [
-          {
-            "tag": "FOOTER",
-            "className": "footer",
-            "previous": {
-              "x": 0,
-              "y": 392.5,
-              "width": 390,
-              "height": 451.5,
-              "top": 392.5,
-              "right": 390,
-              "bottom": 844,
-              "left": 0
-            },
-            "current": {
-              "x": 0,
-              "y": 0,
-              "width": 0,
-              "height": 0,
-              "top": 0,
-              "right": 0,
-              "bottom": 0,
-              "left": 0
-            }
-          }
-        ]
-      },
-      {
-        "time": 1587.6999999955297,
+        "time": 1315.5,
         "value": 0.03888858052581352,
         "sources": [
           {
@@ -445,64 +405,64 @@
     ],
     "events": [
       {
-        "duration": 64,
+        "duration": 24,
         "interactionId": 0
       },
       {
-        "duration": 64,
+        "duration": 24,
         "interactionId": 0
       },
       {
-        "duration": 64,
+        "duration": 24,
         "interactionId": 0
       },
       {
-        "duration": 64,
+        "duration": 24,
         "interactionId": 0
       },
       {
-        "duration": 64,
+        "duration": 24,
         "interactionId": 0
       },
       {
-        "duration": 64,
+        "duration": 24,
         "interactionId": 0
       },
       {
-        "duration": 64,
+        "duration": 24,
         "interactionId": 0
       },
       {
-        "duration": 64,
+        "duration": 24,
         "interactionId": 0
       },
       {
-        "duration": 64,
+        "duration": 24,
         "interactionId": 0
       },
       {
-        "duration": 64,
+        "duration": 24,
         "interactionId": 0
       },
       {
-        "duration": 64,
-        "interactionId": 4420
+        "duration": 24,
+        "interactionId": 3176
       },
       {
-        "duration": 64,
+        "duration": 24,
         "interactionId": 0
       },
       {
-        "duration": 64,
-        "interactionId": 4420
+        "duration": 24,
+        "interactionId": 3176
       },
       {
-        "duration": 64,
+        "duration": 24,
         "interactionId": 0
       },
       {
-        "duration": 64,
-        "interactionId": 4420
+        "duration": 24,
+        "interactionId": 3176
       },
       {
         "duration": 24,
@@ -570,7 +530,7 @@
       "soft-navigation",
       "visibility-state"
     ],
-    "ttfb": 21.100000001490116,
+    "ttfb": 10.699999988079071,
     "resources": [
       {
         "name": "https://localhost:3143/_next/image?url=%2Fart%2Fhero-cutout.png&w=384&q=75",
@@ -581,8 +541,8 @@
         "bytes": 73100
       },
       {
-        "name": "https://localhost:3143/_next/static/chunks/14fogg9l9f_ak.css",
-        "bytes": 6036
+        "name": "https://localhost:3143/_next/static/chunks/1k_8-s8bw9_7v.css",
+        "bytes": 6289
       },
       {
         "name": "https://localhost:3143/_next/static/chunks/0jvhpaew_uadu.js",
@@ -593,28 +553,28 @@
         "bytes": 7914
       },
       {
-        "name": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
-        "bytes": 71634
-      },
-      {
         "name": "https://localhost:3143/_next/static/chunks/turbopack-21l77pdnlpme_.js",
         "bytes": 4603
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/2qyr2zzqw7k6q.js",
+        "bytes": 71634
       },
       {
         "name": "https://localhost:3143/_next/static/chunks/2-rtuqsgzmno4.js",
         "bytes": 45395
       },
       {
-        "name": "https://localhost:3143/_next/static/chunks/1of8d6q9g7re6.js",
-        "bytes": 7760
-      },
-      {
-        "name": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
-        "bytes": 5892
+        "name": "https://localhost:3143/_next/static/chunks/0mu8ktdyohs_x.js",
+        "bytes": 7872
       },
       {
         "name": "https://localhost:3143/_next/static/chunks/381c9x17kvnxw.js",
         "bytes": 776
+      },
+      {
+        "name": "https://localhost:3143/_next/static/chunks/3-i6-5_by13vq.js",
+        "bytes": 5892
       },
       {
         "name": "https://localhost:3143/_next/static/media/manrope-latin-400-normal.2xa18tgv2np2i.woff2",
@@ -638,7 +598,7 @@
       },
       {
         "name": "https://localhost:3143/?_rsc=tXyZJ52UQVBCVsD3",
-        "bytes": 1151
+        "bytes": 1150
       }
     ],
     "note": "Single cold local lab sample with unavailable backend. Event duration is not field INP."
