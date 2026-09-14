@@ -67,11 +67,11 @@ export function FilterForm({ filters }: { filters: Filters }) {
           maxLength={100}
         />
       </label>
-      <label className="field">
-        <span id="campus-label">Campus / area</span>
+      <div className="field">
+        <label htmlFor="campus">Campus / area</label>
         <select
+          id="campus"
           name="campus"
-          aria-labelledby="campus-label"
           defaultValue={filters.campus ?? ""}
         >
           <option value="">All areas</option>
@@ -81,12 +81,12 @@ export function FilterForm({ filters }: { filters: Filters }) {
             </option>
           ))}
         </select>
-      </label>
-      <label className="field">
-        <span id="when-label">When</span>
+      </div>
+      <div className="field">
+        <label htmlFor="when">When</label>
         <select
+          id="when"
           name="when"
-          aria-labelledby="when-label"
           defaultValue={filters.when}
         >
           {[
@@ -101,7 +101,7 @@ export function FilterForm({ filters }: { filters: Filters }) {
             </option>
           ))}
         </select>
-      </label>
+      </div>
       <label className="field">
         Category
         <select name="category" defaultValue={filters.category ?? ""}>

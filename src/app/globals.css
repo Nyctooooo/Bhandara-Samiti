@@ -7,7 +7,7 @@
   --color-paper: #f3f0e8;
   --color-ink: #24241f;
   --color-cobalt: #2446eb;
-  --color-tomato: #e8452b;
+  --color-tomato: #d63d2d;
   --color-lime: #d9f36c;
   --color-violet: #bba8f0;
   --font-display: "Anton", sans-serif;
@@ -19,6 +19,7 @@
   --ink: #24241f;
   --cobalt: #2446eb;
   --lime: #d9f36c;
+  --tomato: #d63d2d;
   --muted: #68685e;
   --line: #d2cec3;
   --gutter: clamp(24px, 3.34vw, 48px);
@@ -362,7 +363,7 @@ summary:focus-visible {
   max-width: 570px;
 }
 .sticker {
-  background: #e8452b;
+  background: var(--color-tomato);
   color: #fff;
   font-family: "Anton";
   font-size: 24px;
@@ -550,7 +551,7 @@ summary:focus-visible {
   max-width: 320px;
 }
 .footer {
-  --footer-bg: #e8452b;
+  --footer-bg: #d63d2d;
   --footer-paper: #f5ebdd;
   --footer-ink: #201b18;
   --footer-accent: var(--footer-ink);
