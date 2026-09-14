@@ -1,10 +1,17 @@
 /* Bhandara's original cream / cobalt / lime / tomato identity.
    Layout lives in admin.css; this layer owns the editorial art direction. */
 .admin-root {
-  --paper: #f3f0e8;
-  --ink: #24241f;
-  --muted: #5e5d52;
-  --line: #bcb8aa;
+  --paper: #ebeae4;
+  --ink: #292b29;
+  --muted: #666963;
+  --line: #b7b9b2;
+  --surface: #f3f2ec;
+  --stone: #dedfd9;
+  --graphite: #303331;
+  --cobalt-smoky: #4862bd;
+  --lime-dusty: #cbdc78;
+  --violet-smoky: #aa9bcf;
+  --tomato-muted: #d46f5b;
   --cobalt: #2446eb;
   --lime: #d9f36c;
   color: var(--ink);
@@ -28,7 +35,7 @@
 }
 .admin-root .btn.outline {
   color: #24241f;
-  background: #f3f0e8;
+  background: var(--surface);
   border-color: #24241f;
 }
 .admin-root .btn.outline:hover {
@@ -36,7 +43,7 @@
 }
 .admin-root :is(input, select, textarea) {
   color: #24241f;
-  background: #fffdf7;
+  background: var(--surface);
   border: 1.5px solid #77766b;
   border-radius: 0;
 }
@@ -62,7 +69,7 @@
 .admin-root .form-panel,
 .admin-root .filters,
 .admin-root .review-row {
-  background: #fffdf7;
+  background: var(--surface);
   border: 2px solid #24241f;
   border-radius: 0;
 }
@@ -95,8 +102,9 @@
   border-color: #768f44;
 }
 .admin-sidebar {
-  background: #f3f0e8;
-  border-right: 2px solid #24241f;
+  background: var(--graphite);
+  border-right: 2px solid #1e211f;
+  color: #eeeDE5;
 }
 .admin-brand-mark {
   background: #2446eb;
@@ -106,7 +114,7 @@
   box-shadow: 3px 3px 0 #e8452b;
 }
 .admin-brand small {
-  color: #57564d;
+  color: #c9cbc3;
 }
 .admin-brand strong {
   font-family: "Anton", sans-serif;
@@ -120,23 +128,23 @@
   font-size: 9px;
 }
 .admin-nav-label {
-  color: #656359;
+  color: #b9bcb3;
 }
 .admin-nav a {
   border: 1px solid transparent;
-  color: #45443d;
+  color: #e2e3dc;
   border-radius: 0;
   font-size: 13px;
 }
 .admin-nav a:hover {
-  background: #e3ddcf;
-  color: #24241f;
+  background: #454946;
+  color: white;
 }
 .admin-nav a[aria-current="page"] {
   color: white;
-  background: #2446eb;
-  border: 1px solid #24241f;
-  box-shadow: 3px 3px 0 #24241f;
+  background: var(--cobalt-smoky);
+  border: 1px solid #171a19;
+  box-shadow: 3px 3px 0 #171a19;
 }
 .admin-nav a > .mono {
   font-size: 9px;
@@ -144,7 +152,7 @@
   padding: 3px;
 }
 .admin-badge {
-  background: #f3f0e8;
+  background: #e5e6df;
   border: 1.5px solid #24241f;
   color: #24241f;
   border-radius: 0;
@@ -157,8 +165,8 @@
   transform: rotate(-2deg);
 }
 .admin-topbar {
-  border-bottom: 2px solid #24241f;
-  background: #f3f0e8;
+  border-bottom: 2px solid #454844;
+  background: var(--stone);
 }
 .admin-topbar strong {
   color: #2446eb;
@@ -170,7 +178,7 @@
   color: #5e5c52;
 }
 .admin-avatar {
-  background: #bba8f0;
+  background: var(--violet-smoky);
   border: 1.5px solid #24241f;
   border-radius: 0;
   transform: rotate(4deg);
@@ -188,7 +196,7 @@
 }
 .admin-drawer {
   color: #24241f;
-  background: #f3f0e8;
+  background: var(--graphite);
   border-right: 2px solid #24241f;
 }
 .admin-drawer::backdrop {
@@ -200,7 +208,7 @@
   box-shadow: 7px 7px 0 #24241f;
   color: white;
   min-height: 445px;
-  background-color: #2446eb;
+  background-color: var(--cobalt-smoky);
   background-image:
     linear-gradient(#ffffff10 1px, transparent 1px),
     linear-gradient(90deg, #ffffff10 1px, transparent 1px);
@@ -297,7 +305,7 @@
   border-radius: 0;
   color: #24241f;
   box-shadow: 3px 3px 0 #24241f;
-  background: #bba8f0;
+  background: var(--violet-smoky);
 }
 .admin-stat:hover {
   transform: translate(-2px, -3px);
@@ -314,20 +322,20 @@
   font-size: 11px;
 }
 .tone-cobalt {
-  background: #2446eb;
+  background: var(--cobalt-smoky);
   color: white;
 }
 .tone-lime {
-  background: #d9f36c;
+  background: var(--lime-dusty);
 }
 .tone-pink {
-  background: #f4b7a6;
+  background: var(--tomato-muted);
 }
 .tone-peach {
-  background: #eddbb8;
+  background: #ded5c5;
 }
 .admin-panel {
-  background: #fffdf7;
+  background: var(--surface);
   border: 2px solid #24241f;
   border-radius: 0;
   box-shadow: 4px 4px 0 #d4cec0;
@@ -398,7 +406,7 @@
   font-size: 12px;
 }
 .admin-feature-card {
-  background: #bba8f0;
+  background: var(--violet-smoky);
   border: 2px solid #24241f;
   border-radius: 0;
   box-shadow: 4px 4px 0 #24241f;
@@ -420,7 +428,7 @@
   color: white;
 }
 .feature-messages {
-  background: #f4b7a6;
+  background: var(--tomato-muted);
 }
 .admin-feature-card::before {
   content: "";
@@ -451,7 +459,7 @@
   color: #605d52;
 }
 .admin-security-summary {
-  background: #d9f36c;
+  background: var(--lime-dusty);
   border: 2px solid #24241f;
 }
 .admin-security-summary > .mono {
@@ -470,7 +478,7 @@
   color: #485225;
 }
 .admin-section-intro {
-  background: #d9f36c;
+  background: var(--lime-dusty);
   border: 2px solid #24241f;
   border-radius: 0;
   box-shadow: 5px 5px 0 #24241f;
@@ -488,7 +496,7 @@
   max-width: 75%;
 }
 .admin-auth {
-  background: #f3f0e8;
+  background: var(--paper);
 }
 .admin-auth-editorial {
   min-height: 570px;
@@ -500,7 +508,7 @@
   height: 70%;
   bottom: -6%;
   right: 0;
-  background: #bba8f0;
+  background: var(--violet-smoky);
   border: 2px solid #24241f;
   border-radius: 50%;
   z-index: 0;
@@ -527,7 +535,7 @@
   transform: rotate(-2deg);
 }
 .admin-auth-panel {
-  background: #fffdf7;
+  background: var(--surface);
   border: 2px solid #24241f;
   border-radius: 0;
   box-shadow: 8px 8px 0 #2446eb;

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { identity } from "@/lib/server/supabase";
 import { PageTitle, Unavailable } from "@/components/shell";
@@ -44,7 +43,7 @@ export default async function Alerts({
       : { data: [] };
   const slugs = new Map((links.data ?? []).map((b) => [b.id, b.slug]));
   return (
-    <div className="section stack">
+    <div className="section stack alerts-page">
       <PageTitle eyebrow="SAMITI ALERTS" title="GOOD FOOD. GREAT TIMING.">
         <p>
           Follow an area for new approved meals and fresh serving confirmations.
@@ -53,6 +52,7 @@ export default async function Alerts({
       </PageTitle>
       <div className="two">
         <div className="form-panel stack">
+          <span className="eyebrow">01 / YOUR AREA &amp; PREFERENCES</span>
           {!who ? (
             <>
               <h3>Join your area’s table.</h3>
@@ -70,14 +70,27 @@ export default async function Alerts({
             />
           )}
         </div>
-        <div className="poster cobalt">
-          <Image
-            src="/art/alerts-cutout.png"
-            width={340}
-            height={300}
-            alt=""
-            className="float-art"
-          />
+        <div className="poster cobalt alerts-guide">
+          <span className="mono">BS / STATUS GUIDE</span>
+          <h2>
+            WORDS FIRST.
+            <br />
+            THEN GO.
+          </h2>
+          <dl className="status-guide">
+            <div>
+              <dt>SERVING NOW</dt>
+              <dd>A recent confirmation during the listed session.</dd>
+            </div>
+            <div>
+              <dt>SCHEDULE LISTED</dt>
+              <dd>A timetable is not a live serving confirmation.</dd>
+            </div>
+            <div>
+              <dt>ENDED</dt>
+              <dd>Check for another meal before travelling.</dd>
+            </div>
+          </dl>
           <p>
             Device alerts are optional. Your updates also live here. Always
             check the latest listing before travelling.

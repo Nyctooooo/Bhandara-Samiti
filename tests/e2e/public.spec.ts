@@ -54,7 +54,7 @@ test("mobile navigation is independent and touch-friendly", async ({
     .click();
   await expect(page).toHaveURL(/\/join$/);
   await expect(
-    page.getByRole("heading", { name: "PUT GOOD FOOD ON THE MAP." }),
+    page.getByRole("heading", { name: "JOIN THE SAMITI." }),
   ).toBeVisible();
 });
 test("responsive widths have no horizontal overflow", async ({ page }) => {

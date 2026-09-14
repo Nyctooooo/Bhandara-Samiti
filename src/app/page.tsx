@@ -91,12 +91,16 @@ export default function Home() {
         </div>
       </section>
       <div className="ribbon" aria-hidden="true">
-        NSUT　/　DTU　/　IGDTUW　/　IIT DELHI　/　IIIT DELHI　/　ONE TABLE.
+        {["NSUT", "DTU", "IGDTUW", "IIT DELHI", "IIIT DELHI", "ONE TABLE."].map(
+          (name) => (
+            <span key={name}>{name}</span>
+          ),
+        )}
       </div>
       <Finder filters={filterSchema.parse({})} compact />
-      <section className="section posters two">
-        <article className="poster violet">
-          <span className="eyebrow">REGULAR PLACES</span>
+      <section className="section posters home-features">
+        <article className="poster violet regular-feature">
+          <span className="eyebrow">01 / REGULAR PLACES</span>
           <h2>
             SOME TABLES
             <br />
@@ -107,7 +111,7 @@ export default function Home() {
             schedule before you go.
           </p>
           <Image
-            className="float-art"
+            className="feature-art"
             src="/art/serving-stack.png"
             alt=""
             width={340}
@@ -118,28 +122,29 @@ export default function Home() {
             Explore regular places →
           </Link>
         </article>
-        <article className="poster cobalt">
-          <span className="eyebrow">SAMITI ALERTS</span>
+        <article className="poster cobalt alerts-feature">
+          <span className="eyebrow">02 / SAMITI ALERTS</span>
           <h2>
             GOOD FOOD.
             <br />
             GREAT TIMING.
           </h2>
           <p>Follow your area. Get a heads-up when food is serving nearby.</p>
-          <Image
-            className="float-art"
-            src="/art/alerts-cutout.png"
-            alt=""
-            width={340}
-            height={300}
-            sizes="340px"
-          />
+          <div className="feature-notes">
+            <span className="mono">FOLLOW YOUR AREA</span>
+            <p>
+              New approved listings.
+              <br />
+              Fresh serving confirmations.
+            </p>
+            <span className="mono">CHECK THE LISTING BEFORE YOU GO.</span>
+          </div>
           <Link className="btn lime full" href="/alerts">
             Join the alerts →
           </Link>
         </article>
       </section>
-      <section className="section">
+      <section className="section coffee-section">
         <div className="coffee">
           <div className="stack">
             <span className="mono">SUPPORT THE CREATOR</span>

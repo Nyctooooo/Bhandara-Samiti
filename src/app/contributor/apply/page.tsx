@@ -1,6 +1,7 @@
 import { requireMember } from "@/lib/server/guards";
 import { redirect } from "next/navigation";
-import { PageTitle, Unavailable } from "@/components/shell";
+import { Unavailable } from "@/components/shell";
+import { ApplicationFrame } from "@/components/application-frame";
 import { ApiForm } from "@/components/forms";
 export default async function Apply() {
   const who = await requireMember("/contributor/apply");
@@ -12,11 +13,7 @@ export default async function Apply() {
   if (error) return <Unavailable />;
   if (data) redirect("/contributor");
   return (
-    <div className="stack">
-      <PageTitle
-        eyebrow="CONTRIBUTOR APPLICATION"
-        title="JOIN THE HANDS BEHIND THE MEALS."
-      />
+    <ApplicationFrame>
       <div className="form-panel">
         <ApiForm
           action="apply"
@@ -49,6 +46,6 @@ export default async function Apply() {
           ]}
         />
       </div>
-    </div>
+    </ApplicationFrame>
   );
 }
