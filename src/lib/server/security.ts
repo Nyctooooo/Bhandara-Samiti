@@ -25,7 +25,9 @@ export function ipKey(request: Request) {
   const ip =
     process.env.NODE_ENV !== "production"
       ? "local"
-      : process.env.TRUSTED_PROXY === "cloudflare"
+      : process.env.TRUSTED_PROXY === "vercel"
+        ? request.headers.get("x-vercel-forwarded-for")
+        : process.env.TRUSTED_PROXY === "cloudflare"
         ? request.headers.get("cf-connecting-ip")
         : process.env.TRUSTED_PROXY === "nginx"
           ? request.headers.get("x-real-ip")
