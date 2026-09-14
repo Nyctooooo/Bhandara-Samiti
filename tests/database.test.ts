@@ -65,6 +65,7 @@ beforeAll(async () => {
     "202609130006_session_integrity.sql",
     "202609140007_admin_password.sql",
     "202609140008_release_hardening.sql",
+    "202609140009_rpc_permissions.sql",
   ])
     await db.exec(readFileSync(`supabase/migrations/${file}`, "utf8"));
   await db.query("insert into auth.users values($1),($2),($3),($4)", [
@@ -273,6 +274,39 @@ describe("Database grants, RLS and atomic workflow", () => {
   });
   it("unverified contributor cannot create listings", async () => {
     await expect(draft(PENDING)).rejects.toThrow();
+  });
+  it("restricts the hardened save RPC to authenticated callers", async () => {
+    const signature = "public.save_bhandara(jsonb,uuid,integer,uuid)";
+    const privileges = (
+      await db.query<{
+        public_execute: boolean;
+        anon_execute: boolean;
+        authenticated_execute: boolean;
+        service_execute: boolean;
+      }>(
+        `select
+          has_function_privilege('public', $1, 'EXECUTE') public_execute,
+          has_function_privilege('anon', $1, 'EXECUTE') anon_execute,
+          has_function_privilege('authenticated', $1, 'EXECUTE') authenticated_execute,
+          has_function_privilege('service_role', $1, 'EXECUTE') service_execute`,
+        [signature],
+      )
+    ).rows[0];
+    expect(privileges).toEqual({
+      public_execute: false,
+      anon_execute: false,
+      authenticated_execute: true,
+      service_execute: true,
+    });
+    await expect(
+      as(
+        "anon",
+        null,
+        "select public.save_bhandara($1::jsonb,null,null,$2::uuid)",
+        [JSON.stringify(listingInput), randomUUID()],
+      ),
+    ).rejects.toThrow(/permission denied/);
+    await expect(draft()).resolves.toBeDefined();
   });
   it("owner can save a draft and strangers cannot see it", async () => {
     const id = await draft();
