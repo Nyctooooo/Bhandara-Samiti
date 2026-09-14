@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { MotionControl } from "./tools";
+import { PublicNavLink } from "./public-nav-link";
 const links = [
   ["/bhandaras", "Find food"],
   ["/regular-places", "Regular places"],
@@ -16,18 +17,22 @@ export function Header() {
       </Link>
       <nav className="desktop-nav" aria-label="Main navigation">
         {links.slice(0, 3).map(([url, label]) => (
-          <Link href={url} key={url}>
+          <PublicNavLink href={url} key={url}>
             {label}
-          </Link>
+          </PublicNavLink>
         ))}
       </nav>
       <div className="header-actions">
-        <Link href="/alerts" className="btn">
+        <span className="masthead-note mono">
+          DELHI /<br />
+          COMMUNITY TABLE
+        </span>
+        <PublicNavLink href="/alerts" className="btn">
           Alerts +
-        </Link>
-        <Link href="/join" className="btn outline">
+        </PublicNavLink>
+        <PublicNavLink href="/join" className="btn outline">
           Contribute →
-        </Link>
+        </PublicNavLink>
       </div>
       <details className="mobile-nav">
         <summary className="btn outline">Menu</summary>
@@ -37,9 +42,9 @@ export function Header() {
             ["/contributor", "My workspace"],
             ["/contact", "Contact"],
           ].map(([url, label]) => (
-            <Link href={url} key={url}>
+            <PublicNavLink href={url} key={url}>
               {label}
-            </Link>
+            </PublicNavLink>
           ))}
         </nav>
       </details>
@@ -49,29 +54,99 @@ export function Header() {
 export function Footer() {
   return (
     <footer className="footer">
-      <h2>
-        COME HUNGRY.
-        <br />
-        LEAVE CONNECTED.
-      </h2>
-      <nav aria-label="Footer navigation">
-        {[
-          ["/bhandaras", "Find food"],
-          ["/regular-places", "Regular places"],
-          ["/join", "Join the Samiti"],
-          ["/contact", "Contact"],
-          ["/privacy", "Privacy"],
-          ["/terms", "Terms"],
-          ["/guidelines", "Guidelines"],
-          ["/contributor", "My workspace"],
-        ].map(([url, label]) => (
-          <Link href={url} key={url}>
-            {label}
+      <div className="footer-topline">
+        <span className="mono">09 / END OF TABLE</span>
+        <span className="mono">BHANDARA SAMITI / DELHI</span>
+      </div>
+      <div className="footer-poster">
+        <h2>
+          COME HUNGRY.
+          <br />
+          LEAVE CONNECTED.
+        </h2>
+        <div className="footer-community">
+          <p className="footer-community-label mono">
+            GOOD FOOD. GOOD NEIGHBOURS.
+          </p>
+          <p>
+            A shared meal brings us closer.
+            <br />
+            Help someone find their place at the table.
+          </p>
+          <span className="footer-stamp">
+            EVERYONE
+            <br />
+            IS WELCOME.
+          </span>
+        </div>
+      </div>
+      <div className="footer-bottom">
+        <nav aria-label="Footer navigation">
+          {[
+            {
+              title: "DISCOVER",
+              items: [
+                ["/bhandaras", "Find food"],
+                ["/regular-places", "Regular places"],
+              ],
+            },
+            {
+              title: "CONTRIBUTE",
+              items: [
+                ["/join", "Join the Samiti"],
+                ["/contributor", "My workspace"],
+              ],
+            },
+            {
+              title: "INFO",
+              items: [
+                ["/contact", "Contact"],
+                ["/privacy", "Privacy"],
+                ["/terms", "Terms"],
+                ["/guidelines", "Guidelines"],
+              ],
+            },
+          ].map(({ title, items }) => (
+            <div className="footer-link-group" key={title}>
+              <h3 className="mono">{title}</h3>
+              {items.map(([url, label]) => (
+                <Link href={url} key={url}>
+                  {label}
+                </Link>
+              ))}
+            </div>
+          ))}
+        </nav>
+        <div className="footer-signoff">
+          <p className="display">
+            ONE TABLE.
+            <br />
+            MANY PLATES.
+          </p>
+          <p className="footer-invitation">
+            Find your next community meal. No account needed to browse.
+          </p>
+          <Link className="text-link footer-find" href="/bhandaras">
+            Find food nearby →
           </Link>
-        ))}
-      </nav>
-      <MotionControl />
-      <p className="mono">BHANDARA SAMITI / DELHI · EVERYONE IS WELCOME.</p>
+          <a
+            className="text-link footer-linkedin"
+            href="https://www.linkedin.com/in/yaxxhey"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Connect on LinkedIn ↗
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+          <MotionControl />
+        </div>
+      </div>
+      <div className="footer-colophon">
+        <p>
+          © {new Date().getFullYear()} Bhandara Samiti. All rights reserved.
+        </p>
+        <p>Made for Delhi. Open to everyone.</p>
+      </div>
     </footer>
   );
 }
@@ -81,7 +156,7 @@ export function PageTitle({
   children,
 }: {
   eyebrow: string;
-  title: string;
+  title: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
