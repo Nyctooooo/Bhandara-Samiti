@@ -77,6 +77,7 @@ const schema = z.discriminatedUnion("action", [
   }),
   z.strictObject({ action: z.literal("read-notifications") }),
   z.strictObject({ action: z.literal("manage-moderator"), id: uuid, enabled: z.boolean(), reason: text(10,2000), confirmed: z.literal(true) }),
+    z.strictObject({ action: z.literal("moderator-application"), id: uuid, status: z.enum(["NEW","UNDER_REVIEW","APPROVED","REJECTED"]), owner_note: text(0,4000), confirmed: z.literal(true) }),
   z.strictObject({
     action: z.literal("settings"),
     enabled: z.boolean(),
@@ -125,6 +126,13 @@ export async function POST(request: Request) {
       case "manage-moderator":
         result = await who.db.rpc("manage_moderator", { target: input.id, enabled: input.enabled, reason: input.reason });
         break;
+        case "moderator-application":
+          result = await who.db.rpc("review_moderator_application", {
+            application_id: input.id,
+            new_status: input.status,
+            note: input.owner_note,
+          });
+          break;
       case "profile":
         result = await who.db.rpc("save_profile", {
           display_name: input.display_name,

@@ -38,5 +38,11 @@ export const adminSections = {
       "id,action,resource_type,resource_id,actor_id,actor_role,metadata,created_at",
     statuses: [],
   },
+  "moderator-applications": {
+    table: "moderator_applications",
+    title: "MODERATOR APPLICATIONS.",
+    columns: "id,full_name,status,created_at,email",
+    statuses: ["NEW", "UNDER_REVIEW", "APPROVED", "REJECTED"],
+  },
 } as const;
 export type AdminSection = keyof typeof adminSections;

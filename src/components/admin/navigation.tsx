@@ -13,6 +13,7 @@ export const adminNav = [
   ["audit", "Audit log", "07"],
   ["settings", "Settings", "08"],
   ["security", "Security", "09"],
+  ["moderator-applications", "Moderator Applications", "10"],
 ] as const;
 export function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();

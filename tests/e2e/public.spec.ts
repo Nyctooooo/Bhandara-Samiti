@@ -19,6 +19,10 @@ test("public navigation, search filters and failure states are real", async ({
   await expect(
     page.getByRole("button", { name: "Send message →" }),
   ).toBeDisabled();
+  await page.goto("/moderator-apply");
+  await expect(page.getByRole("heading", { name: "HELP THE SAMITI." })).toBeVisible();
+  await expect(page.getByLabel("Full name")).toBeVisible();
+  await expect(page.getByLabel(/private information responsibly/)).toBeVisible();
 });
 test("private routes require sign in and mutations deny cross-origin requests", async ({
   page,
@@ -35,6 +39,22 @@ test("private routes require sign in and mutations deny cross-origin requests", 
   });
   expect(response.status()).toBe(403);
   expect(await response.json()).not.toHaveProperty("stack");
+});
+test("moderator application is public, labeled and accessible", async ({ page }) => {
+  await page.goto("/moderator-apply");
+  await expect(page.getByRole("heading", { name: "HELP THE SAMITI." })).toBeVisible();
+  await expect(page.getByLabel("Full name *")).toBeVisible();
+  await expect(page.getByLabel("Email *")).toHaveAttribute("type", "email");
+  await expect(page.getByRole("group", { name: "Before you submit" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Submit application →" })).toBeDisabled();
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
+    .analyze();
+  expect(results.violations).toEqual([]);
+});
+test("moderator application review remains protected", async ({ page }) => {
+  await page.goto("/samiti-hq/moderator-applications");
+  await expect(page).toHaveURL(/\/samiti-hq\/login/);
 });
 test("mobile navigation is independent and touch-friendly", async ({
   page,

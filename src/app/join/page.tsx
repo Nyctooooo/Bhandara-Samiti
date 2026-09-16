@@ -90,6 +90,9 @@ export default function Join() {
           <Link href="/guidelines" className="text-link">
             Read contributor principles →
           </Link>
+          <Link href="/moderator-apply" className="text-link">
+            Help moderate Bhandara Samiti →
+          </Link>
           <Link href="/contributor" className="text-link">
             Already a member? Open your workspace →
           </Link>

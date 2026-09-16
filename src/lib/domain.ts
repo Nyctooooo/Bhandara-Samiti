@@ -74,6 +74,22 @@ export const applicationSchema = z.strictObject({
   motivation: text(20, 2000),
   phone: z.string().regex(/^\+?[0-9 -]{7,20}$/),
 });
+export const moderatorApplicationSchema = z.strictObject({
+  full_name: text(2, 120),
+  email: z.email().max(254),
+  city_area: text(2, 160),
+  about: text(20, 2000),
+  motivation: text(20, 2000),
+  management_help: text(20, 2000),
+  weekly_availability: z.enum(["1-2", "3-5", "6-10", "10+"]),
+  languages: text(2, 300),
+  experience: text(0, 2000),
+  additional_info: text(0, 2000),
+  acknowledged_private_information: z.literal(true),
+  acknowledged_confidentiality: z.literal(true),
+  acknowledged_revocation: z.literal(true),
+  acknowledgement_version: z.literal("2026-09-16"),
+});
 export const contactSchema = z.strictObject({
   name: text(2, 100),
   email: z.email().max(254),

@@ -80,6 +80,7 @@ beforeAll(async () => {
   await db.query("insert into private.admins(user_id) values($1)", [ADMIN]);
   await db.exec(readFileSync("supabase/migrations/202609150010_moderation_roles.sql", "utf8"));
   await db.exec(readFileSync("supabase/migrations/202609150011_evidence_lifecycle.sql", "utf8"));
+  await db.exec(readFileSync("supabase/migrations/202609160012_moderator_applications.sql", "utf8"));
   for (const user of [A, B, PENDING]) {
     await as(
       "authenticated",
@@ -273,6 +274,61 @@ describe("Database grants, RLS and atomic workflow", () => {
     await expect(
       as("anon", null, "select * from public.contributors"),
     ).rejects.toThrow(/permission denied/);
+  });
+  it("keeps moderator applications private and approval separate from access", async () => {
+    const payload = {
+      full_name: "Community Volunteer",
+      email: "volunteer@example.test",
+      city_area: "Dwarka",
+      about: "I help coordinate a local community kitchen and its volunteers.",
+      motivation: "I want to help Bhandara Samiti keep information accurate and useful.",
+      management_help: "I can review submissions carefully and coordinate follow-ups.",
+      weekly_availability: "3-5",
+      languages: "Hindi, English",
+      experience: "Community event coordination.",
+      additional_info: "Available on weekday evenings.",
+      acknowledged_private_information: true,
+      acknowledged_confidentiality: true,
+      acknowledged_revocation: true,
+      acknowledgement_version: "2026-09-16",
+    };
+    await as("anon", null, "select public.submit_moderator_application($1::jsonb)", [JSON.stringify(payload)]);
+    await expect(
+      as("anon", null, "select id from public.moderator_applications"),
+    ).rejects.toThrow(/permission denied/);
+    expect(await as("authenticated", A, "select id from public.moderator_applications")).toHaveLength(0);
+    const [{ id }] = await as<{ id: string }>(
+      "authenticated",
+      ADMIN,
+      "select id from public.moderator_applications",
+      [],
+      "aal2",
+      ["password", "totp"],
+    );
+    await as(
+      "authenticated",
+      ADMIN,
+      "select public.review_moderator_application($1,'APPROVED','Reviewed by the owner')",
+      [id],
+      "aal2",
+      ["password", "totp"],
+    );
+    const [{ status, owner_note }] = await as<{ status: string; owner_note: string }>(
+      "authenticated",
+      ADMIN,
+      "select status,owner_note from public.moderator_applications where id=$1",
+      [id],
+      "aal2",
+      ["password", "totp"],
+    );
+    expect({ status, owner_note }).toEqual({ status: "APPROVED", owner_note: "Reviewed by the owner" });
+    const [{ access }] = await as<{ access: { role: string; moderator: boolean } }>(
+      "authenticated",
+      A,
+      "select public.my_access() access",
+    );
+    expect(access.moderator).toBe(false);
+    expect(access.role).toBe(null);
   });
   it("unverified contributor cannot create listings", async () => {
     await expect(draft(PENDING)).rejects.toThrow();

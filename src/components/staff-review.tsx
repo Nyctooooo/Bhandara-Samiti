@@ -93,6 +93,7 @@ export async function ReviewQueue({
                 {String(
                   row.title ||
                     row.organization ||
+                    row.full_name ||
                     row.reason ||
                     row.subject ||
                     `${row.action} / ${row.resource_type}`,
@@ -167,6 +168,41 @@ export async function StaffReview({
       />
       {section === "bhandaras" ? (
         <ListingReview item={data as PrivateListing} moderation={moderation} />
+      ) : section === "moderator-applications" ? (
+        <div className="workspace-grid">
+          <div className="form-panel stack">
+            <span className="status" data-status={data.status}>{data.status}</span>
+            <h2>{data.full_name}</h2>
+            <p>{data.email} · {data.city_area}</p>
+            <h3>About</h3>
+            <p className="whitespace-pre-line break-words">{data.about}</p>
+            <h3>Why they want to help</h3>
+            <p className="whitespace-pre-line break-words">{data.motivation}</p>
+            <h3>How they can help</h3>
+            <p className="whitespace-pre-line break-words">{data.management_help}</p>
+            <p><strong>Weekly availability:</strong> {data.weekly_availability}</p>
+            <p><strong>Languages:</strong> {data.languages}</p>
+            {data.experience && <><h3>Relevant experience</h3><p className="whitespace-pre-line break-words">{data.experience}</p></>}
+            {data.additional_info && <><h3>Additional information</h3><p className="whitespace-pre-line break-words">{data.additional_info}</p></>}
+            <p className="muted">Submitted {formatDate(String(data.created_at))} · {formatTime(String(data.created_at))}</p>
+          </div>
+          <div className="form-panel stack">
+            <h3>Owner review</h3>
+            <ApiForm
+              action="moderator-application"
+              extra={{ id }}
+              confirmation="I have reviewed this moderator application and am recording the owner decision."
+              fields={[
+                { name: "status", label: "Decision", value: String(data.status), options: adminSections[section].statuses.map((s) => [s, s]) },
+                { name: "owner_note", label: "Private owner note", type: "textarea", required: false, maxLength: 4000, value: String(data.owner_note || ""), wide: true },
+              ]}
+              label="Save owner decision"
+              success="Moderator application updated."
+            />
+            {data.status === "APPROVED" && <Link className="btn outline" href="/samiti-hq/security">Create / invite moderator →</Link>}
+            <p className="muted">Approval only records the application decision. It does not create an account or grant moderator access.</p>
+          </div>
+        </div>
       ) : section === "contributors" ? (
         <div className="workspace-grid">
           <div className="form-panel stack">

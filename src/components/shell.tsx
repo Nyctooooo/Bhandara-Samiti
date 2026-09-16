@@ -95,6 +95,7 @@ export function Footer() {
               items: [
                 ["/join", "Join the Samiti"],
                 ["/contributor", "My workspace"],
+                ["/moderator-apply", "Help moderate Bhandara Samiti"],
               ],
             },
             {
