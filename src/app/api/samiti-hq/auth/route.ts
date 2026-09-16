@@ -19,11 +19,15 @@ const schema = z.discriminatedUnion("action", [
     token: z.string().max(2048),
   }),
   z.strictObject({ action: z.literal("logout") }),
-  z.strictObject({ action: z.literal("mfa-enroll") }),
+  z.strictObject({
+    action: z.literal("mfa-enroll"),
+    destination: z.enum(["/samiti-hq", "/moderation"]).default("/samiti-hq"),
+  }),
   z.strictObject({
     action: z.literal("mfa-verify"),
     factorId: z.uuid(),
     code: z.string().regex(/^\d{6}$/),
+    destination: z.enum(["/samiti-hq", "/moderation"]).default("/samiti-hq"),
   }),
 ]);
 export async function POST(request: Request) {
@@ -47,6 +51,7 @@ export async function POST(request: Request) {
         input.action,
         input.action === "mfa-verify" ? input.factorId : undefined,
         input.action === "mfa-verify" ? input.code : undefined,
+        input.destination,
       );
     await rateLimit("admin-login-email", input.email.toLowerCase(), 5, 600);
     await turnstile(input.token, "admin_login");

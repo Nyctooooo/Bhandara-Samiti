@@ -8,3 +8,7 @@
 .moderation-desk .btn{background:#3b5066;border-color:#3b5066}
 .moderation-desk .btn.outline{background:transparent;color:#262b30}
 .moderation-desk .auth{max-width:600px}
+.moderation-loading{display:grid;gap:12px;padding:clamp(20px,4vw,48px);color:#52606b}
+.moderation-loading-bar{display:block;width:min(260px,70%);height:4px;background:linear-gradient(90deg,#3b5066 45%,#b7c6d1 45% 70%,transparent 70%);animation:moderation-loading 1.2s ease-in-out infinite alternate}
+@keyframes moderation-loading{from{opacity:.45;transform:scaleX(.72);transform-origin:left}to{opacity:1;transform:scaleX(1);transform-origin:left}}
+@media (prefers-reduced-motion:reduce){.moderation-loading-bar{animation:none}}

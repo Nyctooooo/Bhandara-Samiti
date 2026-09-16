@@ -37,7 +37,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             <span className="mono" aria-hidden="true">
               {number}
             </span>
-            {label}
+            <span className="admin-nav-label-text">{label}</span>
             <span aria-hidden="true">↗</span>
           </Link>
         );

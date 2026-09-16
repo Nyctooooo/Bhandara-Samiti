@@ -108,11 +108,6 @@ export default async function Workspace({
           </Link>
         )}
       </nav>
-      {who.access?.adminEligible && (
-        <Link className="text-link" href="/samiti-hq">
-          Open private admin →
-        </Link>
-      )}
     </div>
   );
 }

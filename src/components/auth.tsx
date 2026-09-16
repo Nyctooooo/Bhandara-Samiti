@@ -152,7 +152,7 @@ export function Logout({ admin = false }: { admin?: boolean }) {
     </>
   );
 }
-export function MFAForm() {
+export function MFAForm({ destination = "/samiti-hq" }: { destination?: "/samiti-hq" | "/moderation" }) {
   const [factor, setFactor] = useState(""),
     [qrCode, setQrCode] = useState(""),
     [secret, setSecret] = useState(""),
@@ -169,7 +169,7 @@ export function MFAForm() {
             setBusy(true);
             setError("");
             try {
-              const r = await post("/api/samiti-hq/auth", { action: "mfa-enroll" });
+              const r = await post("/api/samiti-hq/auth", { action: "mfa-enroll", destination });
               setFactor(r.factorId!);
               setQrCode(r.qrCode || "");
               setSecret(r.secret || "");
@@ -195,6 +195,7 @@ export function MFAForm() {
                 action: "mfa-verify",
                 factorId: factor,
                 code,
+                destination,
               });
               setSecret("");
               setQrCode("");
@@ -237,7 +238,11 @@ export function MFAForm() {
             />
           </label>
           <button className="btn" disabled={busy}>
-            {busy ? "Verifying…" : "Verify & enter admin →"}
+            {busy
+              ? "Verifying…"
+              : destination === "/moderation"
+                ? "Verify & enter moderation →"
+                : "Verify & enter admin →"}
           </button>
         </form>
       )}

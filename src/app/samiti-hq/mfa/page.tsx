@@ -12,7 +12,7 @@ export default async function MFA() {
       title="ONE LAST CHECK."
       copy="Use the six-digit code from your authenticator. First visit? Open setup to add your private key to Google Authenticator, Microsoft Authenticator, 2FAS or another TOTP app."
     >
-      <MFAForm />
+      <MFAForm destination="/samiti-hq" />
       <Logout admin />
     </AdminAuthFrame>
   );

@@ -6,6 +6,7 @@ export async function adminMfa(
   action: "mfa-enroll" | "mfa-verify",
   factorId?: string,
   code?: string,
+  destination: "/samiti-hq" | "/moderation" = "/samiti-hq",
 ) {
   const who = await identity();
   if (!who) throw new HttpError(401, "Sign in to the admin console first.");
@@ -84,5 +85,11 @@ export async function adminMfa(
   });
   if (logged.error)
     throw new HttpError(503, "Verification could not be recorded. Try again.");
-  return Response.json({ ok: true, next: access.data.admin ? "/samiti-hq" : "/moderation" });
+  const next =
+    destination === "/moderation"
+      ? "/moderation"
+      : access.data.admin
+        ? "/samiti-hq"
+        : "/moderation";
+  return Response.json({ ok: true, next });
 }

@@ -2049,3 +2049,381 @@ html[data-motion="off"] .shell .btn {
     transition: none !important;
   }
 }
+
+/* Final staff/application composition pass. */
+.moderator-application-layout {
+  --moderator-space: 16px;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  grid-template-rows: auto;
+  gap: 0;
+  align-items: stretch;
+  overflow: hidden;
+}
+.moderator-application-layout > .application-intro {
+  grid-column: 1;
+  grid-row: 1;
+  min-width: 0;
+  padding: 24px;
+  gap: var(--moderator-space);
+}
+.application-form-head,
+.application-form-block {
+  min-width: 0;
+}
+.application-form-head {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 24px 24px 14px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+.application-form-head h1 {
+  font-family: var(--font-display);
+  font-size: clamp(42px, 4.7vw, 64px);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.application-form-block {
+  padding: 0 24px 14px;
+}
+.application-form-block .form-grid {
+  gap: 10px 14px;
+}
+.application-form-block .field {
+  gap: 5px;
+}
+.application-form-block .field {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+.application-form-block .field :is(input, textarea, select) {
+  font-family: var(--font-body);
+  font-size: 16px;
+  border-width: 2px;
+  min-height: 44px;
+  padding: 9px 11px;
+}
+.application-form-block .field textarea {
+  min-height: 106px;
+  resize: vertical;
+}
+.application-form-about .field textarea,
+.application-form-motivation .field textarea,
+.application-form-management .field textarea {
+  min-height: 104px;
+}
+.application-form-experience .field textarea,
+.application-form-additional .field textarea {
+  min-height: 78px;
+}
+.application-form-meta {
+  grid-column: 2;
+  grid-row: 2;
+  padding-bottom: 14px;
+}
+.application-form-about,
+.application-form-experience,
+.application-form-availability {
+  grid-column: 1;
+  background: var(--cobalt);
+  color: white;
+  padding: 16px 24px;
+  border-top: 1px solid #ffffff35;
+}
+.application-form-about { grid-row: 2; }
+.application-form-experience { grid-row: 3; }
+.application-form-availability { grid-row: 4; }
+.application-form-about .field,
+.application-form-experience .field,
+.application-form-availability .field {
+  color: white;
+}
+.application-form-about :is(input, textarea, select),
+.application-form-experience :is(input, textarea, select),
+.application-form-availability :is(input, textarea, select) {
+  background: var(--paper);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.application-form-motivation,
+.application-form-management,
+.application-form-additional,
+.application-form-ack,
+.application-form-privacy,
+.application-form-captcha,
+.application-form-submit {
+  grid-column: 2;
+}
+.application-form-motivation { grid-row: 3; }
+.application-form-management { grid-row: 4; }
+.application-form-additional { grid-row: 5; }
+.application-form-ack { grid-row: 6; }
+.application-form-privacy { grid-row: 7; }
+.application-form-captcha { grid-row: 8; }
+.application-form-submit { grid-row: 9; padding-bottom: 24px; }
+.application-form-ack {
+  margin: 0;
+  border: 0;
+  padding-top: 2px;
+  gap: 7px;
+}
+.application-form-ack legend {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.moderator-application-layout .checkbox-row {
+  gap: 8px;
+  line-height: 1.35;
+}
+.application-form-privacy {
+  font-size: 13px;
+  line-height: 1.4;
+  padding-bottom: 10px;
+}
+.application-form-submit {
+  display: grid;
+  gap: 8px;
+}
+.application-form-submit .btn {
+  justify-self: start;
+  min-height: 46px;
+}
+.footer {
+  gap: 0;
+  padding-top: 16px;
+}
+.footer-poster {
+  padding: 24px 0 28px;
+  gap: 28px;
+}
+.footer-community .footer-stamp {
+  margin-right: 4px;
+  transform: rotate(-2deg);
+}
+.footer-bottom {
+  padding-top: 24px;
+}
+.footer-signoff {
+  transform: rotate(1deg);
+}
+.footer-colophon {
+  padding-top: 12px;
+}
+.footer-colophon p:last-of-type {
+  justify-self: end;
+}
+@media (max-width: 700px) {
+  .moderator-application-layout {
+    grid-template-columns: 1fr;
+  }
+  .moderator-application-layout > * {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .moderator-application-layout > .application-intro {
+    padding: 22px;
+    gap: 14px;
+  }
+  .application-form-head,
+  .application-form-block {
+    padding-inline: 22px;
+  }
+  .application-form-head {
+    padding-top: 20px;
+    padding-bottom: 12px;
+  }
+  .application-form-about,
+  .application-form-experience,
+  .application-form-availability {
+    padding-block: 16px;
+  }
+  .footer-poster {
+    padding-block: 20px 24px;
+  }
+  .footer-signoff {
+    transform: rotate(0.3deg);
+  }
+  .footer-colophon p:last-of-type {
+    justify-self: start;
+  }
+}
+
+/* Moderator application: one editorial header, one unified paper form. */
+.moderator-application-layout {
+  display: block;
+  overflow: hidden;
+  background: var(--paper);
+}
+.moderator-application-header {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: stretch;
+  border-bottom: 2px solid var(--ink);
+}
+.moderator-application-header .application-intro,
+.moderator-application-header .application-form-head {
+  min-width: 0;
+  padding: 24px;
+}
+.moderator-application-header .application-intro {
+  gap: 16px;
+}
+.moderator-application-header .application-intro > .mono:last-child {
+  margin-top: 8px;
+}
+.moderator-application-header .application-form-head {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+.moderator-application-header .application-form-head h1 {
+  font-size: clamp(42px, 4.7vw, 64px);
+}
+.moderator-application-header .application-commitment {
+  padding: 14px 16px;
+  border: 1px solid var(--ink);
+  background: transparent;
+}
+.moderator-application-header .application-commitment p {
+  max-width: 50ch;
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.application-form-body {
+  display: grid;
+  gap: 0;
+  padding: 26px 28px 28px;
+  background: var(--paper);
+}
+.application-group {
+  display: grid;
+  gap: 12px;
+  padding: 0 0 22px;
+  margin: 0 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.application-group-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.application-group .form-grid {
+  gap: 10px 16px;
+}
+.application-group .field {
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+.application-group .field :is(input, textarea, select) {
+  min-height: 44px;
+  padding: 9px 11px;
+  border-width: 2px;
+  font-family: var(--font-body);
+  font-size: 16px;
+}
+.application-group .field textarea {
+  min-height: 104px;
+  resize: vertical;
+}
+.application-help-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 0.7fr);
+  gap: 16px;
+  align-items: start;
+}
+.application-help-row > .form-grid {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.application-help-row textarea {
+  min-height: 78px !important;
+}
+.application-help-row select {
+  min-height: 44px;
+}
+.application-group:last-child {
+  gap: 12px;
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: 0;
+}
+.moderator-application-layout .application-responsibility > * {
+  grid-column: 1;
+  grid-row: auto;
+  min-width: 0;
+}
+.moderator-application-layout .application-form-ack input {
+  flex-shrink: 0;
+}
+.application-form-ack {
+  display: grid;
+  gap: 7px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.application-form-ack legend {
+  margin-bottom: 2px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+.moderator-application-layout .checkbox-row {
+  gap: 8px;
+  line-height: 1.35;
+}
+.application-form-privacy {
+  max-width: 72ch;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
+}
+.application-form-captcha {
+  min-height: 0;
+}
+.application-form-submit {
+  display: grid;
+  gap: 8px;
+}
+.application-form-submit .btn {
+  width: min(100%, 320px);
+  min-height: 46px;
+}
+@media (max-width: 700px) {
+  .moderator-application-header {
+    grid-template-columns: 1fr;
+  }
+  .moderator-application-header > .application-intro,
+  .moderator-application-header > .application-form-head {
+    grid-column: auto;
+    grid-row: auto;
+  }
+  .moderator-application-header .application-intro,
+  .moderator-application-header .application-form-head {
+    padding: 22px;
+  }
+  .moderator-application-header .application-intro {
+    gap: 14px;
+  }
+  .moderator-application-header .application-form-head {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+  .application-form-body {
+    padding: 22px;
+  }
+  .application-help-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}
