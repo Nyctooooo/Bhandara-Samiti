@@ -17,7 +17,7 @@ export async function GET(
     const { data, error } = await db.rpc("media_path", {
       image_id: id,
       actor: who?.user.id ?? null,
-      admin_access: who?.access?.admin ?? false,
+      admin_access: who?.access?.moderator ?? false,
     });
     if (error || !data) throw new HttpError(404, "Image unavailable.");
     const image = await db.storage.from("bhandara-media").download(data);

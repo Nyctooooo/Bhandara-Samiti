@@ -107,14 +107,14 @@ export function AdminDashboard({
           <div className="row">
             <Link
               className="btn admin-primary"
-              href="/admin/bhandaras?status=pending"
+              href="/samiti-hq/bhandaras?status=pending"
             >
               Review approvals ↗
             </Link>
-            <Link className="btn outline" href="/admin/reports?status=open">
+            <Link className="btn outline" href="/samiti-hq/reports?status=open">
               Open reports
             </Link>
-            <Link className="text-link" href="/admin/settings">
+            <Link className="text-link" href="/samiti-hq/settings">
               Site settings ↗
             </Link>
           </div>
@@ -135,7 +135,7 @@ export function AdminDashboard({
         <section className="admin-panel admin-approval-panel">
           <div className="admin-panel-heading">
             <span className="mono">01 / MAKE IT OFFICIAL</span>
-            <Link className="text-link" href="/admin/bhandaras?status=pending">
+            <Link className="text-link" href="/samiti-hq/bhandaras?status=pending">
               View queue ↗
             </Link>
           </div>
@@ -158,7 +158,7 @@ export function AdminDashboard({
             <div className="admin-list">
               {pending.map((item) => (
                 <Link
-                  href={`/admin/bhandaras/${item.id}`}
+                  href={`/samiti-hq/bhandaras/${item.id}`}
                   className="admin-list-item"
                   key={item.id}
                 >
@@ -184,7 +184,7 @@ export function AdminDashboard({
           )}
           <Link
             className="admin-panel-bottom"
-            href="/admin/contributors?status=pending"
+            href="/samiti-hq/contributors?status=pending"
           >
             Review contributor applications <span aria-hidden="true">↗</span>
           </Link>
@@ -198,7 +198,7 @@ export function AdminDashboard({
               MORE TRUST.
             </h2>
             <p>Incorrect details deserve a closer look.</p>
-            <Link className="btn" href="/admin/reports?status=open">
+            <Link className="btn" href="/samiti-hq/reports?status=open">
               Review open reports ↗
             </Link>
             <AdminArt kind="security" />
@@ -210,7 +210,7 @@ export function AdminDashboard({
               <br />
               IS TALKING.
             </h2>
-            <Link className="btn" href="/admin/messages?status=open">
+            <Link className="btn" href="/samiti-hq/messages?status=open">
               Open messages ↗
             </Link>
             <AdminArt kind="messages" />
@@ -221,7 +221,7 @@ export function AdminDashboard({
         <section className="admin-panel">
           <div className="admin-section-heading">
             <h2>EVERY MOVE. ON RECORD.</h2>
-            <Link className="text-link" href="/admin/audit">
+            <Link className="text-link" href="/samiti-hq/audit">
               Full audit ↗
             </Link>
           </div>
@@ -277,7 +277,7 @@ export function AdminDashboard({
             Admin sessions expire after 12 hours. Every privileged operation
             checks your access again.
           </p>
-          <Link className="text-link" href="/admin/security">
+          <Link className="text-link" href="/samiti-hq/security">
             Security & session controls ↗
           </Link>
         </section>

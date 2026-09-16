@@ -57,7 +57,7 @@ async function probe(
 for (const route of [
   "/api/command",
   "/api/auth",
-  "/api/admin/auth",
+  "/api/samiti-hq/auth",
   "/api/push",
   "/api/media",
   "/api/public/contact",

@@ -4,7 +4,8 @@ import { MFAForm, Logout } from "@/components/auth";
 import { AdminAuthFrame } from "@/components/admin/auth-frame";
 export default async function MFA() {
   const who = await requireAdminPassword();
-  if (who.access?.admin) redirect("/admin");
+  if (who.access?.role === "moderator") redirect("/moderation/mfa");
+  if (who.access?.admin) redirect("/samiti-hq");
   return (
     <AdminAuthFrame
       step="02 / AUTHENTICATOR CHECK"

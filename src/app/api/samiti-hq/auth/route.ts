@@ -89,7 +89,7 @@ export async function POST(request: Request) {
       });
       if (logged.error)
         throw new HttpError(503, "Sign-in could not be recorded. Try again.");
-      return Response.json({ ok: true, next: "/admin/mfa", mfaRequired: true });
+      return Response.json({ ok: true, next: access.data.role === "moderator" ? "/moderation/mfa" : "/samiti-hq/mfa", mfaRequired: true });
     } catch (error) {
       // Discard only the new unauthorized session; do not sign out unrelated devices.
       const signedOut = await db.auth.signOut({ scope: "local" });

@@ -45,7 +45,7 @@ export default async function Security() {
           live session validity before each admin operation.
         </p>
         <Logout admin />
-        <Link href="/admin/audit" className="text-link">
+        <Link href="/samiti-hq/audit" className="text-link">
           Review authentication and moderation events ↗
         </Link>
         <p className="muted">

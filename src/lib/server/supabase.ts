@@ -87,6 +87,8 @@ export async function identity() {
     user: data.user,
     access: access.data as {
       admin: boolean;
+      moderator: boolean;
+      role: "owner" | "moderator" | null;
       adminEligible: boolean;
       adminPassword: boolean;
       sessionActive: boolean;

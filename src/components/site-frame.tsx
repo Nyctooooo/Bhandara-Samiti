@@ -11,7 +11,7 @@ export function SiteFrame({
   footer: React.ReactNode;
 }) {
   const path = usePathname();
-  const admin = path === "/admin" || path.startsWith("/admin/");
+  const admin = path === "/samiti-hq" || path.startsWith("/samiti-hq/");
   return (
     <div className={admin ? "admin-root" : "shell"}>
       {!admin && header}

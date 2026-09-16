@@ -25,16 +25,16 @@ for (const [name, engine, options] of [
   try {
     await page.emulateMedia({ reducedMotion: "reduce" });
     for (const route of [
-      "/admin",
-      "/admin/mfa",
-      "/admin/settings",
-      "/admin/security",
-      "/admin/notifications",
-      "/admin/bhandaras",
-      "/admin/contributors",
-      "/admin/reports",
-      "/admin/messages",
-      "/admin/audit",
+      "/samiti-hq",
+      "/samiti-hq/mfa",
+      "/samiti-hq/settings",
+      "/samiti-hq/security",
+      "/samiti-hq/notifications",
+      "/samiti-hq/bhandaras",
+      "/samiti-hq/contributors",
+      "/samiti-hq/reports",
+      "/samiti-hq/messages",
+      "/samiti-hq/audit",
       "/auth/mfa",
     ]) {
       await page.goto("http://localhost:3000" + route);
@@ -115,7 +115,7 @@ for (const [name, engine, options] of [
     await expect(page).toHaveURL(/\/admin\/contributors$/);
     await expect(page.getByRole("dialog")).not.toBeVisible();
     report.drawer = "Escape, focus restoration and navigation passed";
-    await page.route("**/api/admin/auth", async (route) => {
+    await page.route("**/api/samiti-hq/auth", async (route) => {
       const data = route.request().postDataJSON();
       if (data.action === "login")
         return route.fulfill({

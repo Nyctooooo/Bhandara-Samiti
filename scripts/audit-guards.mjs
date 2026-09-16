@@ -14,13 +14,13 @@ for (const [name, engine, options] of [
     "/contributor/apply",
     "/contributor/listings/11111111-1111-4111-8111-111111111111",
     "/contributor/listings/11111111-1111-4111-8111-111111111111/review",
-    "/admin",
-    "/admin/bhandaras",
-    "/admin/contributors",
-    "/admin/reports",
-    "/admin/messages",
-    "/admin/audit",
-    "/admin/settings",
+    "/samiti-hq",
+    "/samiti-hq/bhandaras",
+    "/samiti-hq/contributors",
+    "/samiti-hq/reports",
+    "/samiti-hq/messages",
+    "/samiti-hq/audit",
+    "/samiti-hq/settings",
     "/auth/mfa",
   ]) {
     const context = await browser.newContext({ ignoreHTTPSErrors: true });
@@ -34,14 +34,14 @@ for (const [name, engine, options] of [
       navigationError = String(e);
     }
     try {
-      await page.waitForURL(route.startsWith("/admin") || route === "/auth/mfa" ? "**/admin/login" : "**/auth/sign-in?**");
+      await page.waitForURL(route.startsWith("/samiti-hq") || route === "/auth/mfa" ? "**/admin/login" : "**/auth/sign-in?**");
       await page.waitForLoadState("networkidle");
       results.push({
         name,
         route,
         finalUrl: page.url(),
         signInVisible: await page
-          .getByRole("heading", { name: route.startsWith("/admin") || route === "/auth/mfa" ? "WELCOME TO CONTROL." : "WELCOME BACK." })
+          .getByRole("heading", { name: route.startsWith("/samiti-hq") || route === "/auth/mfa" ? "WELCOME TO CONTROL." : "WELCOME BACK." })
           .isVisible(),
         errors: [...errors],
         navigationError,

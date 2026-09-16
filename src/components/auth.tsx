@@ -134,10 +134,10 @@ export function Logout({ admin = false }: { admin?: boolean }) {
           setBusy(true);
           setError("");
           try {
-            await post(admin ? "/api/admin/auth" : "/api/auth", {
+            await post(admin ? "/api/samiti-hq/auth" : "/api/auth", {
               action: "logout",
             });
-            router.push(admin ? "/admin/login" : "/");
+            router.push(admin ? "/samiti-hq/login" : "/");
             router.refresh();
           } catch (e) {
             setError(e instanceof Error ? e.message : "Please try again.");
@@ -169,7 +169,7 @@ export function MFAForm() {
             setBusy(true);
             setError("");
             try {
-              const r = await post("/api/admin/auth", { action: "mfa-enroll" });
+              const r = await post("/api/samiti-hq/auth", { action: "mfa-enroll" });
               setFactor(r.factorId!);
               setQrCode(r.qrCode || "");
               setSecret(r.secret || "");
@@ -191,14 +191,14 @@ export function MFAForm() {
             setError("");
             const code = new FormData(e.currentTarget).get("code");
             try {
-              await post("/api/admin/auth", {
+              const result = await post("/api/samiti-hq/auth", {
                 action: "mfa-verify",
                 factorId: factor,
                 code,
               });
               setSecret("");
               setQrCode("");
-              router.push("/admin");
+              router.push(result.next === "/moderation" ? result.next : "/samiti-hq");
               router.refresh();
             } catch (e) {
               setError(e instanceof Error ? e.message : "Please try again.");

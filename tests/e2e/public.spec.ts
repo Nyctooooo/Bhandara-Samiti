@@ -24,7 +24,7 @@ test("private routes require sign in and mutations deny cross-origin requests", 
   page,
   request,
 }) => {
-  await page.goto("/admin");
+  await page.goto("/samiti-hq");
   await expect(page).toHaveURL(/admin\/login/);
   await expect(
     page.getByRole("heading", { name: "WELCOME TO CONTROL." }),

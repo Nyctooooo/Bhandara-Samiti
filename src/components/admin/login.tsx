@@ -21,7 +21,7 @@ export function AdminLoginForm({ nonce }: { nonce: string }) {
         const form = event.currentTarget;
         const values = new FormData(form);
         try {
-          await post("/api/admin/auth", {
+          const result = await post("/api/samiti-hq/auth", {
             action: "login",
             email: values.get("email"),
             password: values.get("password"),
@@ -29,7 +29,7 @@ export function AdminLoginForm({ nonce }: { nonce: string }) {
           });
           form.reset();
           setVerified(true);
-          router.replace("/admin/mfa");
+          router.replace(result.next === "/moderation/mfa" ? result.next : "/samiti-hq/mfa");
           router.refresh();
         } catch (err) {
           setError(

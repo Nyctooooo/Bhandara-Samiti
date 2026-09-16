@@ -7,7 +7,7 @@ export function usePathname() {
   return useSyncExternalStore(
     subscribe,
     () => location.pathname,
-    () => "/admin",
+    () => "/samiti-hq",
   );
 }
 function push(path: string) {

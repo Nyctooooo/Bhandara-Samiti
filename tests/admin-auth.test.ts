@@ -45,7 +45,7 @@ vi.mock("../src/lib/server/security", async () => ({
   rateLimit: m.rate,
   turnstile: m.captcha,
 }));
-import { POST } from "../src/app/api/admin/auth/route";
+import { POST } from "../src/app/api/samiti-hq/auth/route";
 import { POST as contributor } from "../src/app/api/auth/route";
 import { HttpError } from "../src/lib/server/security";
 const id = "33333333-3333-4333-8333-333333333333";
@@ -63,7 +63,7 @@ const login = {
   token: "test-captcha",
 };
 const req = (body: unknown, origin = "http://localhost:3000") =>
-  new Request("http://localhost:3000/api/admin/auth", {
+  new Request("http://localhost:3000/api/samiti-hq/auth", {
     method: "POST",
     headers: { Origin: origin, "Content-Type": "application/json" },
     body: JSON.stringify(body),
@@ -109,7 +109,7 @@ describe("Separate admin password authentication", () => {
     expect(r.status).toBe(200);
     expect(await r.json()).toEqual({
       ok: true,
-      next: "/admin/mfa",
+      next: "/samiti-hq/mfa",
       mfaRequired: true,
     });
     expect(m.password).toHaveBeenCalledWith({

@@ -16,13 +16,15 @@ const access = {
   adminPassword: true,
   sessionActive: true,
   admin: true,
+  role: "owner",
+  moderator: true,
 };
 beforeEach(() => {
   vi.resetAllMocks();
 });
 it("anonymous admin routes use the separate login while contributors retain OTP", async () => {
   m.identity.mockResolvedValue(null);
-  await expect(requireAdmin()).rejects.toThrow("redirect:/admin/login");
+  await expect(requireAdmin()).rejects.toThrow("redirect:/samiti-hq/login");
   await expect(requireMember()).rejects.toThrow(
     "redirect:/auth/sign-in?next=%2Fcontributor",
   );
@@ -34,14 +36,14 @@ it.each([
 ])("denies missing %s before rendering protected UI", async (key, reason) => {
   m.identity.mockResolvedValue({ access: { ...access, [key]: false } });
   await expect(requireAdmin()).rejects.toThrow(
-    "redirect:/admin/login?reason=" + reason,
+    "redirect:/samiti-hq/login?reason=" + reason,
   );
 });
 it("password-only admins can set up MFA but cannot enter the console", async () => {
   const who = { access: { ...access, admin: false } };
   m.identity.mockResolvedValue(who);
   expect(await requireAdminPassword()).toBe(who);
-  await expect(requireAdmin()).rejects.toThrow("redirect:/admin/mfa");
+  await expect(requireAdmin()).rejects.toThrow("redirect:/samiti-hq/mfa");
 });
 it("admits a current password and TOTP verified admin", async () => {
   const who = { access };
