@@ -166,6 +166,40 @@ describe("Server transport authorization", () => {
       expected_version: 1,
     });
   });
+  it("uses the hardened save RPC parameter name for idempotency", async () => {
+    mocks.identity.mockResolvedValue({
+      user: { id: "member" },
+      access: { admin: false, contributor: true },
+      db: { rpc: mocks.rpc },
+    });
+    const payload = {
+      title: "Community meal",
+      description: "A shared meal for the local community.",
+      organizer: "Community kitchen",
+      venue: "Main hall",
+      address: "12 Main Street",
+      locality: "Central",
+      city: "Delhi",
+      state: "Delhi",
+      postal_code: "110001",
+      latitude: 28.6139,
+      longitude: 77.209,
+      campus: "other",
+      category: "community-meal",
+      starts_at: "2030-09-13T07:00:00.000Z",
+      ends_at: "2030-09-13T09:00:00.000Z",
+      recurring: false,
+      weekdays: [],
+      food: "Vegetarian meal",
+      access_info: "Free for everyone.",
+    };
+    const requestId = "11111111-1111-4111-8111-111111111111";
+    expect((await POST(request({ action: "save", payload, request_id: requestId }))).status).toBe(200);
+    expect(mocks.rpc).toHaveBeenCalledWith("save_bhandara", expect.objectContaining({
+      p_request_id: requestId,
+    }));
+    expect(mocks.rpc.mock.calls[0][1]).not.toHaveProperty("request_id");
+  });
   it("does not leak database error messages", async () => {
     mocks.identity.mockResolvedValue({
       user: { id: "member" },

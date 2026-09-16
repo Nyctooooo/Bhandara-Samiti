@@ -76,6 +76,7 @@ const schema = z.discriminatedUnion("action", [
     enabled: z.boolean(),
   }),
   z.strictObject({ action: z.literal("read-notifications") }),
+  z.strictObject({ action: z.literal("manage-moderator"), id: uuid, enabled: z.boolean(), reason: text(10,2000), confirmed: z.literal(true) }),
   z.strictObject({
     action: z.literal("settings"),
     enabled: z.boolean(),
@@ -93,11 +94,12 @@ export async function POST(request: Request) {
       "contributor-status",
       "inbox",
       "settings",
+      "manage-moderator",
     ].includes(input.action);
     if (
       admin &&
       !(
-        who.access?.admin &&
+        (who.access?.admin || (who.access?.moderator && ["moderate", "contributor-status"].includes(input.action)) || (who.access?.moderator && input.action === "inbox" && input.kind === "reports")) &&
         who.access.adminPassword &&
         who.access.sessionActive
       )
@@ -120,6 +122,9 @@ export async function POST(request: Request) {
     );
     let result;
     switch (input.action) {
+      case "manage-moderator":
+        result = await who.db.rpc("manage_moderator", { target: input.id, enabled: input.enabled, reason: input.reason });
+        break;
       case "profile":
         result = await who.db.rpc("save_profile", {
           display_name: input.display_name,
@@ -135,7 +140,7 @@ export async function POST(request: Request) {
           payload: input.payload,
           listing_id: input.id ?? null,
           expected_version: input.version ?? null,
-          request_id: input.request_id ?? null,
+          p_request_id: input.request_id ?? null,
         });
         break;
       case "submit":

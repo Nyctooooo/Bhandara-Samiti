@@ -10,3 +10,5 @@ playwright-report/
 .sites-runtime/
 *.log
 supabase/.temp/
+
+/public/vendor/maplibre-worker.js

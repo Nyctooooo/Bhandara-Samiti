@@ -2,25 +2,153 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { adminSections, type AdminSection } from "@/lib/admin";
-import { uuid, type PrivateListing } from "@/lib/domain";
-import { requireAdmin } from "@/lib/server/guards";
+import { formatDate, formatTime, uuid, type PrivateListing } from "@/lib/domain";
+import { requireAdmin, requireModerator } from "@/lib/server/guards";
 import { ApiForm, CommandButton } from "@/components/forms";
 import { ListingDetails } from "@/components/listing-details";
+import { AdminEmpty, AdminSectionIntro } from "@/components/admin/dashboard";
 import { PageTitle, Unavailable } from "@/components/shell";
-export default async function Review({
+
+export async function ReviewQueue({
+  section: fixedSection,
   params,
+  searchParams,
+  moderation = false,
+}: {
+  section?: AdminSection;
+  params?: Promise<{ section: string }>;
+  searchParams: Promise<{ page?: string; status?: string }>;
+  moderation?: boolean;
+}) {
+  const section = (fixedSection || (await params)?.section) as AdminSection;
+  if (!Object.hasOwn(adminSections, section)) notFound();
+  if (moderation && !["bhandaras", "contributors", "reports"].includes(section))
+    notFound();
+  const cfg = adminSections[section];
+  const search = await searchParams;
+  const page = Math.min(
+    1000,
+    Math.max(1, Math.floor(Number(search.page) || 1)),
+  );
+  const status = search.status || "";
+  const who = await (moderation ? requireModerator() : requireAdmin());
+  let query = who.db
+    .from(cfg.table)
+    .select(cfg.columns)
+    .order("created_at", { ascending: false })
+    .order("id")
+    .range((page - 1) * 20, page * 20);
+  if (status && (cfg.statuses as readonly string[]).includes(status))
+    query = query.eq("status", status);
+  const { data, error } = await query;
+  const rows = data as unknown as Record<string, unknown>[] | null;
+  const base = moderation ? "/moderation" : "/samiti-hq";
+  return (
+    <div className="stack">
+      <AdminSectionIntro
+        eyebrow={`${moderation ? "MODERATION" : "ADMIN"} / ${section.toUpperCase()}`}
+        title={cfg.title}
+        art={section === "reports" || section === "audit" ? "security" : "approvals"}
+        copy={
+          section === "audit"
+            ? "Authentication and moderation events, recorded as they happen."
+            : section === "reports"
+              ? "Review community flags and keep meal information reliable."
+              : "Review the people and places making free meals possible."
+        }
+      />
+      {cfg.statuses.length > 0 && (
+        <form className="filters">
+          <label className="field">
+            Status
+            <select name="status" defaultValue={status}>
+              <option value="">All statuses</option>
+              {cfg.statuses.map((value) => (
+                <option key={value} value={value}>
+                  {value.replaceAll("_", " ")}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button className="btn">Filter queue</button>
+        </form>
+      )}
+      {error ? (
+        <Unavailable />
+      ) : !rows?.length ? (
+        <AdminEmpty>
+          Nothing matches this queue. Try another status or check back after the
+          next submission.
+        </AdminEmpty>
+      ) : (
+        rows.slice(0, 20).map((row) => (
+          <article className="review-row" key={String(row.id)}>
+            <div className="stack-sm">
+              {row.status ? (
+                <span className="status" data-status={String(row.status)}>
+                  {String(row.status).replaceAll("_", " ")}
+                </span>
+              ) : null}
+              <h3>
+                {String(
+                  row.title ||
+                    row.organization ||
+                    row.reason ||
+                    row.subject ||
+                    `${row.action} / ${row.resource_type}`,
+                )}
+              </h3>
+              <p className="muted">
+                {formatDate(String(row.created_at))} · {formatTime(String(row.created_at))}
+              </p>
+            </div>
+            <Link className="btn" href={`${base}/${section}/${row.id}`}>
+              Review →
+            </Link>
+          </article>
+        ))
+      )}
+      <nav className="row" aria-label="Queue pages">
+        {page > 1 && (
+          <Link
+            className="btn outline"
+            href={`?page=${page - 1}&status=${encodeURIComponent(status)}`}
+          >
+            ← Previous
+          </Link>
+        )}
+        <span>Page {page}</span>
+        {rows && rows.length > 20 && (
+          <Link
+            className="btn outline"
+            href={`?page=${page + 1}&status=${encodeURIComponent(status)}`}
+          >
+            Next →
+          </Link>
+        )}
+      </nav>
+    </div>
+  );
+}
+
+export async function StaffReview({
+  params,
+  moderation = false,
 }: {
   params: Promise<{ section: string; id: string }>;
+  moderation?: boolean;
 }) {
   const { section: raw, id } = await params;
   const section = raw as AdminSection;
+  const base = moderation ? "/moderation" : "/samiti-hq";
+  if (moderation && !["bhandaras", "contributors", "reports"].includes(section)) notFound();
   if (
     !Object.hasOwn(adminSections, section) ||
     section === "audit" ||
     !uuid.safeParse(id).success
   )
     notFound();
-  const who = await requireAdmin();
+  const who = await (moderation ? requireModerator() : requireAdmin());
   const { data, error } = await who.db
     .from(adminSections[section].table)
     .select("*")
@@ -30,7 +158,7 @@ export default async function Review({
   if (!data) notFound();
   return (
     <div className="stack">
-      <Link href={`/admin/${section}`} className="text-link">
+      <Link href={`${base}/${section}`} className="text-link">
         ← Back to queue
       </Link>
       <PageTitle
@@ -38,7 +166,7 @@ export default async function Review({
         title="TAKE A CLOSER LOOK."
       />
       {section === "bhandaras" ? (
-        <ListingReview item={data as PrivateListing} />
+        <ListingReview item={data as PrivateListing} moderation={moderation} />
       ) : section === "contributors" ? (
         <div className="workspace-grid">
           <div className="form-panel stack">
@@ -96,7 +224,7 @@ export default async function Review({
             </p>
             {data.bhandara_id && (
               <Link
-                href={`/admin/bhandaras/${data.bhandara_id}`}
+                href={`${base}/bhandaras/${data.bhandara_id}`}
                 className="text-link"
               >
                 Review reported listing →
@@ -122,8 +250,9 @@ export default async function Review({
     </div>
   );
 }
-async function ListingReview({ item }: { item: PrivateListing }) {
-  const who = await requireAdmin();
+async function ListingReview({ item, moderation }: { item: PrivateListing; moderation: boolean }) {
+  const who = await (moderation ? requireModerator() : requireAdmin());
+  const base = moderation ? "/moderation" : "/samiti-hq";
   const [images, history] = await Promise.all([
     who.db
       .from("bhandara_images")
@@ -146,7 +275,7 @@ async function ListingReview({ item }: { item: PrivateListing }) {
           </span>
           <ListingDetails item={item} />
           <Link
-            href={`/admin/contributors/${item.contributor_id}`}
+            href={`${base}/contributors/${item.contributor_id}`}
             className="text-link"
           >
             Review contributor →
@@ -214,7 +343,7 @@ async function ListingReview({ item }: { item: PrivateListing }) {
               Review decisions are available for pending or approved listings.
             </p>
           )}
-          {item.status === "approved" && (
+          {item.status === "approved" && !moderation && (
             <>
               <CommandButton
                 body={{ action: "confirm", id: item.id, ended: false }}

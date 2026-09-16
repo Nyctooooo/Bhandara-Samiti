@@ -15,6 +15,7 @@ export type FieldSpec = {
   wide?: boolean;
 };
 type ApiResult = {
+  next?: string;
   ok?: boolean;
   error?: string;
   fields?: Record<string, string>;

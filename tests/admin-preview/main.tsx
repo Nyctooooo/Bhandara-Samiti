@@ -13,8 +13,8 @@ import { ApiForm } from "../../src/components/forms";
 import { usePathname } from "./navigation";
 import { ContributorFixture } from "./contributor";
 import "../../src/app/globals.css";
-import "../../src/app/admin/admin.css";
-import "../../src/app/admin/admin-theme.css";
+import "../../src/app/samiti-hq/admin.css";
+import "../../src/app/samiti-hq/admin-theme.css";
 const stats: AdminStat[] = [
   [
     "Contributor applications",
@@ -57,7 +57,7 @@ const stats: AdminStat[] = [
 ].map(([label, value, path, tone, note]) => ({
   label: String(label),
   value: Number(value),
-  href: `/admin/${path}`,
+  href: `/samiti-hq/${path}`,
   tone: String(tone),
   note: String(note),
 }));

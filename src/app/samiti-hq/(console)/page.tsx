@@ -68,7 +68,7 @@ export default async function Admin() {
       tone,
       note,
       value: counts[i].error ? null : counts[i].count,
-      href: `/admin/${table === "contact_messages" ? "messages" : table}?status=${status}`,
+      href: `/samiti-hq/${table === "contact_messages" ? "messages" : table}?status=${status}`,
     }),
   );
   stats.push(
@@ -76,14 +76,14 @@ export default async function Admin() {
       label: "Notifications queued",
       tone: "peach",
       value: delivery.error ? null : (delivery.data?.queued ?? null),
-      href: "/admin/notifications",
+      href: "/samiti-hq/notifications",
       note: "Waiting or scheduled for retry",
     },
     {
       label: "Notifications delivered",
       tone: "lime",
       value: delivery.error ? null : (delivery.data?.delivered ?? null),
-      href: "/admin/notifications",
+      href: "/samiti-hq/notifications",
       note: "Accepted by the push service",
     },
   );

@@ -8,14 +8,22 @@ export async function requireMember(next = "/contributor") {
 }
 export async function requireAdmin() {
   const who = await requireAdminPassword();
-  if (!who.access?.admin) redirect("/admin/mfa");
+  if (who.access?.role !== "owner") redirect("/moderation");
+  if (!who.access?.admin) redirect("/samiti-hq/mfa");
+  return who;
+}
+export async function requireModerator() {
+  const who = await identity();
+  if (!who?.access?.adminEligible || !who.access.adminPassword || !who.access.sessionActive)
+    redirect("/moderation/login");
+  if (!who.access.moderator) redirect("/moderation/mfa");
   return who;
 }
 export async function requireAdminPassword() {
   const who = await identity();
-  if (!who) redirect("/admin/login");
-  if (!who.access?.adminEligible) redirect("/admin/login?reason=restricted");
-  if (!who.access.sessionActive) redirect("/admin/login?reason=expired");
-  if (!who.access.adminPassword) redirect("/admin/login?reason=password");
+  if (!who) redirect("/samiti-hq/login");
+  if (!who.access?.adminEligible) redirect("/samiti-hq/login?reason=restricted");
+  if (!who.access.sessionActive) redirect("/samiti-hq/login?reason=expired");
+  if (!who.access.adminPassword) redirect("/samiti-hq/login?reason=password");
   return who;
 }

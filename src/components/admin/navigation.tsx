@@ -22,7 +22,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const navigation = (
     <nav aria-label="Admin navigation" className="admin-nav">
       {adminNav.map(([path, label, number]) => {
-        const href = path ? `/admin/${path}` : "/admin";
+        const href = path ? `/samiti-hq/${path}` : "/samiti-hq";
         const active = path
           ? pathname === href || pathname.startsWith(href + "/")
           : pathname === href;
@@ -44,7 +44,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
     </nav>
   );
   const brand = (
-    <Link href="/admin" className="admin-brand" onClick={close}>
+    <Link href="/samiti-hq" className="admin-brand" onClick={close}>
       <span>
         <strong>BHANDARA.</strong>
         <br />
@@ -81,7 +81,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             PRIVATE WORKSPACE <span className="admin-topbar-divider">/</span>{" "}
             <strong>COMMAND CENTER</strong>
           </span>
-          <Link href="/admin/security" className="admin-profile">
+          <Link href="/samiti-hq/security" className="admin-profile">
             <span className="admin-avatar">N</span>
             <span>
               Nycto <small>Administrator</small>

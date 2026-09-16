@@ -78,6 +78,8 @@ beforeAll(async () => {
     "insert into auth.sessions(id,user_id) select id,id from auth.users",
   );
   await db.query("insert into private.admins(user_id) values($1)", [ADMIN]);
+  await db.exec(readFileSync("supabase/migrations/202609150010_moderation_roles.sql", "utf8"));
+  await db.exec(readFileSync("supabase/migrations/202609150011_evidence_lifecycle.sql", "utf8"));
   for (const user of [A, B, PENDING]) {
     await as(
       "authenticated",

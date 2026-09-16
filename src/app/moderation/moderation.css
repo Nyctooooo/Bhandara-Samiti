@@ -1,0 +1,10 @@
+.moderation-desk{background:#e7e8e9;color:#262b30;min-height:80vh;padding:clamp(20px,4vw,48px)}
+.moderation-desk h1{font-size:clamp(36px,5vw,60px)}
+.moderation-desk h2{font-size:32px}
+.moderation-desk .card,.moderation-desk .form-panel{background:#f7f7f5;border:1px solid #747b82}
+.moderation-desk .admin-password-field{display:flex;flex-wrap:wrap;gap:8px}
+.moderation-desk .admin-password-field input{flex:1;min-width:0}
+.moderation-desk .admin-password-field button{padding:10px;border:1px solid}
+.moderation-desk .btn{background:#3b5066;border-color:#3b5066}
+.moderation-desk .btn.outline{background:transparent;color:#262b30}
+.moderation-desk .auth{max-width:600px}

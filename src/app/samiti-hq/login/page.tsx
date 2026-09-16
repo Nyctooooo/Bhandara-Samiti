@@ -9,9 +9,10 @@ export default async function Login({
   searchParams: Promise<{ reason?: string }>;
 }) {
   const who = await identity();
-  if (who?.access?.admin) redirect("/admin");
+  if (who?.access?.role === "moderator") redirect("/moderation/login");
+  if (who?.access?.admin) redirect("/samiti-hq");
   if (who?.access?.adminPassword && who.access.sessionActive)
-    redirect("/admin/mfa");
+    redirect("/samiti-hq/mfa");
   const { reason } = await searchParams;
   const notice =
     reason === "expired"
