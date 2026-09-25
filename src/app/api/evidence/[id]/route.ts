@@ -4,7 +4,7 @@ import { uuid } from "@/lib/domain";
 export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const who = await identity();
-    if (!who) throw new HttpError(404, "Evidence unavailable.");
+    if (!who?.access?.moderator || !who.access.adminPassword || !who.access.sessionActive) throw new HttpError(404, "Evidence unavailable.");
     await rateLimit("read-evidence", who.user.id, 60, 300);
     const id = uuid.parse((await params).id);
     // Session-bound RLS authorizes the row BEFORE any service-role storage access.

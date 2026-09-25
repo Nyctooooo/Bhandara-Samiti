@@ -15,22 +15,21 @@ export default async function ContributorLayout({
     <div className="section stack">
       <nav className="workspace-nav" aria-label="Contributor navigation">
         <Link className="btn outline" href="/contributor">
-          My listings
+          Home
         </Link>
-        <Link className="btn outline" href="/contributor/new">
-          Add bhandara
+        <Link className="btn" href="/contributor/new">
+          Add Bhandara
         </Link>
-        <Link className="btn outline" href="/contributor/profile">
-          My profile
+        <Link className="btn outline" href="/contributor#submissions">
+          My submissions
         </Link>
-        <Link className="btn outline" href="/alerts">
-          My alerts
+        <Link className="btn outline" href="/guidelines">
+          Help
         </Link>
+        <Logout />
       </nav>
       {children}
-      <div>
-        <Logout />
-      </div>
+
     </div>
   );
 }

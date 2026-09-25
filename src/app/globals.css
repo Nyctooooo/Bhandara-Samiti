@@ -2427,3 +2427,8 @@ html[data-motion="off"] .shell .btn {
     gap: 12px;
   }
 }
+
+/* Contributor steps preserve mounted values without exposing hidden panels. */
+.listing-editor > fieldset { min-width: 0; border: 0; padding: 0; }
+.listing-editor [hidden] { display: none; }
+.listing-editor legend { margin-bottom: 16px; font-weight: 700; }

@@ -980,3 +980,61 @@ describe("Database grants, RLS and atomic workflow", () => {
           );
       });
 });
+
+describe("v1 staff, evidence and lifecycle acceptance", () => {
+  const MOD = "55555555-5555-4555-8555-555555555555";
+  const staff = (sql: string, params: unknown[] = []) => as("authenticated", MOD, sql, params, "aal2", ["password", "totp"]);
+  it("owner activates a moderator; moderator cannot escalate or manage owner settings", async () => {
+    await db.query("insert into auth.users values($1)", [MOD]);
+    await db.query("insert into auth.sessions(id,user_id) values($1,$1)", [MOD]);
+    await as("authenticated", ADMIN, "select public.manage_moderator($1,true,'Reviewed volunteer account')", [MOD], "aal2");
+    const [row] = await staff("select public.my_access() access");
+    expect(row.access).toMatchObject({ role: "moderator", admin: false, moderator: true });
+    await expect(staff("select public.manage_moderator($1,true,'Attempt to elevate myself')", [MOD])).rejects.toThrow();
+    await expect(staff("select public.manage_moderator($1,false,'Attempt to remove the owner')", [ADMIN])).rejects.toThrow();
+    await expect(staff("select public.set_submissions(false)")).rejects.toThrow();
+    await expect(staff("select public.list_moderators()")).rejects.toThrow();
+    expect(await staff("select * from public.moderator_applications")).toEqual([]);
+    const [passwordOnly] = await as("authenticated", MOD, "select public.my_access() access", [], "aal1", ["password"]);
+    expect(passwordOnly.access).toMatchObject({ moderator: false });
+  });
+  it("preserves legitimate pending evidence and deletes recurring evidence only after staff approval", async () => {
+    const id = await draft(A, { ...listingInput, recurring: true, weekdays: [0,1,2,3,4,5,6] });
+    const evidenceId = randomUUID();
+    await as("service_role", null, "select public.reserve_evidence($1,$2,$3)", [A,id,evidenceId]);
+    await as("service_role", null, "select public.complete_evidence($1,$2,$3::jsonb,'[]'::jsonb)", [evidenceId,"a".repeat(64),JSON.stringify({ latitude:28.6,longitude:77.2,accuracy:20,timestamp:new Date().toISOString() })]);
+    await db.query("update public.submission_evidence set created_at=now()-interval '40 days' where id=$1",[evidenceId]);
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
+    await expect(as("authenticated", A,"select public.moderate_bhandara($1,2,'approved','','')",[id])).rejects.toThrow();
+    expect(await as("authenticated", B,"select id from public.submission_evidence where id=$1",[evidenceId])).toEqual([]);
+    await expect(as("anon",null,"select * from public.submission_evidence")).rejects.toThrow();
+    expect(await staff("select id from public.submission_evidence where id=$1",[evidenceId])).toHaveLength(1);
+    const before = await as("service_role",null,"select * from public.claim_evidence_cleanup()");
+    expect(before.some((row)=>row.id===evidenceId)).toBe(false);
+    await staff("select public.moderate_bhandara($1,2,'approved','','Reviewed current evidence')",[id]);
+    const publicRows = await as("anon",null,"select * from public.public_bhandaras where id=$1",[id]);
+    expect(publicRows).toHaveLength(1);
+    for (const key of ["capture_latitude","capture_longitude","object_path","fingerprint","private_note","contributor_id"]) expect(publicRows[0]).not.toHaveProperty(key);
+    const due = await as("service_role",null,"select * from public.claim_evidence_cleanup()");
+    expect(due.some((row)=>row.id===evidenceId)).toBe(true);
+    const retry = await as("service_role",null,"select * from public.claim_evidence_cleanup()");
+    expect(retry.some((row)=>row.id===evidenceId)).toBe(true);
+    await as("service_role",null,"select public.finish_evidence_cleanup($1)",[evidenceId]);
+    await as("service_role",null,"select public.finish_evidence_cleanup($1)",[evidenceId]);
+    expect((await db.query("select state,object_path,capture_latitude,capture_longitude,captured_at,accuracy_meters from public.submission_evidence where id=$1",[evidenceId])).rows[0]).toEqual({state:"deleted",object_path:null,capture_latitude:null,capture_longitude:null,captured_at:null,accuracy_meters:null});
+    expect(await as("anon",null,"select id from public.public_bhandaras where id=$1",[id])).toHaveLength(1);
+    expect((await db.query<{ public: boolean }>("select public from storage.buckets where id='bhandara-evidence'")).rows[0].public).toBe(false);
+  });
+  it("allows no capture location and supports corrections then rejection cleanup", async () => {
+    const id=await draft(), evidenceId=randomUUID();
+    await as("service_role",null,"select public.reserve_evidence($1,$2,$3)",[A,id,evidenceId]);
+    await as("service_role",null,"select public.complete_evidence($1,$2,null,'[]'::jsonb)",[evidenceId,"b".repeat(64)]);
+    await as("authenticated",A,"select public.submit_bhandara($1,1)",[id]);
+    await staff("select public.moderate_bhandara($1,2,'changes_requested','Please clarify the address','')",[id]);
+    expect((await as("service_role",null,"select * from public.claim_evidence_cleanup()")).some(row=>row.id===evidenceId)).toBe(false);
+    await as("authenticated",A,"select public.submit_bhandara($1,3)",[id]);
+    await staff("select public.moderate_bhandara($1,4,'rejected','The event cannot be corroborated','')",[id]);
+    expect((await as("service_role",null,"select * from public.claim_evidence_cleanup()")).some(row=>row.id===evidenceId)).toBe(true);
+    expect(await as("anon",null,"select id from public.public_bhandaras where id=$1",[id])).toEqual([]);
+  });
+});

@@ -7,6 +7,7 @@ vi.mock("next/navigation", () => ({
   },
 }));
 import {
+  requireModerator,
   requireAdmin,
   requireAdminPassword,
   requireMember,
@@ -49,4 +50,18 @@ it("admits a current password and TOTP verified admin", async () => {
   const who = { access };
   m.identity.mockResolvedValue(who);
   expect(await requireAdmin()).toBe(who);
+});
+
+it("keeps moderator accounts outside the owner console", async () => {
+  m.identity.mockResolvedValue({ access: { ...access, role: "moderator", admin: false, moderator: true } });
+  await expect(requireAdmin()).rejects.toThrow("redirect:/moderation");
+  expect(await requireModerator()).toBeTruthy();
+});
+it("requires eligible password and live MFA sessions for moderation", async () => {
+  for (const patch of [{adminEligible:false},{adminPassword:false},{sessionActive:false}]) {
+    m.identity.mockResolvedValue({access:{...access,...patch}});
+    await expect(requireModerator()).rejects.toThrow("redirect:/moderation/login");
+  }
+  m.identity.mockResolvedValue({access:{...access,moderator:false}});
+  await expect(requireModerator()).rejects.toThrow("redirect:/moderation/mfa");
 });

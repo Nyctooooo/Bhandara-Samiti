@@ -43,6 +43,12 @@ export async function post(url: string, body: unknown): Promise<ApiResult> {
     });
   return result;
 }
+export function focusFormError(form: HTMLFormElement, errors: Record<string, string>) {
+  requestAnimationFrame(() => {
+    const field = Array.from(form.elements).find((element) => element instanceof HTMLElement && Object.hasOwn(errors, element.getAttribute("name") || ""));
+    if (field instanceof HTMLElement) { field.focus({ preventScroll: true }); field.scrollIntoView({ block: "center", behavior: "auto" }); }
+  });
+}
 type TurnstileAPI = {
   render: (node: HTMLElement, opts: Record<string, unknown>) => string;
   remove: (id: string) => void;
@@ -230,11 +236,12 @@ export function ApiForm({
         setError("");
         setMessage("");
         setErrors({});
-        const values = Object.fromEntries(new FormData(e.currentTarget));
-        const confirmed = values.confirmed === "on";
+        const data = new FormData(e.currentTarget);
+        const values = Object.fromEntries(fields.map(({ name }) => [name, data.get(name) ?? ""]));
+        const confirmed = data.get("confirmed") === "on";
         delete values.confirmed;
         const body = publicKind
-          ? { payload: values, token }
+          ? { payload: values, token, website: String(data.get("website") ?? "") }
           : {
               action,
               ...(nested ? { payload: values } : values),

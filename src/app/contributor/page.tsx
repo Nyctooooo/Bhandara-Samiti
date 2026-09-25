@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { requireMember } from "@/lib/server/guards";
 import { PageTitle, Unavailable } from "@/components/shell";
-import { PrivateListing, formatDate } from "@/lib/domain";
+import { PrivateListing, formatDate, submissionStatus } from "@/lib/domain";
 export default async function Workspace({
   searchParams,
 }: {
@@ -63,7 +63,7 @@ export default async function Workspace({
       <div className="stats">
         {[
           [approved.count, "APPROVED"],
-          [pending.count, "IN REVIEW"],
+          [pending.count, "PENDING REVIEW"],
           [drafts.count, "DRAFTS"],
         ].map(([count, label]) => (
           <div className="stat" key={label}>
@@ -72,6 +72,7 @@ export default async function Workspace({
           </div>
         ))}
       </div>
+      <h2 id="submissions">My submissions</h2>
       {!listings.data.length ? (
         <p className="notice info">
           Your listings will appear here once you save your first draft.
@@ -80,7 +81,7 @@ export default async function Workspace({
         listings.data.slice(0, 12).map((b: PrivateListing) => (
           <article className="review-row" key={b.id}>
             <div className="stack-sm">
-              <span className="status">{b.status.replaceAll("_", " ")}</span>
+              <span className="status">{submissionStatus(b.status)}</span>
               <h3>{b.title}</h3>
               <p className="muted">
                 {b.venue} · {formatDate(b.starts_at)}

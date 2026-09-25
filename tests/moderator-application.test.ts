@@ -17,6 +17,7 @@ vi.mock("../src/lib/server/security", async () => {
   return { ...actual, rateLimit: mocks.rate, turnstile: mocks.captcha };
 });
 
+import { moderatorApplicationSchema } from "../src/lib/domain";
 import { POST } from "../src/app/api/public/[kind]/route";
 
 const payload = {
@@ -67,6 +68,8 @@ describe("public moderator application endpoint", () => {
       { ...payload, full_name: "" },
       { ...payload, email: "not-an-email" },
       { ...payload, acknowledged_confidentiality: false },
+      { ...payload, weekly_availability: "every day" },
+      { ...payload, acknowledgement_version: "old" },
     ]) {
       const response = await POST(
         request({ payload: invalid, token: "turnstile-token" }),
@@ -74,6 +77,28 @@ describe("public moderator application endpoint", () => {
       );
       expect(response.status).toBe(422);
     }
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+
+  it("rejects Turnstile and honeypot fields inside the strict payload", async () => {
+    for (const extra of [{ "cf-turnstile-response": "token" }, { website: "spam" }]) {
+      const response = await POST(request({ payload: { ...payload, ...extra }, token: "token" }), { params: Promise.resolve({ kind: "moderator-application" }) });
+      expect(response.status).toBe(422);
+      expect(await response.json()).toMatchObject({ fields: { payload: expect.any(String) } });
+    }
+    expect(mocks.rpc).not.toHaveBeenCalled();
+  });
+  it("accepts empty optional answers and reports the exact invalid field", async () => {
+    expect(moderatorApplicationSchema.safeParse({ ...payload, experience: "", additional_info: "" }).success).toBe(true);
+    const response = await POST(request({ payload: { ...payload, email: "bad" }, token: "token" }), { params: Promise.resolve({ kind: "moderator-application" }) });
+    expect(await response.json()).toMatchObject({ fields: { "payload.email": expect.any(String) } });
+  });
+  it("preserves honeypot and Turnstile rejection before persistence", async () => {
+    const params = { params: Promise.resolve({ kind: "moderator-application" }) };
+    expect((await POST(request({ payload, token: "token", website: "spam" }), params)).status).toBe(422);
+    expect(mocks.captcha).not.toHaveBeenCalled();
+    mocks.captcha.mockRejectedValue(new Error("verification unavailable"));
+    expect((await POST(request({ payload, token: "token" }), params)).status).toBe(500);
     expect(mocks.rpc).not.toHaveBeenCalled();
   });
 

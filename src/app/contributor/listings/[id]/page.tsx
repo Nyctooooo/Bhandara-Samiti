@@ -1,16 +1,18 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { requireMember } from "@/lib/server/guards";
-import { uuid, type PrivateListing } from "@/lib/domain";
+import { uuid, submissionStatus, type PrivateListing } from "@/lib/domain";
 import { PageTitle, Unavailable } from "@/components/shell";
 import { ListingEditor } from "@/components/listing-editor";
 import { ListingDetails } from "@/components/listing-details";
 import { CommandButton } from "@/components/forms";
+import { EvidenceUpload } from "@/components/evidence-upload";
 import { MediaManager } from "@/components/media";
 export default async function EditListing({
-  params,
+  params, searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ step?: string; submitted?: string }>;
 }) {
   const who = await requireMember();
   const { id } = await params;
@@ -24,6 +26,8 @@ export default async function EditListing({
   if (error) return <Unavailable />;
   if (!data) notFound();
   const item = data as PrivateListing;
+  const query = await searchParams;
+  const evidenceStep = query.step === "evidence";
   const images = await who.db
     .from("bhandara_images")
     .select("id,alt")
@@ -35,15 +39,18 @@ export default async function EditListing({
   return (
     <div className="stack">
       <PageTitle
-        eyebrow={`MY LISTING / ${item.status.replaceAll("_", " ").toUpperCase()}`}
+        eyebrow={`MY LISTING / ${submissionStatus(item.status).toUpperCase()}`}
         title={editable ? "GET THE DETAILS RIGHT." : "YOUR TABLE, UP TO DATE."}
       />
       {item.feedback && (
         <p className="notice">Review feedback: {item.feedback}</p>
       )}
+      {query.submitted === "1" && item.status === "pending" && <section className="notice info" role="status"><h2>Submission received</h2><p>Status: Pending review</p><div className="row"><Link className="text-link" href={`/contributor/listings/${id}`}>View submission</Link><Link className="btn" href="/contributor/new">Add another Bhandara</Link><Link className="text-link" href="/contributor">Back to contributor home</Link></div></section>}
+      {editable && <p className="mono">Type → Location → Schedule → Evidence → Review</p>}
+      {editable && evidenceStep && <div id="evidence" className="form-panel stack"><EvidenceUpload listingId={id} /><div className="row"><Link className="btn outline" href={`/contributor/listings/${id}`}>← Back to details</Link><Link className="btn" href={`/contributor/listings/${id}/review`}>Continue to review →</Link></div></div>}
       <div className="workspace-grid">
         <div className="form-panel">
-          {editable ? (
+          {editable && !evidenceStep ? (
             <ListingEditor item={item} />
           ) : (
             <ListingDetails item={item} />
@@ -57,8 +64,8 @@ export default async function EditListing({
                 Save your latest edits before submitting. Photos are reviewed
                 with the listing.
               </p>
-              <Link className="btn" href={`/contributor/listings/${id}/review`}>
-                Review saved draft →
+              <Link className="btn" href={`/contributor/listings/${id}?step=evidence#evidence`}>
+                Continue to private evidence →
               </Link>
             </>
           ) : item.status === "approved" && who.access?.contributor ? (
@@ -87,7 +94,7 @@ export default async function EditListing({
               Create a revised draft →
             </CommandButton>
           ) : (
-            <p>This listing is {item.status.replaceAll("_", " ")}.</p>
+            <p>This listing is {submissionStatus(item.status)}.</p>
           )}
         </aside>
       </div>

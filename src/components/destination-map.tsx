@@ -2,12 +2,14 @@
 import { useEffect, useRef, useState } from "react";
 import type { Map as MapInstance, Marker as MarkerInstance } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
+import { distanceKm } from "@/lib/domain";
+import { directionsUrl } from "@/lib/evidence";
 export type Point = { latitude: number; longitude: number };
 export function DestinationMap({ point, onChange }: { point: Point; onChange?: (point: Point) => void }) {
   const container = useRef<HTMLDivElement>(null), map = useRef<MapInstance>(null), marker = useRef<MarkerInstance>(null);
   const callback = useRef(onChange), initial = useRef(point);
   const [error, setError] = useState("");
-  useEffect(() => { callback.current = onChange; }, [onChange]);
+  useEffect(() => { callback.current = onChange; initial.current = point; }, [onChange, point]);
   useEffect(() => {
     let disposed = false;
     void import("maplibre-gl").then((lib) => {
@@ -29,12 +31,9 @@ export function DestinationMap({ point, onChange }: { point: Point; onChange?: (
   useEffect(() => { marker.current?.setLngLat([point.longitude, point.latitude]); map.current?.jumpTo({ center: [point.longitude, point.latitude] }); }, [point]);
   return <div className="stack-sm">
     <div ref={container} aria-label="Bhandara destination map" style={{ height: 320, width: "100%", border: "1px solid #747b82" }} />
-    {!process.env.NEXT_PUBLIC_MAP_STYLE_URL && <p className="notice">Street maps and address search are not configured. Use your location to place the pin, enter the address, or use the optional exact-position controls. The background is not a street map.</p>}
+    {!process.env.NEXT_PUBLIC_MAP_STYLE_URL && <p className="notice">Street maps and address search are not configured. Use your location to place the pin, enter the address, or use the map pin. The background is not a street map.</p>}
     {error && <p role="status">{error}</p>}
-    {onChange && <><p>Drag the pin or tap the serving point. You can submit from another location.</p><details><summary>Optional exact-position controls</summary><div className="field-grid">
-      <label className="field">Destination latitude<input type="number" min={-90} max={90} step="any" value={point.latitude} onChange={(e) => { if(e.target.value !== "" && e.target.validity.valid) onChange({ ...point, latitude: Number(e.target.value) }); }} /></label>
-      <label className="field">Destination longitude<input type="number" min={-180} max={180} step="any" value={point.longitude} onChange={(e) => { if(e.target.value !== "" && e.target.validity.valid) onChange({ ...point, longitude: Number(e.target.value) }); }} /></label>
-    </div></details></>}
+    {onChange && <><p>Drag the pin or tap the serving point. You can submit from another location.</p><button type="button" className="btn outline" onClick={() => { const center = map.current?.getCenter(); if (center) onChange({ latitude: center.lat, longitude: center.lng }); }}>Use map centre as serving point</button><p className="muted">Keyboard: focus the map, use arrow keys to pan, then choose its centre.</p></>}
   </div>;
 }
 export function requestPosition(): Promise<GeolocationPosition> {
@@ -47,10 +46,22 @@ export function DestinationPicker({ initial }: { initial?: Point }) {
   const [point, setPoint] = useState<Point>(initial || { latitude: 28.6139, longitude: 77.209 });
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
+  const [selected, setSelected] = useState(!!initial), [confirmed, setConfirmed] = useState(false);
+  const choose = (point: Point) => { setPoint(point); setSelected(true); setConfirmed(false); };
   return <div className="stack">
-    <button type="button" className="btn outline" disabled={busy} onClick={async () => { setBusy(true); try { const p = await requestPosition(); setPoint({ latitude: p.coords.latitude, longitude: p.coords.longitude }); setMessage(p.coords.accuracy > 100 ? "Location accuracy is low. Move to an open area or adjust the Bhandara pin manually." : "Pin placed. Check that it marks the serving point."); } catch(e) { setMessage((e as Error).message); } finally { setBusy(false); } }}>{busy ? "Locating…" : "Use my current location"}</button>
-    <p role="status">{message}</p><DestinationMap point={point} onChange={setPoint} />
-    <input type="hidden" name="latitude" value={point.latitude} /><input type="hidden" name="longitude" value={point.longitude} />
-    <label className="checkbox-row"><input type="checkbox" required />I confirm the pin marks the Bhandara destination.</label>
+    <button type="button" className="btn outline" disabled={busy} onClick={async () => { setBusy(true); try { const p = await requestPosition(); choose({ latitude: p.coords.latitude, longitude: p.coords.longitude }); setMessage(p.coords.accuracy > 100 ? "Location accuracy is low. Move to an open area or adjust the Bhandara pin manually." : "Pin placed. Check that it marks the serving point."); } catch(e) { setMessage((e as Error).message); } finally { setBusy(false); } }}>{busy ? "Locating…" : "Use my current location"}</button>
+    <p role="status">{message}</p><DestinationMap point={point} onChange={choose} />
+    <input type="hidden" name="latitude" value={selected ? point.latitude : ""} /><input type="hidden" name="longitude" value={selected ? point.longitude : ""} />
+    <label className="checkbox-row"><input type="checkbox" required checked={confirmed} disabled={!selected} onChange={(e) => setConfirmed(e.target.checked)} />I confirm the pin marks the Bhandara destination.</label>
   </div>;
+}
+
+export function TrackDestination({ point }: { point: Point }) {
+  const [message, setMessage] = useState(""), [busy, setBusy] = useState(false);
+  return <section id="track" className="stack" aria-label="Track Bhandara">
+    <h3>Track Bhandara</h3><DestinationMap point={point} />
+    <a className="btn" href={directionsUrl(point.latitude, point.longitude)} target="_blank" rel="noopener noreferrer">Get directions ↗</a>
+    <button className="btn outline" disabled={busy} onClick={async () => { setBusy(true); try { const p = await requestPosition(); setMessage(`About ${distanceKm(p.coords.latitude,p.coords.longitude,point.latitude,point.longitude).toFixed(1)} km away in a straight line.${p.coords.accuracy>100 ? " Your location accuracy is low." : ""}`); } catch { setMessage("Location unavailable or declined. You can still use the destination map and directions."); } finally { setBusy(false); } }}>Check distance from me</button>
+    <p role="status">{message}</p><p className="muted">Your location is requested once and used only on this page. It is not saved.</p>
+  </section>;
 }

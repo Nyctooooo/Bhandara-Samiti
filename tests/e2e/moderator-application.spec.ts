@@ -33,7 +33,7 @@ test("moderator application stays one unified form at all requested widths", asy
         overflow: document.documentElement.scrollWidth > innerWidth,
         header: rect("header"), intro: rect(".application-intro"), head: rect(".application-form-head"), body,
         responsibility: rect(".application-responsibility"), acknowledgement: rect("fieldset"), submit: rect(".application-form-submit"),
-        outside: [...node.querySelectorAll("input:not([type=hidden]),textarea,select")].some((e) => {
+        outside: [...node.querySelectorAll("input:not([type=hidden]):not([name=website]),textarea,select")].some((e) => {
           const r = e.getBoundingClientRect(); return r.x < body.x + 10 || r.right > body.x + body.width - 10;
         }),
         textareaHeights: [...node.querySelectorAll("textarea")].map((e) => e.getBoundingClientRect().height),
@@ -63,7 +63,7 @@ test("moderator application preserves field order, labels, focus and required ac
   await page.goto("/moderator-apply");
   const form = page.locator("form.moderator-application-layout");
   await expect(form).toBeVisible();
-  const fields = form.locator("input:not([type=hidden]),textarea,select");
+  const fields = form.locator("input:not([type=hidden]):not([name=website]),textarea,select");
   expect(await fields.evaluateAll((nodes) => nodes.map((node) => (node as HTMLInputElement).name))).toEqual(fieldOrder);
   for (const name of fieldOrder) {
     const field = form.locator(`[name="${name}"]`);
@@ -93,4 +93,49 @@ test("moderator application preserves field order, labels, focus and required ac
     expect(await valid()).toBe(false);
     await form.locator(`[name="${name}"]`).check();
   }
+});
+
+async function verifiedForm(page: import("@playwright/test").Page) {
+  await page.route("https://challenges.cloudflare.com/turnstile/v0/api.js*", (route) => route.fulfill({ contentType: "application/javascript", body: `window.turnstile={render(node,opts){const input=document.createElement('input');input.type='hidden';input.name='cf-turnstile-response';input.value='test-widget-token';node.append(input);setTimeout(()=>opts.callback('test-widget-token'),0);return 'test-widget'},remove(){}};` }));
+  await page.goto("/moderator-apply");
+  for (const name of ["full_name","city_area","languages","about","motivation","management_help"]) await page.locator(`[name="${name}"]`).fill("Test volunteer with relevant community experience.");
+  await page.locator('[name="email"]').fill("ui-check@example.invalid");
+  for (const name of fieldOrder.slice(10)) await page.locator(`[name="${name}"]`).check();
+  return page.getByRole("button", { name: "Submit application →" });
+}
+
+test("verified application sends only schema fields and resets successfully", async ({ page }) => {
+  const { moderatorApplicationSchema } = await import("../../src/lib/domain");
+  let requests = 0;
+  await page.route("**/api/public/moderator-application", async (route) => {
+    const body = route.request().postDataJSON();
+    expect(moderatorApplicationSchema.safeParse(body.payload).success).toBe(true);
+    expect(body.payload).not.toHaveProperty("cf-turnstile-response");
+    expect(body.payload).not.toHaveProperty("website");
+    expect(body).toMatchObject({ token: "test-widget-token", website: "" });
+    requests++; await route.fulfill({ json: { ok: true } });
+  });
+  await (await verifiedForm(page)).click();
+  await expect(page.getByRole("status").filter({ hasText: "Thanks for applying" })).toBeVisible();
+  await expect(page.locator('[name="full_name"]')).toHaveValue("");
+  expect(requests).toBe(1);
+});
+
+test("application field errors focus the control and preserve entered answers", async ({ page }) => {
+  const button = await verifiedForm(page);
+  await page.locator('[name="email"]').fill("bad-address");
+  await button.click();
+  await expect(page.locator('[name="email"]')).toBeFocused();
+  await expect(page.locator("#email-error")).toBeVisible();
+  await expect(page.locator('[name="full_name"]')).not.toHaveValue("");
+  await page.locator('[name="email"]').fill("ui-check@example.invalid");
+  await page.locator('[name="acknowledged_confidentiality"]').uncheck();
+  await button.click();
+  await expect(page.locator('[name="acknowledged_confidentiality"]')).toBeFocused();
+  await expect(page.locator("#acknowledged_confidentiality-error")).toBeVisible();
+  await page.locator('[name="acknowledged_confidentiality"]').check();
+  await page.route("**/api/public/moderator-application", (route) => route.fulfill({ status: 422, json: { error: "Please check the highlighted fields.", fields: { "payload.city_area": "Please provide your city." } } }));
+  await button.click();
+  await expect(page.locator('[name="city_area"]')).toBeFocused();
+  await expect(page.locator("#city_area-error")).toHaveText("Please provide your city.");
 });

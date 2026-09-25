@@ -69,6 +69,9 @@ export type PrivateListing = Listing & {
   feedback: string;
   contributor_id: string;
 };
+export function submissionStatus(status: string) {
+  return ({ pending: "Pending review", changes_requested: "Needs changes", approved: "Approved", rejected: "Rejected", draft: "Draft", cancelled: "Cancelled", archived: "Archived" } as Record<string,string>)[status] || status;
+}
 export const applicationSchema = z.strictObject({
   organization: text(2, 160),
   motivation: text(20, 2000),

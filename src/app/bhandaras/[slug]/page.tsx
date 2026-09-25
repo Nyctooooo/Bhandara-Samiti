@@ -5,6 +5,7 @@ import { getListing } from "@/lib/server/data";
 import { publicClient } from "@/lib/server/supabase";
 import { ListingDetails } from "@/components/listing-details";
 import { PageTitle, Unavailable } from "@/components/shell";
+import { TrackDestination } from "@/components/destination-map";
 import { ShareButton } from "@/components/tools";
 export async function generateMetadata({
   params,
@@ -66,14 +67,7 @@ export default async function Detail({
             <br />
             {item.address}
           </p>
-          <a
-            className="btn"
-            href={`https://www.google.com/maps/dir/?api=1&destination=${item.latitude},${item.longitude}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Get directions ↗
-          </a>
+          <TrackDestination point={{ latitude: item.latitude, longitude: item.longitude }} />
           <ShareButton title={item.title} />
           <Link className="text-link" href={`/report?listing=${item.id}`}>
             Report incorrect information

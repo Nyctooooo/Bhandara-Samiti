@@ -31,10 +31,11 @@ export default async function ReviewDraft({
     .select("id,alt")
     .eq("bhandara_id", id)
     .limit(5);
+  const evidence = await who.db.from("submission_evidence").select("id,state").eq("bhandara_id", id);
   return (
     <div className="stack">
       <PageTitle
-        eyebrow="FINAL CHECK / YOUR SAVED DRAFT"
+        eyebrow="STEP 5 / REVIEW YOUR SAVED DRAFT"
         title="READY FOR THE TABLE?"
       />
       <p className="notice info">
@@ -55,13 +56,14 @@ export default async function ReviewDraft({
           />
         )}
       </div>
+      <div className="notice info">{evidence.error ? "Private evidence status could not load. Return to the evidence step to retry." : `${evidence.data?.filter((photo) => photo.state === "available").length || 0} private evidence photo(s) saved for reviewers. These are never public.`}</div>
       <div className="row">
-        <Link className="btn outline" href={`/contributor/listings/${id}`}>
-          ← Back to editing
+        <Link className="btn outline" href={`/contributor/listings/${id}?step=evidence#evidence`}>
+          ← Back to evidence
         </Link>
         <CommandButton
           body={{ action: "submit", id, version: item.version }}
-          redirectTo={`/contributor/listings/${id}`}
+          redirectTo={`/contributor/listings/${id}?submitted=1`}
           className="btn"
         >
           Submit for review →

@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   campuses,
@@ -7,7 +7,8 @@ import {
   listingSchema,
   type PrivateListing,
 } from "@/lib/domain";
-import { Fields, post, type FieldSpec } from "./forms";
+import { DestinationPicker } from "./destination-map";
+import { Fields, post, focusFormError, type FieldSpec } from "./forms";
 const baseFields: FieldSpec[] = [
   {
     name: "title",
@@ -51,12 +52,6 @@ const baseFields: FieldSpec[] = [
       ["community-meal", "Community meal"],
     ],
   },
-  {
-    name: "latitude",
-    label: "Latitude",
-    help: "Exact serving point, between −90 and 90.",
-  },
-  { name: "longitude", label: "Longitude", help: "Between −180 and 180." },
   { name: "starts_at", label: "Starts (IST)", type: "datetime-local" },
   { name: "ends_at", label: "Ends (IST)", type: "datetime-local" },
   { name: "food", label: "Food being served", maxLength: 500, wide: true },
@@ -83,6 +78,17 @@ export function ListingEditor({
     [error, setError] = useState(""),
     [errors, setErrors] = useState<Record<string, string>>({});
   const router = useRouter();
+  const [step, setStep] = useState(0);
+  const formRef = useRef<HTMLFormElement>(null);
+  const typeNames = ["title", "description", "organizer", "category", "food", "access_info"];
+  const locationNames = ["venue", "address", "locality", "city", "state", "postal_code", "campus"];
+  function nextStep() {
+    const panel = formRef.current?.querySelector(`[data-step="${step}"]`);
+    const invalid = panel && Array.from(panel.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input,textarea,select")).find((field) => !field.checkValidity());
+    if (invalid) { invalid.reportValidity(); return; }
+    if (step === 1 && !new FormData(formRef.current!).get("latitude")) { setError("Choose the serving point using your location or the map."); return; }
+    setError(""); setStep(step + 1);
+  }
   const fields = baseFields.map((f) => ({
     ...f,
     value: item
@@ -93,17 +99,20 @@ export function ListingEditor({
   }));
   return (
     <form
-      className="stack"
+      ref={formRef}
+      className="stack listing-editor"
+      noValidate
       onSubmit={async (e) => {
         e.preventDefault();
+        if (step < 2) { nextStep(); return; }
         setBusy(true);
         setError("");
         setErrors({});
         const data = new FormData(e.currentTarget);
         const payload = {
           ...Object.fromEntries(data),
-          latitude: Number(data.get("latitude")),
-          longitude: Number(data.get("longitude")),
+          latitude: data.get("latitude") ? Number(data.get("latitude")) : NaN,
+          longitude: data.get("longitude") ? Number(data.get("longitude")) : NaN,
           recurring,
           weekdays: data.getAll("weekdays").map(Number),
           starts_at: String(data.get("starts_at")) + ":00+05:30",
@@ -116,6 +125,9 @@ export function ListingEditor({
               parsed.error.issues.map((i) => [i.path.join("."), i.message]),
             ),
           );
+          const first = String(parsed.error.issues[0].path[0]);
+          setStep(typeNames.includes(first) ? 0 : [...locationNames,"latitude","longitude"].includes(first) ? 1 : 2);
+          focusFormError(e.currentTarget, Object.fromEntries(parsed.error.issues.map((issue) => [issue.path.join("."),issue.message])));
           setError("Please check the highlighted fields.");
           setBusy(false);
           return;
@@ -126,7 +138,7 @@ export function ListingEditor({
             payload: parsed.data,
             ...(item ? { id: item.id, version: item.version } : {}),
           });
-          router.push(`/contributor/listings/${r.id}`);
+          router.push(`/contributor/listings/${r.id}?step=evidence#evidence`);
           router.refresh();
         } catch (err) {
           setError(err instanceof Error ? err.message : "Please try again.");
@@ -135,11 +147,11 @@ export function ListingEditor({
         }
       }}
     >
-      <p className="notice info">
-        Save your draft first, then add photos and submit for review. Only
-        approved listings appear publicly.
-      </p>
-      <Fields fields={fields} errors={errors} />
+      <p className="mono" aria-label="Submission steps">Type → Location → Schedule → Evidence → Review</p>
+      <p>Step {step + 1} of 5. Save your details, add private evidence, then review. Only staff can approve publication.</p>
+      <fieldset data-step="0" hidden={step !== 0} className="stack">
+        <legend>Type — tell us about the meal</legend>
+        <Fields fields={fields.filter((f) => typeNames.includes(f.name))} errors={errors} />
       <label className="checkbox-row">
         <input
           type="checkbox"
@@ -148,6 +160,15 @@ export function ListingEditor({
         />
         This is a regular service (for example, a daily langar).
       </label>
+      </fieldset>
+      <fieldset data-step="1" hidden={step !== 1} className="stack">
+        <legend>Location — where should visitors go?</legend>
+        <DestinationPicker initial={item ? { latitude: item.latitude, longitude: item.longitude } : undefined} />
+        <Fields fields={fields.filter((f) => locationNames.includes(f.name))} errors={errors} />
+      </fieldset>
+      <fieldset data-step="2" hidden={step !== 2} className="stack">
+        <legend>Schedule — serving times in IST</legend>
+        <Fields fields={fields.filter((f) => ["starts_at","ends_at"].includes(f.name))} errors={errors} />
       {recurring && (
         <fieldset className="stack-sm">
           <legend>Serving days (IST)</legend>
@@ -171,12 +192,14 @@ export function ListingEditor({
           {errors.weekdays && <p className="field-error">{errors.weekdays}</p>}
         </fieldset>
       )}
+      </fieldset>
       <p className={error ? "notice error" : ""} role="alert">
         {error}
       </p>
-      <button className="btn" disabled={busy}>
-        {busy ? "Saving your draft…" : "Save draft →"}
-      </button>
+      <div className="row">
+        {step > 0 && <button type="button" className="btn outline" disabled={busy} onClick={() => setStep(step - 1)}>← Back</button>}
+        {step < 2 ? <button type="button" className="btn" onClick={nextStep}>Continue →</button> : <button className="btn" disabled={busy}>{busy ? "Saving your draft…" : "Save draft & continue →"}</button>}
+      </div>
     </form>
   );
 }

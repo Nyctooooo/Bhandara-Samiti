@@ -48,8 +48,8 @@ export function ListingCard({
           ? `LAST CONFIRMED ${formatDate(item.confirmed_at)} · ${formatTime(item.confirmed_at)}`
           : "SCHEDULE LISTED · LIVE SERVING NOT CONFIRMED"}
       </p>
-      <Link href={`/bhandaras/${item.slug}`} className="btn full">
-        View details →
+      <Link href={`/bhandaras/${item.slug}#track`} className="btn full">
+        Track Bhandara →
       </Link>
     </article>
   );

@@ -1,3 +1,4 @@
+import { locationSignal } from "@/lib/evidence";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -289,7 +290,7 @@ export async function StaffReview({
 async function ListingReview({ item, moderation }: { item: PrivateListing; moderation: boolean }) {
   const who = await (moderation ? requireModerator() : requireAdmin());
   const base = moderation ? "/moderation" : "/samiti-hq";
-  const [images, history] = await Promise.all([
+  const [images, history, evidence] = await Promise.all([
     who.db
       .from("bhandara_images")
       .select("id,alt")
@@ -301,6 +302,7 @@ async function ListingReview({ item, moderation }: { item: PrivateListing; moder
       .eq("bhandara_id", item.id)
       .order("created_at", { ascending: false })
       .limit(10),
+    who.db.from("submission_evidence").select("id,state,accuracy_meters,distance_meters,duplicate,risk_level,image_check,deleted_at").eq("bhandara_id", item.id).order("created_at", { ascending: false }).limit(10),
   ]);
   return (
     <>
@@ -316,6 +318,17 @@ async function ListingReview({ item, moderation }: { item: PrivateListing; moder
           >
             Review contributor →
           </Link>
+          <section className="stack" aria-label="Private submission evidence">
+            <h3>Private evidence</h3>
+            {evidence.error ? <Unavailable>Evidence could not load. Retry before deciding.</Unavailable> : !evidence.data?.length ? <p>No private evidence supplied. Request more context if needed.</p> : evidence.data.map((photo) => <article key={photo.id} className="stack-sm">
+              <strong>Evidence: {photo.state}</strong>
+              {photo.state === "available" && <Image src={`/api/evidence/${photo.id}`} alt="Private submission evidence" width={600} height={450} unoptimized />}
+              {photo.state === "available" && <p>{locationSignal(photo.distance_meters, photo.accuracy_meters)}{photo.accuracy_meters != null ? ` · Reported accuracy: ${Math.round(photo.accuracy_meters)} m` : ""}</p>}
+              {photo.duplicate && <p className="notice">Possible reused evidence. A match is not proof of fraud.</p>}
+              <p>Automated image verification: {photo.image_check.replaceAll("_", " ")}. Review manually.</p>
+              {photo.state === "deleted" && <p>Image and capture location deleted under the retention policy.</p>}
+            </article>)}
+          </section>
           <div className="media-grid">
             {images.error && <Unavailable>Listing photos could not load. Retry before making a moderation decision.</Unavailable>}
             {images.data?.map((img) => (
