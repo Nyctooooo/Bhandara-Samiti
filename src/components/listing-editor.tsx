@@ -52,8 +52,6 @@ const baseFields: FieldSpec[] = [
       ["community-meal", "Community meal"],
     ],
   },
-  { name: "starts_at", label: "Starts (IST)", type: "datetime-local" },
-  { name: "ends_at", label: "Ends (IST)", type: "datetime-local" },
   { name: "food", label: "Food being served", maxLength: 500, wide: true },
   {
     name: "access_info",
@@ -89,11 +87,22 @@ export function ListingEditor({
     if (step === 1 && !new FormData(formRef.current!).get("latitude")) { setError("Choose the serving point using your location or the map."); return; }
     setError(""); setStep(step + 1);
   }
-  const fields = baseFields.map((f) => ({
+  const scheduleFields: FieldSpec[] = recurring
+    ? [
+        { name: "serving_start_time", label: "Serving starts (IST)", type: "time" },
+        { name: "serving_end_time", label: "Serving ends (IST)", type: "time" },
+        { name: "recurrence_starts_on", label: "Starts from date", type: "date", required: false },
+        { name: "recurrence_ends_on", label: "Ends on date", type: "date", required: false },
+      ]
+    : [
+        { name: "starts_at", label: "Event starts (IST)", type: "datetime-local" },
+        { name: "ends_at", label: "Event ends (IST)", type: "datetime-local" },
+      ];
+  const fields = [...baseFields, ...scheduleFields].map((f) => ({
     ...f,
     value: item
       ? f.name === "starts_at" || f.name === "ends_at"
-        ? dateValue(item[f.name])
+        ? item[f.name] ? dateValue(item[f.name]!) : ""
         : String(item[f.name as keyof PrivateListing] ?? "")
       : f.value,
   }));
@@ -115,8 +124,12 @@ export function ListingEditor({
           longitude: data.get("longitude") ? Number(data.get("longitude")) : NaN,
           recurring,
           weekdays: data.getAll("weekdays").map(Number),
-          starts_at: String(data.get("starts_at")) + ":00+05:30",
-          ends_at: String(data.get("ends_at")) + ":00+05:30",
+          starts_at: recurring ? null : `${data.get("starts_at")}:00+05:30`,
+          ends_at: recurring ? null : `${data.get("ends_at")}:00+05:30`,
+          serving_start_time: recurring ? String(data.get("serving_start_time") ?? "") : null,
+          serving_end_time: recurring ? String(data.get("serving_end_time") ?? "") : null,
+          recurrence_starts_on: recurring ? String(data.get("recurrence_starts_on") || "") || null : null,
+          recurrence_ends_on: recurring ? String(data.get("recurrence_ends_on") || "") || null : null,
         };
         const parsed = listingSchema.safeParse(payload);
         if (!parsed.success) {
@@ -168,7 +181,7 @@ export function ListingEditor({
       </fieldset>
       <fieldset data-step="2" hidden={step !== 2} className="stack">
         <legend>Schedule — serving times in IST</legend>
-        <Fields fields={fields.filter((f) => ["starts_at","ends_at"].includes(f.name))} errors={errors} />
+        <Fields fields={fields.filter((f) => scheduleFields.some((schedule) => schedule.name === f.name))} errors={errors} />
       {recurring && (
         <fieldset className="stack-sm">
           <legend>Serving days (IST)</legend>
@@ -186,8 +199,8 @@ export function ListingEditor({
             ))}
           </div>
           <p className="muted text-sm">
-            Start/end define one representative session. Its time repeats on
-            selected days; overnight sessions are supported.
+            These serving times repeat on selected days. Start and end dates
+            are optional; overnight sessions are supported.
           </p>
           {errors.weekdays && <p className="field-error">{errors.weekdays}</p>}
         </fieldset>

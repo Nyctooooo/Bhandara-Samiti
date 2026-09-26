@@ -40,7 +40,7 @@ export function ListingCard({
       </p>
       <strong>
         {item.recurring ? "Regular service" : formatDate(item.starts_at)} /{" "}
-        {formatTime(item.starts_at)}–{formatTime(item.ends_at)}
+        {formatTime(item.recurring ? item.serving_start_time : item.starts_at)}–{formatTime(item.recurring ? item.serving_end_time : item.ends_at)}
       </strong>
       <p>Free · Open to everyone</p>
       <p className="confirmation">

@@ -84,7 +84,7 @@ export default async function Workspace({
               <span className="status">{submissionStatus(b.status)}</span>
               <h3>{b.title}</h3>
               <p className="muted">
-                {b.venue} · {formatDate(b.starts_at)}
+                {b.venue} · {b.recurring ? "Regular service" : formatDate(b.starts_at)}
               </p>
               {b.feedback && <p>{b.feedback}</p>}
             </div>

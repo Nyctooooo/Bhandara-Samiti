@@ -51,6 +51,18 @@ async function draft(user = A, payload = listingInput) {
   );
   return r[0].id;
 }
+function regular(overrides: Partial<typeof listingInput> = {}) {
+  return {
+    ...listingInput,
+    recurring: true,
+    weekdays: [0, 1, 2, 3, 4, 5, 6],
+    starts_at: null,
+    ends_at: null,
+    serving_start_time: "12:00",
+    serving_end_time: "15:00",
+    ...overrides,
+  };
+}
 beforeAll(async () => {
   db = new PGlite();
   await db.exec(
@@ -81,6 +93,7 @@ beforeAll(async () => {
   await db.exec(readFileSync("supabase/migrations/202609150010_moderation_roles.sql", "utf8"));
   await db.exec(readFileSync("supabase/migrations/202609150011_evidence_lifecycle.sql", "utf8"));
   await db.exec(readFileSync("supabase/migrations/202609160012_moderator_applications.sql", "utf8"));
+  await db.exec(readFileSync("supabase/migrations/20260926000515_allow_undated_recurring_and_secure_applications.sql", "utf8"));
   for (const user of [A, B, PENDING]) {
     await as(
       "authenticated",
@@ -108,6 +121,115 @@ afterAll(async () => {
   await db?.close();
 });
 describe("Database grants, RLS and atomic workflow", () => {
+  it("normalizes legacy recurring writes while keeping the old public schedule readable", async () => {
+    const [{ today, tomorrow, weekday }] = (await db.query<{ today: string; tomorrow: string; weekday: number }>(
+      "select (now() at time zone 'Asia/Kolkata')::date::text today, ((now() at time zone 'Asia/Kolkata')::date + 1)::text tomorrow, extract(dow from now() at time zone 'Asia/Kolkata')::int weekday",
+    )).rows;
+    const legacy = {
+      ...listingInput,
+      recurring: true,
+      weekdays: [weekday],
+      starts_at: `${today}T00:00:00+05:30`,
+      ends_at: `${tomorrow}T00:00:00+05:30`,
+    };
+    delete (legacy as Record<string, unknown>).serving_start_time;
+    delete (legacy as Record<string, unknown>).serving_end_time;
+    delete (legacy as Record<string, unknown>).recurrence_starts_on;
+    delete (legacy as Record<string, unknown>).recurrence_ends_on;
+    const id = await draft(A, legacy);
+    const [stored] = (await db.query<{
+      starts_at: string | null; ends_at: string | null; serving_start_time: string;
+      serving_end_time: string; recurrence_starts_on: string; recurrence_ends_on: string | null;
+    }>("select starts_at,ends_at,serving_start_time::text,serving_end_time::text,recurrence_starts_on::text,recurrence_ends_on::text from public.bhandaras where id=$1", [id])).rows;
+    expect(stored).toEqual({
+      starts_at: null, ends_at: null, serving_start_time: "00:00:00",
+      serving_end_time: "00:00:00", recurrence_starts_on: today, recurrence_ends_on: null,
+    });
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
+    await as("authenticated", ADMIN, "select public.moderate_bhandara($1,2,'approved','','')", [id], "aal2");
+    await as("service_role", null, "update public.bhandaras set confirmed_at=now() where id=$1", [id]);
+    const [visible] = await as<{ starts_at: string; ends_at: string }>(
+      "anon", null, "select starts_at,ends_at from public.public_bhandaras where id=$1", [id],
+    );
+    expect(Date.parse(visible.starts_at)).toBeLessThan(Date.parse(visible.ends_at));
+    for (const args of ["timing=>'now'", "timing=>'today'", "on_date=>$2"]) {
+      const rows = await as("anon", null, `select id from public.search_bhandaras(${args}) where id=$1`,
+        args.startsWith("on_date") ? [id, today] : [id]);
+      expect(rows).toHaveLength(1);
+    }
+    await db.exec("delete from private.rate_limits");
+  });
+  it("allows recurring dates to be unknown while one-time events still require both dates", async () => {
+    const recurring = regular();
+    const [{ id }] = await as<{ id: string }>(
+      "authenticated",
+      A,
+      "select public.save_bhandara($1::jsonb,null,null,$2::uuid) id",
+      [JSON.stringify(recurring), randomUUID()],
+    );
+    const [saved] = await as<{ starts_at: string | null; ends_at: string | null; serving_start_time: string; serving_end_time: string }>(
+      "authenticated",
+      A,
+      "select starts_at,ends_at,serving_start_time::text,serving_end_time::text from public.bhandaras where id=$1",
+      [id],
+    );
+    expect(saved).toEqual({ starts_at: null, ends_at: null, serving_start_time: "12:00:00", serving_end_time: "15:00:00" });
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
+    await as("authenticated", ADMIN, "select public.moderate_bhandara($1,2,'approved','','')", [id], "aal2");
+    expect(await as("anon", null, "select id from public.search_bhandaras(on_date=>'2030-09-17') where id=$1", [id])).toHaveLength(1);
+    await expect(
+      as("authenticated", A, "select public.save_bhandara($1::jsonb,null,null,$2::uuid)", [
+        JSON.stringify({ ...listingInput, starts_at: null, ends_at: null }),
+        randomUUID(),
+      ]),
+    ).rejects.toThrow();
+    for (const missing of ["starts_at", "ends_at"] as const)
+      await expect(draft(A, { ...listingInput, [missing]: null })).rejects.toThrow();
+  });
+  it("requires recurring serving hours and validates independent recurrence date bounds", async () => {
+    for (const missing of ["serving_start_time", "serving_end_time"] as const)
+      await expect(draft(A, regular({ [missing]: null }))).rejects.toThrow();
+    await expect(draft(A, regular({ weekdays: [] }))).rejects.toThrow();
+    await expect(draft(A, regular({ recurrence_starts_on: "2030-10-01", recurrence_ends_on: "2030-09-30" }))).rejects.toThrow();
+
+    const startOnly = await draft(A, regular({ recurrence_starts_on: "2030-09-16" }));
+    const endOnly = await draft(A, regular({ recurrence_ends_on: "2030-09-30" }));
+    for (const id of [startOnly, endOnly]) {
+      await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
+      await as("authenticated", ADMIN, "select public.moderate_bhandara($1,2,'approved','','')", [id], "aal2");
+    }
+    async function onDate(id: string, date: string) {
+      return as("anon", null, "select id from public.search_bhandaras(on_date=>$1) where id=$2", [date, id]);
+    }
+    expect(await onDate(startOnly, "2030-09-15")).toHaveLength(0);
+    expect(await onDate(startOnly, "2030-09-17")).toHaveLength(1);
+    expect(await onDate(endOnly, "2030-09-29")).toHaveLength(1);
+    expect(await onDate(endOnly, "2030-10-01")).toHaveLength(0);
+    await db.exec("delete from private.rate_limits");
+  });
+  it("finds undated recurring service NOW and respects TODAY weekday and bounds", async () => {
+    const [{ today, weekday }] = await db.query<{ today: string; weekday: number }>(
+      "select (now() at time zone 'Asia/Kolkata')::date::text today, extract(dow from now() at time zone 'Asia/Kolkata')::int weekday",
+    ).then((result) => result.rows);
+    const [{ tomorrow }] = await db.query<{ tomorrow: string }>(
+      "select ((now() at time zone 'Asia/Kolkata')::date + 1)::text tomorrow",
+    ).then((result) => result.rows);
+    expect(weekday).toBeGreaterThanOrEqual(0);
+    const id = await draft(A, regular({ serving_start_time: "00:00", serving_end_time: "00:00", weekdays: [weekday] }));
+    const future = await draft(A, regular({ recurrence_starts_on: tomorrow, weekdays: [weekday] }));
+    const otherDay = await draft(A, regular({ weekdays: [(weekday + 1) % 7] }));
+    for (const listingId of [id, future, otherDay]) {
+      await as("authenticated", A, "select public.submit_bhandara($1,1)", [listingId]);
+      await as("authenticated", ADMIN, "select public.moderate_bhandara($1,2,'approved','','')", [listingId], "aal2");
+    }
+    await as("service_role", null, "update public.bhandaras set confirmed_at=now() where id=$1", [id]);
+    expect(await as("anon", null, "select id from public.search_bhandaras(timing=>'now') where id=$1", [id])).toHaveLength(1);
+    expect(await as("anon", null, "select id from public.search_bhandaras(timing=>'today') where id=$1", [id])).toHaveLength(1);
+    expect(await as("anon", null, "select id from public.search_bhandaras(timing=>'today') where id=$1", [future])).toHaveLength(0);
+    expect(await as("anon", null, "select id from public.search_bhandaras(timing=>'today') where id=$1", [otherDay])).toHaveLength(0);
+    expect(today).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    await db.exec("delete from private.rate_limits");
+  });
   it("requires password AND TOTP claims, not merely an admin UUID and AAL2", async () => {
     for (const methods of [
       ["otp", "totp"],
@@ -292,7 +414,9 @@ describe("Database grants, RLS and atomic workflow", () => {
       acknowledged_revocation: true,
       acknowledgement_version: "2026-09-16",
     };
-    await as("anon", null, "select public.submit_moderator_application($1::jsonb)", [JSON.stringify(payload)]);
+    await expect(as("anon", null, "select public.submit_moderator_application($1::jsonb)", [JSON.stringify(payload)])).rejects.toThrow(/permission denied/);
+    await expect(as("authenticated", A, "select public.submit_moderator_application($1::jsonb)", [JSON.stringify(payload)])).rejects.toThrow(/permission denied/);
+    await as("service_role", null, "select public.submit_moderator_application($1::jsonb)", [JSON.stringify(payload)]);
     await expect(
       as("anon", null, "select id from public.moderator_applications"),
     ).rejects.toThrow(/permission denied/);
@@ -505,13 +629,12 @@ describe("Database grants, RLS and atomic workflow", () => {
     ).rejects.toThrow();
   });
   it("does not return a recurring listing before its first service date", async () => {
-    const id = await draft(A, {
-      ...listingInput,
-      starts_at: "2030-09-13T07:00:00Z",
-      ends_at: "2030-09-13T09:00:00Z",
-      recurring: true,
+    const id = await draft(A, regular({
+      serving_start_time: "12:30",
+      serving_end_time: "14:30",
+      recurrence_starts_on: "2030-09-13",
       weekdays: [5],
-    });
+    }));
     await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
     await as(
       "authenticated",
@@ -999,7 +1122,7 @@ describe("v1 staff, evidence and lifecycle acceptance", () => {
     expect(passwordOnly.access).toMatchObject({ moderator: false });
   });
   it("preserves legitimate pending evidence and deletes recurring evidence only after staff approval", async () => {
-    const id = await draft(A, { ...listingInput, recurring: true, weekdays: [0,1,2,3,4,5,6] });
+    const id = await draft(A, regular());
     const evidenceId = randomUUID();
     await as("service_role", null, "select public.reserve_evidence($1,$2,$3)", [A,id,evidenceId]);
     await as("service_role", null, "select public.complete_evidence($1,$2,$3::jsonb,'[]'::jsonb)", [evidenceId,"a".repeat(64),JSON.stringify({ latitude:28.6,longitude:77.2,accuracy:20,timestamp:new Date().toISOString() })]);

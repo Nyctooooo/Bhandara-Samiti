@@ -33,27 +33,39 @@ export const listingSchema = z
     longitude: z.number().min(-180).max(180),
     campus: campusSchema,
     category: z.enum(["bhandara", "langar", "community-meal"]),
-    starts_at: z.iso.datetime({ offset: true }),
-    ends_at: z.iso.datetime({ offset: true }),
+    starts_at: z.iso.datetime({ offset: true }).nullable(),
+    ends_at: z.iso.datetime({ offset: true }).nullable(),
+    serving_start_time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/).nullable().default(null),
+    serving_end_time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/).nullable().default(null),
+    recurrence_starts_on: z.iso.date().nullable().default(null),
+    recurrence_ends_on: z.iso.date().nullable().default(null),
     recurring: z.boolean(),
     weekdays: z.array(z.number().int().min(0).max(6)).max(7),
     food: text(2, 500),
     access_info: text(2, 1000),
   })
   .superRefine((v, ctx) => {
-    const duration = Date.parse(v.ends_at) - Date.parse(v.starts_at);
-    if (duration <= 0 || duration > 7 * 86400000)
-      ctx.addIssue({
-        code: "custom",
-        path: ["ends_at"],
-        message: "End must follow start within 7 days.",
-      });
-    if (v.recurring && (v.weekdays.length === 0 || duration > 86400000))
-      ctx.addIssue({
-        code: "custom",
-        path: ["weekdays"],
-        message: "Choose weekdays; regular sessions must be at most 24 hours.",
-      });
+    const issue = (path: string, message: string) =>
+      ctx.addIssue({ code: "custom", path: [path], message });
+    if (v.recurring) {
+      if (v.starts_at !== null || v.ends_at !== null)
+        issue("starts_at", "Regular services use serving times and optional dates.");
+      if (v.weekdays.length === 0) issue("weekdays", "Choose at least one serving day.");
+      if (!v.serving_start_time) issue("serving_start_time", "Enter the serving start time.");
+      if (!v.serving_end_time) issue("serving_end_time", "Enter the serving end time.");
+      if (v.recurrence_starts_on && v.recurrence_ends_on && v.recurrence_ends_on < v.recurrence_starts_on)
+        issue("recurrence_ends_on", "End date must be on or after start date.");
+    } else {
+      if (!v.starts_at) issue("starts_at", "Enter the event start date and time.");
+      if (!v.ends_at) issue("ends_at", "Enter the event end date and time.");
+      if (v.starts_at && v.ends_at) {
+        const duration = Date.parse(v.ends_at) - Date.parse(v.starts_at);
+        if (duration <= 0 || duration > 7 * 86400000)
+          issue("ends_at", "End must follow start within 7 days.");
+      }
+      if (v.serving_start_time !== null || v.serving_end_time !== null || v.recurrence_starts_on !== null || v.recurrence_ends_on !== null)
+        issue("serving_start_time", "One-time events use event timestamps.");
+    }
   });
 export type ListingInput = z.infer<typeof listingSchema>;
 export type Listing = ListingInput & {
@@ -139,29 +151,33 @@ export function istDay(now: Date) {
   }).format(now);
 }
 export function sessionWindow(b: Listing, now = new Date()): [number, number] {
-  if (!b.recurring || now.getTime() < Date.parse(b.starts_at))
-    return [Date.parse(b.starts_at), Date.parse(b.ends_at)];
-  const time = (s: string) =>
-    new Intl.DateTimeFormat("en-GB", {
-      timeZone: TZ,
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit",
-      hourCycle: "h23",
-    }).format(new Date(s));
-  const midnight = Date.parse(`${istDay(now)}T00:00:00+05:30`);
-  const day = new Date(midnight + 19800000).getUTCDay();
-  const start = Date.parse(`${istDay(now)}T${time(b.starts_at)}+05:30`);
-  const duration = Date.parse(b.ends_at) - Date.parse(b.starts_at);
-  if (
-    b.weekdays.includes((day + 6) % 7) &&
-    now.getTime() < start - 86400000 + duration
-  )
-    return [start - 86400000, start - 86400000 + duration];
-  if (!b.weekdays.includes(day)) return [Infinity, Infinity];
-  return [start, start + duration];
+  if (!b.recurring)
+    return b.starts_at && b.ends_at
+      ? [Date.parse(b.starts_at), Date.parse(b.ends_at)]
+      : [Infinity, Infinity];
+  if (!b.serving_start_time || !b.serving_end_time) return [Infinity, Infinity];
+  const minutes = (s: string) => {
+    const [hour, minute, second = 0] = s.split(":").map(Number);
+    return hour * 60 + minute + second / 60;
+  };
+  const startMinutes = minutes(b.serving_start_time);
+  let duration = minutes(b.serving_end_time) - startMinutes;
+  if (duration <= 0) duration += 1440;
+  for (let offset = -1; offset <= 7; offset++) {
+    const day = istDay(new Date(now.getTime() + offset * 86400000));
+    if ((b.recurrence_starts_on && day < b.recurrence_starts_on) ||
+        (b.recurrence_ends_on && day > b.recurrence_ends_on) ||
+        !b.weekdays.includes(new Date(`${day}T00:00:00Z`).getUTCDay()))
+      continue;
+    const start = Date.parse(`${day}T${b.serving_start_time}+05:30`);
+    const end = start + duration * 60000;
+    if (end > now.getTime()) return [start, end];
+  }
+  return [Infinity, Infinity];
 }
 export function servingStatus(b: Listing, now = new Date()) {
+  if (b.recurring && b.recurrence_ends_on && b.recurrence_ends_on < istDay(now))
+    return "Ended";
   const [start, end] = sessionWindow(b, now),
     t = now.getTime();
   if (
@@ -185,14 +201,16 @@ export function servingStatus(b: Listing, now = new Date()) {
     return "Scheduled today";
   return b.recurring ? "Regular schedule" : "Upcoming";
 }
-export function formatTime(value: string) {
+export function formatTime(value: string | null) {
+  if (!value) return "Time unavailable";
   return new Intl.DateTimeFormat("en-IN", {
     timeZone: TZ,
     hour: "numeric",
     minute: "2-digit",
-  }).format(new Date(value));
+  }).format(new Date(/^\d{2}:\d{2}/.test(value) ? `2000-01-01T${value}+05:30` : value));
 }
-export function formatDate(value: string) {
+export function formatDate(value: string | null) {
+  if (!value) return "Date not set";
   return new Intl.DateTimeFormat("en-IN", {
     timeZone: TZ,
     day: "numeric",

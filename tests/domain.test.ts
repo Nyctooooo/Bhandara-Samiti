@@ -37,8 +37,20 @@ describe("Input and privilege boundaries", () => {
   });
   it("requires recurring days", () =>
     expect(
-      listingSchema.safeParse({ ...listingInput, recurring: true }).success,
+      listingSchema.safeParse({ ...listingInput, recurring: true, starts_at: null, ends_at: null, serving_start_time: "12:00", serving_end_time: "15:00" }).success,
     ).toBe(false));
+  it("validates recurring hours and independent date bounds", () => {
+    const recurring = {
+      ...listingInput, recurring: true, weekdays: [0, 3],
+      starts_at: null, ends_at: null,
+      serving_start_time: "12:00", serving_end_time: "15:00",
+    };
+    expect(listingSchema.safeParse(recurring).success).toBe(true);
+    expect(listingSchema.safeParse({ ...recurring, recurrence_starts_on: "2030-09-01" }).success).toBe(true);
+    expect(listingSchema.safeParse({ ...recurring, recurrence_ends_on: "2030-09-30" }).success).toBe(true);
+    expect(listingSchema.safeParse({ ...recurring, serving_end_time: null }).success).toBe(false);
+    expect(listingSchema.safeParse({ ...recurring, recurrence_starts_on: "2030-10-01", recurrence_ends_on: "2030-09-30" }).success).toBe(false);
+  });
   it("rejects unbounded search", () =>
     expect(filterSchema.safeParse({ q: "x".repeat(101) }).success).toBe(false));
   for (const path of [
@@ -67,13 +79,13 @@ describe("Input and privilege boundaries", () => {
   });
 });
 describe("Serving truth and IST", () => {
-  it("does not backdate a recurring service before its first session", () => {
+  it("does not schedule a recurring service before its first date", () => {
     expect(
       sessionWindow(
-        { ...listing, recurring: true, weekdays: [0, 1, 2, 3, 4, 5, 6] },
+        { ...listing, recurring: true, starts_at: null, ends_at: null, serving_start_time: "12:30", serving_end_time: "14:30", recurrence_starts_on: "2030-09-13", weekdays: [0, 1, 2, 3, 4, 5, 6] },
         new Date("2029-01-01T00:00:00Z"),
       ),
-    ).toEqual([Date.parse(listing.starts_at), Date.parse(listing.ends_at)]);
+    ).toEqual([Infinity, Infinity]);
   });
   const now = new Date("2030-09-13T08:00:00Z");
   it("schedule is not confirmation", () =>
@@ -113,13 +125,15 @@ describe("Serving truth and IST", () => {
       ...listing,
       recurring: true,
       weekdays: [5],
-      starts_at: "2030-09-13T17:30:00Z",
-      ends_at: "2030-09-13T20:30:00Z",
+      starts_at: null,
+      ends_at: null,
+      serving_start_time: "23:00",
+      serving_end_time: "02:00",
     };
     const t = new Date("2030-09-13T19:00:00Z");
     expect(sessionWindow(b, t)).toEqual([
-      Date.parse(b.starts_at),
-      Date.parse(b.ends_at),
+      Date.parse("2030-09-13T17:30:00Z"),
+      Date.parse("2030-09-13T20:30:00Z"),
     ]);
     expect(
       servingStatus({ ...b, confirmed_at: "2030-09-13T18:55:00Z" }, t),

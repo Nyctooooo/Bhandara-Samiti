@@ -15,7 +15,7 @@ export function ListingDetails({ item }: { item: Listing }) {
           ],
           [
             "When",
-            `${item.recurring ? "Regular service" : formatDate(item.starts_at)} · ${formatTime(item.starts_at)}–${formatTime(item.ends_at)} IST${item.recurring ? "\n" + item.weekdays.map((i) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][i]).join(", ") : ""}`,
+            `${item.recurring ? "Regular service" : formatDate(item.starts_at)} · ${formatTime(item.recurring ? item.serving_start_time : item.starts_at)}–${formatTime(item.recurring ? item.serving_end_time : item.ends_at)} IST${item.recurring ? "\n" + item.weekdays.map((i) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][i]).join(", ") + (item.recurrence_starts_on ? "\nFrom " + formatDate(item.recurrence_starts_on + "T00:00:00+05:30") : "") + (item.recurrence_ends_on ? "\nUntil " + formatDate(item.recurrence_ends_on + "T00:00:00+05:30") : "") : ""}`,
           ],
           ["What to expect", item.food],
           ["Access", item.access_info],
