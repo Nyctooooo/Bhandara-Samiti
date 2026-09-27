@@ -55,7 +55,6 @@ export default async function Report({
             {
               name: "reporter_name",
               label: "Your name",
-              minLength: 2,
               maxLength: 100,
             },
             {
@@ -74,7 +73,6 @@ export default async function Report({
               name: "details",
               label: "What should we know?",
               type: "textarea",
-              minLength: 10,
               maxLength: 2000,
               wide: true,
             },

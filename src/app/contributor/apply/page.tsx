@@ -25,7 +25,6 @@ export default async function Apply() {
             {
               name: "organization",
               label: "Organization / Samiti",
-              minLength: 2,
               maxLength: 160,
             },
             {
@@ -39,7 +38,6 @@ export default async function Apply() {
               name: "motivation",
               label: "Tell us about your community work",
               type: "textarea",
-              minLength: 20,
               maxLength: 2000,
               wide: true,
             },

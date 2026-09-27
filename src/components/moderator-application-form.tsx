@@ -78,12 +78,12 @@ export function ModeratorApplicationForm({ nonce }: { nonce: string }) {
         </section>
         <section className="application-group" aria-labelledby="about-you-heading">
           <h2 id="about-you-heading" className="application-group-title">About you</h2>
-          <Fields errors={errors} fields={[{ name: "about", label: "Tell us about yourself", type: "textarea", minLength: 20, maxLength: 2000, wide: true }]} />
-          <Fields errors={errors} fields={[{ name: "motivation", label: "Why do you want to help Bhandara Samiti?", type: "textarea", minLength: 20, maxLength: 2000, wide: true }]} />
+          <Fields errors={errors} fields={[{ name: "about", label: "Tell us about yourself", type: "textarea", maxLength: 2000, wide: true }]} />
+          <Fields errors={errors} fields={[{ name: "motivation", label: "Why do you want to help Bhandara Samiti?", type: "textarea", maxLength: 2000, wide: true }]} />
         </section>
         <section className="application-group" aria-labelledby="help-heading">
           <h2 id="help-heading" className="application-group-title">How you can help</h2>
-          <Fields errors={errors} fields={[{ name: "management_help", label: "How can you help with moderation or management?", type: "textarea", minLength: 20, maxLength: 2000, wide: true }]} />
+          <Fields errors={errors} fields={[{ name: "management_help", label: "How can you help with moderation or management?", type: "textarea", maxLength: 2000, wide: true }]} />
           <div className="application-help-row">
             <Fields errors={errors} fields={[{ name: "experience", label: "Relevant experience (optional)", type: "textarea", required: false, maxLength: 2000, wide: true }]} />
             <Fields errors={errors} fields={[{ name: "weekly_availability", label: "How much time can you give per week?", options: [["1-2", "1–2 hours"], ["3-5", "3–5 hours"], ["6-10", "6–10 hours"], ["10+", "10+ hours"]] }]} />

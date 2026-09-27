@@ -8,12 +8,12 @@ import {
   type PrivateListing,
 } from "@/lib/domain";
 import { DestinationPicker } from "./destination-map";
+import { saveTarget, saved, type DraftSaveSession } from "@/lib/listing-save";
 import { Fields, post, focusFormError, type FieldSpec } from "./forms";
 const baseFields: FieldSpec[] = [
   {
     name: "title",
     label: "Bhandara name",
-    minLength: 5,
     maxLength: 120,
     wide: true,
   },
@@ -21,7 +21,6 @@ const baseFields: FieldSpec[] = [
     name: "description",
     label: "About this meal",
     type: "textarea",
-    minLength: 20,
     maxLength: 4000,
     wide: true,
   },
@@ -30,7 +29,6 @@ const baseFields: FieldSpec[] = [
   {
     name: "address",
     label: "Address and landmark",
-    minLength: 5,
     maxLength: 300,
     wide: true,
   },
@@ -78,6 +76,7 @@ export function ListingEditor({
   const router = useRouter();
   const [step, setStep] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
+  const saveSession = useRef<DraftSaveSession>({});
   const typeNames = ["title", "description", "organizer", "category", "food", "access_info"];
   const locationNames = ["venue", "address", "locality", "city", "state", "postal_code", "campus"];
   function nextStep() {
@@ -149,8 +148,10 @@ export function ListingEditor({
           const r = await post("/api/command", {
             action: "save",
             payload: parsed.data,
-            ...(item ? { id: item.id, version: item.version } : {}),
+            ...saveTarget(saveSession.current, item),
           });
+          if (!r.id) throw new Error("The save response was incomplete. Please retry.");
+          if (!item) saved(saveSession.current, r.id);
           router.push(`/contributor/listings/${r.id}?step=evidence#evidence`);
           router.refresh();
         } catch (err) {

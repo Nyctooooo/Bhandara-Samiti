@@ -94,6 +94,7 @@ beforeAll(async () => {
   await db.exec(readFileSync("supabase/migrations/202609150011_evidence_lifecycle.sql", "utf8"));
   await db.exec(readFileSync("supabase/migrations/202609160012_moderator_applications.sql", "utf8"));
   await db.exec(readFileSync("supabase/migrations/20260926000515_allow_undated_recurring_and_secure_applications.sql", "utf8"));
+  await db.exec(readFileSync("supabase/migrations/202609270001_text_minimum_cleanup.sql", "utf8"));
   for (const user of [A, B, PENDING]) {
     await as(
       "authenticated",
@@ -121,6 +122,20 @@ afterAll(async () => {
   await db?.close();
 });
 describe("Database grants, RLS and atomic workflow", () => {
+  it("accepts one-character required text and rejects blank text after migration 014", async () => {
+    const short = { ...listingInput, title: "A", description: "A", organizer: "A", venue: "A", address: "A", locality: "A", city: "A", state: "A", food: "A", access_info: "A" };
+    const id = await draft(A, short);
+    expect(id).toMatch(/^[0-9a-f-]{36}$/i);
+    await expect(draft(A, { ...short, title: " " })).rejects.toThrow();
+    const contributor = randomUUID();
+    await db.query("insert into auth.users(id) values($1)", [contributor]);
+    await as("service_role", null, "insert into public.contributors(id,organization,motivation,phone) values($1,'A','A','+919876543210')", [contributor]);
+    await as("service_role", null, "insert into public.contact_messages(name,email,subject,message) values('A','a@example.test','A','A')");
+    await expect(as("service_role", null, "insert into public.contact_messages(name,email,subject,message) values(' ','a@example.test','A','A')")).rejects.toThrow();
+    await as("service_role", null, "insert into public.reports(bhandara_id,reporter_name,reporter_email,reason,details) values($1,'A','a@example.test','other','A')", [id]);
+    await as("service_role", null, "select public.submit_moderator_application($1::jsonb)", [JSON.stringify({ full_name: "A", email: "one-character@example.test", city_area: "A", about: "A", motivation: "A", management_help: "A", weekly_availability: "1-2", languages: "A", experience: "", additional_info: "", acknowledged_private_information: true, acknowledged_confidentiality: true, acknowledged_revocation: true, acknowledgement_version: "2026-09-16" })]);
+    await db.exec("delete from private.rate_limits");
+  });
   it("normalizes legacy recurring writes while keeping the old public schedule readable", async () => {
     const [{ today, tomorrow, weekday }] = (await db.query<{ today: string; tomorrow: string; weekday: number }>(
       "select (now() at time zone 'Asia/Kolkata')::date::text today, ((now() at time zone 'Asia/Kolkata')::date + 1)::text tomorrow, extract(dow from now() at time zone 'Asia/Kolkata')::int weekday",
@@ -1111,6 +1126,9 @@ describe("v1 staff, evidence and lifecycle acceptance", () => {
     await db.query("insert into auth.users values($1)", [MOD]);
     await db.query("insert into auth.sessions(id,user_id) values($1,$1)", [MOD]);
     await as("authenticated", ADMIN, "select public.manage_moderator($1,true,'Reviewed volunteer account')", [MOD], "aal2");
+    await as("authenticated", ADMIN, "select public.manage_moderator($1,true,'A')", [MOD], "aal2");
+    await expect(as("authenticated", ADMIN, "select public.manage_moderator($1,true,'   ')", [MOD], "aal2")).rejects.toThrow();
+    await expect(as("authenticated", ADMIN, "select public.manage_moderator($1,true,null)", [MOD], "aal2")).rejects.toThrow();
     const [row] = await staff("select public.my_access() access");
     expect(row.access).toMatchObject({ role: "moderator", admin: false, moderator: true });
     await expect(staff("select public.manage_moderator($1,true,'Attempt to elevate myself')", [MOD])).rejects.toThrow();
@@ -1120,6 +1138,76 @@ describe("v1 staff, evidence and lifecycle acceptance", () => {
     expect(await staff("select * from public.moderator_applications")).toEqual([]);
     const [passwordOnly] = await as("authenticated", MOD, "select public.my_access() access", [], "aal1", ["password"]);
     expect(passwordOnly.access).toMatchObject({ moderator: false });
+  });
+  it("keeps moderation explanations required only for rejection and changes", async () => {
+    const id = await draft();
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
+    const decide = (decision: string, feedback: string | null, version = 2) =>
+      staff("select public.moderate_bhandara($1,$2,$3,$4,'')", [id, version, decision, feedback]);
+    for (const feedback of [null, "", "   ", "X".repeat(2001)]) {
+      await expect(decide("changes_requested", feedback)).rejects.toThrow();
+      await expect(decide("rejected", feedback)).rejects.toThrow();
+    }
+    await expect(as("authenticated", A, "select public.moderate_bhandara($1,2,'changes_requested','A','')", [id])).rejects.toThrow();
+    await expect(as("authenticated", ADMIN, "select public.moderate_bhandara($1,2,'changes_requested','A','')", [id])).rejects.toThrow();
+    await decide("changes_requested", "A");
+    await expect(decide("approved", "", 3)).rejects.toThrow("Listing changed");
+    const history = await staff("select decision,feedback from public.moderation_history($1)", [id]);
+    expect(history[0]).toMatchObject({ decision: "changes_requested", feedback: "A" });
+    const rejected = await draft();
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [rejected]);
+    await as("authenticated", ADMIN, "select public.moderate_bhandara($1,2,'rejected','A','')", [rejected], "aal2");
+    expect((await staff("select decision,feedback from public.moderation_history($1)", [rejected]))[0]).toMatchObject({ decision: "rejected", feedback: "A" });
+    const approved = await draft();
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [approved]);
+    await staff("select public.moderate_bhandara($1,2,'approved','','')", [approved]);
+    expect((await staff("select decision,feedback from public.moderation_history($1)", [approved]))[0]).toMatchObject({ decision: "approved", feedback: "" });
+  });
+  it("requires a nonblank contributor-status reason without changing staff access", async () => {
+    for (const reason of [null, "", "   ", "X".repeat(2001)])
+      await expect(staff("select public.set_contributor_status($1,'verified',$2)", [B, reason])).rejects.toThrow();
+    await expect(as("authenticated", A, "select public.set_contributor_status($1,'verified','A')", [B])).rejects.toThrow();
+    await expect(as("authenticated", MOD, "select public.set_contributor_status($1,'verified','A')", [B], "aal1", ["password"])).rejects.toThrow();
+    await expect(staff("select public.set_contributor_status($1,'verified','A')", [ADMIN])).rejects.toThrow();
+    await staff("select public.set_contributor_status($1,'verified','A')", [B]);
+    expect((await db.query<{ feedback: string }>("select feedback from public.contributors where id=$1", [B])).rows[0].feedback).toBe("A");
+    expect((await db.query("select id from public.notifications where user_id=$1 and title='Contributor status: verified'", [B])).rows.length).toBeGreaterThan(0);
+  });
+  it("keeps trust and verification reviews authorized, audited and nonblank", async () => {
+    for (const reason of [null, "", "   ", "X".repeat(2001)])
+      await expect(staff("select public.set_contributor_trust($1,'TRUSTED',$2)", [B, reason])).rejects.toThrow();
+    await expect(as("authenticated", A, "select public.set_contributor_trust($1,'TRUSTED','A')", [B])).rejects.toThrow();
+    await expect(staff("select public.set_contributor_trust($1,'TRUSTED','A')", [ADMIN])).rejects.toThrow();
+    await staff("select public.set_contributor_trust($1,'TRUSTED','A')", [B]);
+    expect((await db.query<{ trust: string; trust_reason: string }>("select trust,trust_reason from public.contributors where id=$1", [B])).rows[0]).toMatchObject({ trust: "TRUSTED", trust_reason: "A" });
+    expect((await db.query("select id from public.audit_logs where resource_id=$1 and action='TRUST_REVIEW'", [B])).rows).toHaveLength(1);
+    await as("authenticated", ADMIN, "select public.set_contributor_trust($1,'TRUSTED','A')", [B], "aal2");
+
+    const regularId = await draft(A, regular());
+    for (const reason of [null, "", "   ", "X".repeat(2001)])
+      await expect(staff("select public.review_verification($1,'strong',$2)", [regularId, reason])).rejects.toThrow();
+    await expect(as("authenticated", A, "select public.review_verification($1,'strong','A')", [regularId])).rejects.toThrow();
+    await expect(as("authenticated", MOD, "select public.review_verification($1,'strong','A')", [regularId], "aal1", ["password"])).rejects.toThrow();
+    const oneTimeId = await draft();
+    await expect(staff("select public.review_verification($1,'strong','A')", [oneTimeId])).rejects.toThrow("Recurring listing required");
+    await staff("select public.review_verification($1,'strong','A')", [regularId]);
+    expect((await db.query<{ corroboration: string; verification_note: string }>("select corroboration,verification_note from public.bhandaras where id=$1", [regularId])).rows[0]).toMatchObject({ corroboration: "strong", verification_note: "A" });
+    expect((await db.query<{ decision: string; private_note: string }>("select decision,private_note from public.moderation_actions where bhandara_id=$1", [regularId])).rows[0]).toMatchObject({ decision: "verification", private_note: "strong: A" });
+    await as("authenticated", ADMIN, "select public.review_verification($1,'strong','A')", [regularId], "aal2");
+  });
+  it("keeps owner notes out of moderator history", async () => {
+    const id = await draft();
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
+    await as("authenticated", ADMIN, "select public.moderate_bhandara($1,2,'approved','','Owner-only note')", [id], "aal2");
+    expect(await staff("select id,private_note from public.moderation_actions where bhandara_id=$1", [id])).toEqual([]);
+    const history = await staff("select * from public.moderation_history($1)", [id]);
+    expect(history).toHaveLength(1);
+    expect(history[0]).not.toHaveProperty("private_note");
+    await expect(as("anon", null, "select * from public.moderation_history($1)", [id])).rejects.toThrow();
+    await expect(as("authenticated", A, "select * from public.moderation_history($1)", [id])).rejects.toThrow();
+    const [owner] = await as<{ private_note: string }>("authenticated", ADMIN, "select private_note from public.moderation_actions where bhandara_id=$1", [id], "aal2");
+    expect(owner.private_note).toBe("Owner-only note");
+    await db.exec("delete from private.rate_limits");
   });
   it("preserves legitimate pending evidence and deletes recurring evidence only after staff approval", async () => {
     const id = await draft(A, regular());

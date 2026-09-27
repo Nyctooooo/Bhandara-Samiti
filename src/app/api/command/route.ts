@@ -54,7 +54,7 @@ const schema = z.discriminatedUnion("action", [
     action: z.literal("contributor-status"),
     id: uuid,
     status: z.enum(["verified", "suspended", "revoked"]),
-    feedback: text(10, 2000),
+    feedback: text(1, 2000),
     confirmed: z.literal(true),
   }),
   z.strictObject({
@@ -76,7 +76,7 @@ const schema = z.discriminatedUnion("action", [
     enabled: z.boolean(),
   }),
   z.strictObject({ action: z.literal("read-notifications") }),
-  z.strictObject({ action: z.literal("manage-moderator"), id: uuid, enabled: z.boolean(), reason: text(10,2000), confirmed: z.literal(true) }),
+  z.strictObject({ action: z.literal("manage-moderator"), id: uuid, enabled: z.boolean(), reason: text(1,2000), confirmed: z.literal(true) }),
     z.strictObject({ action: z.literal("moderator-application"), id: uuid, status: z.enum(["NEW","UNDER_REVIEW","APPROVED","REJECTED"]), owner_note: text(0,4000), confirmed: z.literal(true) }),
   z.strictObject({
     action: z.literal("settings"),

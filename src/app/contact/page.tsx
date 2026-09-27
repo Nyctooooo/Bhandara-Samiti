@@ -37,14 +37,12 @@ export default async function Contact() {
               {
                 name: "name",
                 label: "Your name",
-                minLength: 2,
                 maxLength: 100,
               },
               { name: "email", label: "Email", type: "email", maxLength: 254 },
               {
                 name: "subject",
                 label: "Subject",
-                minLength: 3,
                 maxLength: 150,
                 wide: true,
               },
@@ -52,7 +50,6 @@ export default async function Contact() {
                 name: "message",
                 label: "Your message",
                 type: "textarea",
-                minLength: 10,
                 maxLength: 4000,
                 wide: true,
               },

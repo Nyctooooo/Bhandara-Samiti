@@ -7,7 +7,6 @@ import { formatDate, formatTime, uuid, type PrivateListing } from "@/lib/domain"
 import { requireAdmin, requireModerator } from "@/lib/server/guards";
 import { ApiForm, CommandButton } from "@/components/forms";
 import { ListingDetails } from "@/components/listing-details";
-import { AdminEmpty, AdminSectionIntro } from "@/components/admin/dashboard";
 import { PageTitle, Unavailable } from "@/components/shell";
 
 export async function ReviewQueue({
@@ -15,11 +14,13 @@ export async function ReviewQueue({
   params,
   searchParams,
   moderation = false,
+  dashboard = false,
 }: {
   section?: AdminSection;
   params?: Promise<{ section: string }>;
   searchParams: Promise<{ page?: string; status?: string }>;
   moderation?: boolean;
+  dashboard?: boolean;
 }) {
   const section = (fixedSection || (await params)?.section) as AdminSection;
   if (!Object.hasOwn(adminSections, section)) notFound();
@@ -31,11 +32,12 @@ export async function ReviewQueue({
     1000,
     Math.max(1, Math.floor(Number(search.page) || 1)),
   );
-  const status = search.status || "";
+  const status = search.status || (dashboard ? "pending" : "");
   const who = await (moderation ? requireModerator() : requireAdmin());
+  const ownerDashboard = moderation ? null : await import("@/components/admin/dashboard");
   let query = who.db
     .from(cfg.table)
-    .select(cfg.columns)
+    .select(moderation && section === "bhandaras" ? "id,title,status,created_at,updated_at,venue,locality,city,contributor_id,recurring,starts_at,ends_at,serving_start_time,serving_end_time" : cfg.columns)
     .order("created_at", { ascending: false })
     .order("id")
     .range((page - 1) * 20, page * 20);
@@ -44,9 +46,27 @@ export async function ReviewQueue({
   const { data, error } = await query;
   const rows = data as unknown as Record<string, unknown>[] | null;
   const base = moderation ? "/moderation" : "/samiti-hq";
+  const metrics = dashboard ? await Promise.all([
+    who.db.from("bhandaras").select("id", { count: "exact", head: true }).eq("status", "pending"),
+    who.db.from("bhandaras").select("id", { count: "exact", head: true }).eq("status", "changes_requested"),
+    who.db.from("reports").select("id", { count: "exact", head: true }).eq("status", "open"),
+    who.db.from("bhandaras").select("id", { count: "exact", head: true }).in("status", ["approved", "changes_requested", "rejected"]),
+  ]) : null;
+  const listingRows = moderation && section === "bhandaras" ? rows || [] : [];
+  const listingIds = listingRows.map((row) => String(row.id));
+  const contributorIds = [...new Set(listingRows.map((row) => String(row.contributor_id)))];
+  const [contributors, evidence] = listingIds.length ? await Promise.all([
+    who.db.from("contributors").select("id,organization").in("id", contributorIds),
+    who.db.from("submission_evidence").select("bhandara_id,state").in("bhandara_id", listingIds).eq("state", "available"),
+  ]) : [{ data: [], error: null }, { data: [], error: null }];
+  const contributorNames = new Map((contributors.data || []).map((person) => [person.id, person.organization]));
+  const evidenceIds = new Set((evidence.data || []).map((photo) => photo.bhandara_id));
   return (
-    <div className="stack">
-      <AdminSectionIntro
+    <div className={moderation ? "moderation-workspace" : "stack"}>
+      {moderation ? <header className="moderation-hero">
+        <div><span className="mono">MODERATION DESK / BHANDARA SAMITI STAFF WORKSPACE</span><h1>{dashboard ? "KEEP THE FEED ACCURATE." : cfg.title}</h1><p>Check the details. Protect the trust behind every meal.</p></div>
+        <div className="moderation-grid-mark" aria-hidden="true" />
+      </header> : ownerDashboard && <ownerDashboard.AdminSectionIntro
         eyebrow={`${moderation ? "MODERATION" : "ADMIN"} / ${section.toUpperCase()}`}
         title={cfg.title}
         art={section === "reports" || section === "audit" ? "security" : "approvals"}
@@ -57,7 +77,15 @@ export async function ReviewQueue({
               ? "Review community flags and keep meal information reliable."
               : "Review the people and places making free meals possible."
         }
-      />
+      />}
+      {metrics && <section className="moderation-metrics" aria-label="Moderation overview">
+        {(["Pending Bhandaras", "Needs changes", "Open reports", "Reviewed listings"] as const).map((label, index) => (
+          <Link className="moderation-metric" key={label} href={["/moderation/bhandaras?status=pending", "/moderation/bhandaras?status=changes_requested", "/moderation/reports?status=open", "/moderation/bhandaras?status=approved"][index]}>
+            <span>{label} ↗</span><strong>{metrics[index].error ? "—" : metrics[index].count ?? 0}</strong>
+          </Link>
+        ))}
+      </section>}
+      {moderation && <div className="moderation-queue-heading"><div><span className="mono">LIVE WORK / {section.toUpperCase()}</span><h2>REVIEW QUEUE</h2></div><nav aria-label="Moderation sections"><Link href="/moderation">Bhandaras</Link><Link href="/moderation/reports">Reports</Link><Link href="/moderation/contributors">Contributors</Link></nav></div>}
       {cfg.statuses.length > 0 && (
         <form className="filters">
           <label className="field">
@@ -77,10 +105,7 @@ export async function ReviewQueue({
       {error ? (
         <Unavailable />
       ) : !rows?.length ? (
-        <AdminEmpty>
-          Nothing matches this queue. Try another status or check back after the
-          next submission.
-        </AdminEmpty>
+        moderation ? <div className="moderation-empty"><h3>ALL CLEAR.</h3><p>No {section === "bhandaras" ? "Bhandaras" : section} currently need review in this queue. Check another status or return later.</p></div> : ownerDashboard && <ownerDashboard.AdminEmpty>Nothing matches this queue. Try another status or check back after the next submission.</ownerDashboard.AdminEmpty>
       ) : (
         rows.slice(0, 20).map((row) => (
           <article className="review-row" key={String(row.id)}>
@@ -103,6 +128,13 @@ export async function ReviewQueue({
               <p className="muted">
                 {formatDate(String(row.created_at))} · {formatTime(String(row.created_at))}
               </p>
+              {moderation && section === "bhandaras" && <div className="moderation-row-meta">
+                <span>{String(row.venue)} · {String(row.locality)}, {String(row.city)}</span>
+                <span>Contributor: {contributorNames.get(String(row.contributor_id)) || "Unavailable"}</span>
+                <span>{row.recurring ? `Regular · ${formatTime(String(row.serving_start_time))}–${formatTime(String(row.serving_end_time))} IST` : `One-time · ${formatDate(String(row.starts_at))} ${formatTime(String(row.starts_at))} IST`}</span>
+                <span>Evidence: {evidence.error ? "unavailable" : evidenceIds.has(String(row.id)) ? "available" : "not supplied"}</span>
+                <span>Updated {formatDate(String(row.updated_at))}</span>
+              </div>}
             </div>
             <Link className="btn" href={`${base}/${section}/${row.id}`}>
               Review →
@@ -163,10 +195,7 @@ export async function StaffReview({
       <Link href={`${base}/${section}`} className="text-link">
         ← Back to queue
       </Link>
-      <PageTitle
-        eyebrow={`PRIVATE ADMIN / ${section.toUpperCase()}`}
-        title="TAKE A CLOSER LOOK."
-      />
+      {moderation ? <header className="moderation-review-heading"><span className="mono">MODERATION DESK / {section.toUpperCase()}</span><h1>REVIEW THE DETAILS.</h1><p>Check the submission and evidence before recording a decision.</p></header> : <PageTitle eyebrow={`PRIVATE ADMIN / ${section.toUpperCase()}`} title="TAKE A CLOSER LOOK." />}
       {section === "bhandaras" ? (
         <ListingReview item={data as PrivateListing} moderation={moderation} />
       ) : section === "moderator-applications" ? (
@@ -235,7 +264,7 @@ export async function StaffReview({
                   name: "feedback",
                   label: "Reason / feedback to contributor",
                   type: "textarea",
-                  minLength: 10,
+                  minLength: 1,
                   maxLength: 2000,
                   wide: true,
                 },
@@ -290,34 +319,35 @@ export async function StaffReview({
 async function ListingReview({ item, moderation }: { item: PrivateListing; moderation: boolean }) {
   const who = await (moderation ? requireModerator() : requireAdmin());
   const base = moderation ? "/moderation" : "/samiti-hq";
-  const [images, history, evidence] = await Promise.all([
+  const [images, history, evidence, contributor] = await Promise.all([
     who.db
       .from("bhandara_images")
       .select("id,alt")
       .eq("bhandara_id", item.id)
       .limit(5),
-    who.db
-      .from("moderation_actions")
-      .select("id,decision,feedback,private_note,created_at")
-      .eq("bhandara_id", item.id)
-      .order("created_at", { ascending: false })
-      .limit(10),
+    moderation
+      ? who.db.rpc("moderation_history", { listing_id: item.id })
+      : who.db.from("moderation_actions").select("id,decision,feedback,private_note,created_at")
+          .eq("bhandara_id", item.id).order("created_at", { ascending: false }).limit(10),
     who.db.from("submission_evidence").select("id,state,accuracy_meters,distance_meters,duplicate,risk_level,image_check,deleted_at").eq("bhandara_id", item.id).order("created_at", { ascending: false }).limit(10),
+    who.db.from("contributors").select("organization,trust").eq("id", item.contributor_id).maybeSingle(),
   ]);
+  const historyRows = history.data as unknown as { id: string; decision: string; feedback: string; private_note?: string }[] | null;
   return (
     <>
       <div className="workspace-grid">
         <div className="form-panel stack">
+          {moderation && <><span className="mono">01 / SUBMISSION OVERVIEW</span><p className="muted">Contributor: {contributor.data?.organization || "Unavailable"} · Trust: {contributor.data?.trust || "Unavailable"}</p></>}
           <span className="status" data-status={item.status}>
             Review status: {item.status}
           </span>
           <ListingDetails item={item} />
-          <Link
+          {!moderation && <Link
             href={`${base}/contributors/${item.contributor_id}`}
             className="text-link"
           >
             Review contributor →
-          </Link>
+          </Link>}
           <section className="stack" aria-label="Private submission evidence">
             <h3>Private evidence</h3>
             {evidence.error ? <Unavailable>Evidence could not load. Retry before deciding.</Unavailable> : !evidence.data?.length ? <p>No private evidence supplied. Request more context if needed.</p> : evidence.data.map((photo) => <article key={photo.id} className="stack-sm">
@@ -344,6 +374,7 @@ async function ListingReview({ item, moderation }: { item: PrivateListing; moder
           </div>
         </div>
         <div className="form-panel stack">
+          {moderation && <span className="mono">02 / REVIEW ACTIONS</span>}
           <h3>Moderation decision</h3>
           {["pending", "approved"].includes(item.status) ? (
             <ApiForm
@@ -372,12 +403,12 @@ async function ListingReview({ item, moderation }: { item: PrivateListing; moder
                   type: "textarea",
                   required: false,
                   maxLength: 2000,
-                  help: "At least 10 characters for rejection or requested changes.",
+                  help: "A reason is required for rejection or requested changes.",
                   wide: true,
                 },
                 {
                   name: "private_note",
-                  label: "Private admin note",
+                  label: moderation ? "Staff review note" : "Private admin note",
                   type: "textarea",
                   required: false,
                   maxLength: 2000,
@@ -412,12 +443,12 @@ async function ListingReview({ item, moderation }: { item: PrivateListing; moder
         <h3>Recent moderation history</h3>
         {history.error ? (
           <Unavailable />
-        ) : history.data?.length ? (
-          history.data.map((h) => (
+        ) : historyRows?.length ? (
+          historyRows.map((h) => (
             <article key={h.id} className="notice info">
               <strong>{h.decision}</strong>
               <p>{h.feedback}</p>
-              <p>Private note: {h.private_note || "None"}</p>
+              {!moderation && <p>Private note: {h.private_note || "None"}</p>}
             </article>
           ))
         ) : (

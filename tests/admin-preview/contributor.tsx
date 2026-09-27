@@ -26,7 +26,6 @@ export function ContributorFixture() {
                   {
                     name: "organization",
                     label: "Organization / Samiti",
-                    minLength: 2,
                     maxLength: 160,
                   },
                   {
@@ -40,7 +39,6 @@ export function ContributorFixture() {
                     name: "motivation",
                     label: "Tell us about your community work",
                     type: "textarea",
-                    minLength: 20,
                     maxLength: 2000,
                     wide: true,
                   },

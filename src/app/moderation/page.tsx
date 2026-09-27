@@ -10,6 +10,7 @@ export default function ModerationDashboard({
       section="bhandaras"
       searchParams={searchParams}
       moderation
+      dashboard
     />
   );
 }

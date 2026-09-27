@@ -20,14 +20,14 @@ export const text = (min: number, max: number) =>
 export const uuid = z.uuid();
 export const listingSchema = z
   .strictObject({
-    title: text(5, 120),
-    description: text(20, 4000),
-    organizer: text(2, 160),
-    venue: text(2, 160),
-    address: text(5, 300),
-    locality: text(2, 100),
-    city: text(2, 100),
-    state: text(2, 100),
+    title: text(1, 120),
+    description: text(1, 4000),
+    organizer: text(1, 160),
+    venue: text(1, 160),
+    address: text(1, 300),
+    locality: text(1, 100),
+    city: text(1, 100),
+    state: text(1, 100),
     postal_code: z.string().regex(/^\d{6}$/),
     latitude: z.number().min(-90).max(90),
     longitude: z.number().min(-180).max(180),
@@ -41,8 +41,8 @@ export const listingSchema = z
     recurrence_ends_on: z.iso.date().nullable().default(null),
     recurring: z.boolean(),
     weekdays: z.array(z.number().int().min(0).max(6)).max(7),
-    food: text(2, 500),
-    access_info: text(2, 1000),
+    food: text(1, 500),
+    access_info: text(1, 1000),
   })
   .superRefine((v, ctx) => {
     const issue = (path: string, message: string) =>
@@ -85,19 +85,19 @@ export function submissionStatus(status: string) {
   return ({ pending: "Pending review", changes_requested: "Needs changes", approved: "Approved", rejected: "Rejected", draft: "Draft", cancelled: "Cancelled", archived: "Archived" } as Record<string,string>)[status] || status;
 }
 export const applicationSchema = z.strictObject({
-  organization: text(2, 160),
-  motivation: text(20, 2000),
+  organization: text(1, 160),
+  motivation: text(1, 2000),
   phone: z.string().regex(/^\+?[0-9 -]{7,20}$/),
 });
 export const moderatorApplicationSchema = z.strictObject({
-  full_name: text(2, 120),
+  full_name: text(1, 120),
   email: z.email().max(254),
-  city_area: text(2, 160),
-  about: text(20, 2000),
-  motivation: text(20, 2000),
-  management_help: text(20, 2000),
+  city_area: text(1, 160),
+  about: text(1, 2000),
+  motivation: text(1, 2000),
+  management_help: text(1, 2000),
   weekly_availability: z.enum(["1-2", "3-5", "6-10", "10+"]),
-  languages: text(2, 300),
+  languages: text(1, 300),
   experience: text(0, 2000),
   additional_info: text(0, 2000),
   acknowledged_private_information: z.literal(true),
@@ -106,10 +106,10 @@ export const moderatorApplicationSchema = z.strictObject({
   acknowledgement_version: z.literal("2026-09-16"),
 });
 export const contactSchema = z.strictObject({
-  name: text(2, 100),
+  name: text(1, 100),
   email: z.email().max(254),
-  subject: text(3, 150),
-  message: text(10, 4000),
+  subject: text(1, 150),
+  message: text(1, 4000),
 });
 export const reportReasons = [
   "incorrect information",
@@ -123,10 +123,10 @@ export const reportReasons = [
 ] as const;
 export const reportSchema = z.strictObject({
   bhandara_id: uuid,
-  reporter_name: text(2, 100),
+  reporter_name: text(1, 100),
   reporter_email: z.email().max(254),
   reason: z.enum(reportReasons),
-  details: text(10, 2000),
+  details: text(1, 2000),
 });
 export const filterSchema = z.object({
   q: z.string().trim().max(100).default(""),

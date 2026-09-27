@@ -40,7 +40,7 @@ export default async function Admin() {
       "Verification currently paused",
     ],
   ];
-  const [counts, delivery, pending, activity] = await Promise.all([
+  const [counts, delivery, pending, activity, applicationsAwaiting, applicationsTotal] = await Promise.all([
     Promise.all(
       definitions.map(([table, status]) =>
         who.db
@@ -61,6 +61,8 @@ export default async function Admin() {
       .select("id,action,resource_type,created_at")
       .order("created_at", { ascending: false })
       .limit(5),
+    who.db.from("moderator_applications").select("id", { count: "exact", head: true }).in("status", ["NEW", "UNDER_REVIEW"]),
+    who.db.from("moderator_applications").select("id", { count: "exact", head: true }),
   ]);
   const stats: AdminStat[] = definitions.map(
     ([table, status, label, tone, note], i) => ({
@@ -72,6 +74,15 @@ export default async function Admin() {
     }),
   );
   stats.push(
+    {
+      label: "Moderator applications",
+      tone: "cobalt",
+      value: applicationsAwaiting.error ? null : applicationsAwaiting.count,
+      href: "/samiti-hq/moderator-applications",
+      note: applicationsTotal.error
+        ? "Awaiting owner review · total unavailable"
+        : `Awaiting owner review · ${applicationsTotal.count ?? 0} total application${applicationsTotal.count === 1 ? "" : "s"}`,
+    },
     {
       label: "Notifications queued",
       tone: "peach",

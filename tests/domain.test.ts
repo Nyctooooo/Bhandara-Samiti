@@ -6,12 +6,27 @@ import {
   safeReturn,
   distanceKm,
   filterSchema,
+  applicationSchema,
+  moderatorApplicationSchema,
+  contactSchema,
+  reportSchema,
 } from "../src/lib/domain";
 import { pushSchema } from "../src/lib/push";
 import { listing, listingInput } from "./fixtures";
 describe("Input and privilege boundaries", () => {
   it("accepts a complete listing", () =>
     expect(listingSchema.parse(listingInput)).toEqual(listingInput));
+  it("allows one-character free text, rejects whitespace, and retains ceilings", () => {
+    for (const field of ["title", "description", "organizer", "venue", "address", "locality", "city", "state", "food", "access_info"] as const) {
+      expect(listingSchema.safeParse({ ...listingInput, [field]: "A" }).success).toBe(true);
+      expect(listingSchema.safeParse({ ...listingInput, [field]: "   " }).success).toBe(false);
+    }
+    expect(listingSchema.safeParse({ ...listingInput, title: "A".repeat(121) }).success).toBe(false);
+    expect(applicationSchema.safeParse({ organization: "A", motivation: "A", phone: "+919876543210" }).success).toBe(true);
+    expect(contactSchema.safeParse({ name: "A", email: "a@example.test", subject: "A", message: "A" }).success).toBe(true);
+    expect(reportSchema.safeParse({ bhandara_id: "11111111-1111-4111-8111-111111111111", reporter_name: "A", reporter_email: "a@example.test", reason: "other", details: "A" }).success).toBe(true);
+    expect(moderatorApplicationSchema.safeParse({ full_name: "A", email: "a@example.test", city_area: "A", about: "A", motivation: "A", management_help: "A", weekly_availability: "1-2", languages: "A", experience: "", additional_info: "", acknowledged_private_information: true, acknowledged_confidentiality: true, acknowledged_revocation: true, acknowledgement_version: "2026-09-16" }).success).toBe(true);
+  });
   for (const key of [
     "status",
     "approved_by",
@@ -46,6 +61,7 @@ describe("Input and privilege boundaries", () => {
       serving_start_time: "12:00", serving_end_time: "15:00",
     };
     expect(listingSchema.safeParse(recurring).success).toBe(true);
+    expect(listingSchema.safeParse({ ...recurring, weekdays: [0,1,2,3,4,5,6], serving_start_time: "12:41", serving_end_time: "04:41", recurrence_starts_on: null, recurrence_ends_on: null }).success).toBe(true);
     expect(listingSchema.safeParse({ ...recurring, recurrence_starts_on: "2030-09-01" }).success).toBe(true);
     expect(listingSchema.safeParse({ ...recurring, recurrence_ends_on: "2030-09-30" }).success).toBe(true);
     expect(listingSchema.safeParse({ ...recurring, serving_end_time: null }).success).toBe(false);
