@@ -28,7 +28,7 @@ export const listingSchema = z
     locality: text(1, 100),
     city: text(1, 100),
     state: text(1, 100),
-    postal_code: z.string().regex(/^\d{6}$/),
+    postal_code: z.string().regex(/^(?:\d{6})?$/).nullable().transform((value) => value === "" ? null : value),
     latitude: z.number().min(-90).max(90),
     longitude: z.number().min(-180).max(180),
     campus: campusSchema,
@@ -37,6 +37,8 @@ export const listingSchema = z
     ends_at: z.iso.datetime({ offset: true }).nullable(),
     serving_start_time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/).nullable().default(null),
     serving_end_time: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/).nullable().default(null),
+    serving_start_time_2: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/).nullable().optional(),
+    serving_end_time_2: z.string().regex(/^([01]\d|2[0-3]):[0-5]\d(:[0-5]\d)?$/).nullable().optional(),
     recurrence_starts_on: z.iso.date().nullable().default(null),
     recurrence_ends_on: z.iso.date().nullable().default(null),
     recurring: z.boolean(),
@@ -50,9 +52,12 @@ export const listingSchema = z
     if (v.recurring) {
       if (v.starts_at !== null || v.ends_at !== null)
         issue("starts_at", "Regular services use serving times and optional dates.");
-      if (v.weekdays.length === 0) issue("weekdays", "Choose at least one serving day.");
-      if (!v.serving_start_time) issue("serving_start_time", "Enter the serving start time.");
-      if (!v.serving_end_time) issue("serving_end_time", "Enter the serving end time.");
+      if (Boolean(v.serving_start_time) !== Boolean(v.serving_end_time))
+        issue("serving_end_time", "Provide both serving times or leave both unverified.");
+      if (Boolean(v.serving_start_time_2) !== Boolean(v.serving_end_time_2))
+        issue("serving_end_time_2", "Provide both second-window times or leave both unverified.");
+      if (v.serving_start_time_2 && !v.serving_start_time)
+        issue("serving_start_time_2", "A second window requires a first window.");
       if (v.recurrence_starts_on && v.recurrence_ends_on && v.recurrence_ends_on < v.recurrence_starts_on)
         issue("recurrence_ends_on", "End date must be on or after start date.");
     } else {
@@ -63,7 +68,7 @@ export const listingSchema = z
         if (duration <= 0 || duration > 7 * 86400000)
           issue("ends_at", "End must follow start within 7 days.");
       }
-      if (v.serving_start_time !== null || v.serving_end_time !== null || v.recurrence_starts_on !== null || v.recurrence_ends_on !== null)
+      if (v.serving_start_time !== null || v.serving_end_time !== null || v.serving_start_time_2 != null || v.serving_end_time_2 != null || v.recurrence_starts_on !== null || v.recurrence_ends_on !== null)
         issue("serving_start_time", "One-time events use event timestamps.");
     }
   });
@@ -74,6 +79,8 @@ export type Listing = ListingInput & {
   confirmed_at: string | null;
   serving_ended_at: string | null;
   updated_at: string;
+  serving_start_time_2?: string | null;
+  serving_end_time_2?: string | null;
 };
 export type PrivateListing = Listing & {
   status: string;
@@ -178,6 +185,10 @@ export function sessionWindow(b: Listing, now = new Date()): [number, number] {
 export function servingStatus(b: Listing, now = new Date()) {
   if (b.recurring && b.recurrence_ends_on && b.recurrence_ends_on < istDay(now))
     return "Ended";
+  if (b.recurring && (!b.serving_start_time || !b.serving_end_time))
+    return "Serving time not verified";
+  if (b.recurring && b.weekdays.length === 0)
+    return "Recurring schedule — exact days not verified";
   const [start, end] = sessionWindow(b, now),
     t = now.getTime();
   if (
@@ -208,6 +219,14 @@ export function formatTime(value: string | null) {
     hour: "numeric",
     minute: "2-digit",
   }).format(new Date(/^\d{2}:\d{2}/.test(value) ? `2000-01-01T${value}+05:30` : value));
+}
+export function formatServingWindows(item: Pick<Listing, "serving_start_time" | "serving_end_time" | "serving_start_time_2" | "serving_end_time_2">) {
+  const windows: string[] = [];
+  if (item.serving_start_time && item.serving_end_time)
+    windows.push(`${formatTime(item.serving_start_time)}–${formatTime(item.serving_end_time)}`);
+  if (item.serving_start_time_2 && item.serving_end_time_2)
+    windows.push(`${formatTime(item.serving_start_time_2)}–${formatTime(item.serving_end_time_2)}`);
+  return windows.join(" · ") || "Serving time not verified";
 }
 export function formatDate(value: string | null) {
   if (!value) return "Date not set";

@@ -10,6 +10,8 @@ export async function requireAdmin() {
   const who = await requireAdminPassword();
   if (who.access?.role !== "owner") redirect("/moderation");
   if (!who.access?.admin) redirect("/samiti-hq/mfa");
+  const activity = await who.db.rpc("touch_owner_workspace_activity");
+  if (activity.error || activity.data !== true) redirect("/samiti-hq/mfa");
   return who;
 }
 export async function requireModerator() {

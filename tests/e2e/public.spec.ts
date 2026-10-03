@@ -13,7 +13,7 @@ test("public navigation, search filters and failure states are real", async ({
   await expect(page).toHaveURL(/campus=dtu/);
   await expect(page.getByLabel("When", { exact: true })).toHaveValue("today");
   await expect(
-    page.getByRole("heading", { name: "The table is being set." }),
+    page.getByRole("heading", { name: "No meals match just yet." }),
   ).toBeVisible();
   await page.goto("/contact");
   await expect(
@@ -29,7 +29,7 @@ test("private routes require sign in and mutations deny cross-origin requests", 
   request,
 }) => {
   await page.goto("/samiti-hq");
-  await expect(page).toHaveURL(/admin\/login/);
+  await expect(page).toHaveURL(/samiti-hq\/login/);
   await expect(
     page.getByRole("heading", { name: "WELCOME TO CONTROL." }),
   ).toBeVisible();

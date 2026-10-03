@@ -14,6 +14,7 @@ beforeEach(() => vi.resetAllMocks());
 
 function database(rows: Record<string, unknown>[] = []) {
   return {
+    rpc() { return Promise.resolve({ data: [], error: null }); },
     from(table: string) {
       return {
         ranged: false,

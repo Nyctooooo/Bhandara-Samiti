@@ -11,6 +11,7 @@ export default defineConfig({
   },
   test: {
     include: ["tests/**/*.test.ts"],
+    pool: "vmThreads",
     testTimeout: 20000,
     hookTimeout: 30000,
     fileParallelism: false,

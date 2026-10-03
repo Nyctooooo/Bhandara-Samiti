@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
 import { adminSections, type AdminSection } from "@/lib/admin";
-import { formatDate, formatTime, uuid, type PrivateListing } from "@/lib/domain";
+import { formatDate, formatServingWindows, formatTime, uuid, type PrivateListing } from "@/lib/domain";
 import { requireAdmin, requireModerator } from "@/lib/server/guards";
 import { ApiForm, CommandButton } from "@/components/forms";
 import { ListingDetails } from "@/components/listing-details";
@@ -32,19 +32,32 @@ export async function ReviewQueue({
     1000,
     Math.max(1, Math.floor(Number(search.page) || 1)),
   );
-  const status = search.status || (dashboard ? "pending" : "");
+  const status = search.status || (dashboard && !moderation ? "pending" : "");
   const who = await (moderation ? requireModerator() : requireAdmin());
   const ownerDashboard = moderation ? null : await import("@/components/admin/dashboard");
+  const activeBhandaraQueue = moderation && section === "bhandaras" && !status;
   let query = who.db
     .from(cfg.table)
-    .select(moderation && section === "bhandaras" ? "id,title,status,created_at,updated_at,venue,locality,city,contributor_id,recurring,starts_at,ends_at,serving_start_time,serving_end_time" : cfg.columns)
+    .select(moderation && section === "bhandaras" ? "id,title,status,created_at,updated_at,venue,locality,city,postal_code,contributor_id,recurring,weekdays,starts_at,ends_at,serving_start_time,serving_end_time,serving_start_time_2,serving_end_time_2" : cfg.columns)
     .order("created_at", { ascending: false })
     .order("id")
     .range((page - 1) * 20, page * 20);
   if (status && (cfg.statuses as readonly string[]).includes(status))
     query = query.eq("status", status);
+  else if (activeBhandaraQueue)
+    query = query.in("status", ["pending", "changes_requested"]);
   const { data, error } = await query;
   const rows = data as unknown as Record<string, unknown>[] | null;
+  const recentDecisions = activeBhandaraQueue
+    ? await who.db.rpc("moderation_recent_terminal_queue")
+    : { data: [], error: null };
+  const recentRows = recentDecisions.data as unknown as {
+    id: string;
+    title: string;
+    status: string;
+    created_at: string;
+    decision_at: string;
+  }[] | null;
   const base = moderation ? "/moderation" : "/samiti-hq";
   const metrics = dashboard ? await Promise.all([
     who.db.from("bhandaras").select("id", { count: "exact", head: true }).eq("status", "pending"),
@@ -91,7 +104,7 @@ export async function ReviewQueue({
           <label className="field">
             Status
             <select name="status" defaultValue={status}>
-              <option value="">All statuses</option>
+              <option value="">{activeBhandaraQueue ? "Active queue" : "All statuses"}</option>
               {cfg.statuses.map((value) => (
                 <option key={value} value={value}>
                   {value.replaceAll("_", " ")}
@@ -102,6 +115,15 @@ export async function ReviewQueue({
           <button className="btn">Filter queue</button>
         </form>
       )}
+      {activeBhandaraQueue && <section className="stack" aria-label="Recent terminal moderation decisions">
+        <div><span className="mono">RECENTLY COMPLETED / LAST HOUR</span><h3>Recent decisions</h3></div>
+        {recentDecisions.error ? <Unavailable>Recent decisions could not be loaded.</Unavailable> : recentRows?.length ? recentRows.map((decision) => (
+          <article className="review-row" key={decision.id}>
+            <div className="stack-sm"><span className="status" data-status={decision.status}>{decision.status.replaceAll("_", " ")}</span><h4>{decision.title}</h4><p className="muted">Decision recorded {formatDate(decision.decision_at)} · {formatTime(decision.decision_at)}</p></div>
+            <Link className="btn outline" href={`/moderation/bhandaras/${decision.id}`}>View record →</Link>
+          </article>
+        )) : <p className="muted">No terminal decisions in the last hour.</p>}
+      </section>}
       {error ? (
         <Unavailable />
       ) : !rows?.length ? (
@@ -131,7 +153,9 @@ export async function ReviewQueue({
               {moderation && section === "bhandaras" && <div className="moderation-row-meta">
                 <span>{String(row.venue)} · {String(row.locality)}, {String(row.city)}</span>
                 <span>Contributor: {contributorNames.get(String(row.contributor_id)) || "Unavailable"}</span>
-                <span>{row.recurring ? `Regular · ${formatTime(String(row.serving_start_time))}–${formatTime(String(row.serving_end_time))} IST` : `One-time · ${formatDate(String(row.starts_at))} ${formatTime(String(row.starts_at))} IST`}</span>
+                <span>{row.recurring ? `Regular · ${formatServingWindows({ serving_start_time: String(row.serving_start_time ?? "") || null, serving_end_time: String(row.serving_end_time ?? "") || null, serving_start_time_2: String(row.serving_start_time_2 ?? "") || null, serving_end_time_2: String(row.serving_end_time_2 ?? "") || null })}${row.serving_start_time && row.serving_end_time ? " IST" : ""}` : `One-time · ${formatDate(String(row.starts_at))} ${formatTime(String(row.starts_at))} IST`}</span>
+                {!row.postal_code && <span>PIN not available</span>}
+                {Boolean(row.recurring) && Array.isArray(row.weekdays) && row.weekdays.length === 0 && <span>Exact recurring days not verified</span>}
                 <span>Evidence: {evidence.error ? "unavailable" : evidenceIds.has(String(row.id)) ? "available" : "not supplied"}</span>
                 <span>Updated {formatDate(String(row.updated_at))}</span>
               </div>}
@@ -342,6 +366,12 @@ async function ListingReview({ item, moderation }: { item: PrivateListing; moder
             Review status: {item.status}
           </span>
           <ListingDetails item={item} />
+          {(!item.postal_code || (item.recurring && (!item.serving_start_time || !item.serving_end_time || item.weekdays.length === 0))) && <section className="stack-sm" aria-label="Information to verify">
+            <h3>Information to verify</h3>
+            {!item.postal_code && <p>PIN not available</p>}
+            {item.recurring && (!item.serving_start_time || !item.serving_end_time) && <p>Serving time not verified</p>}
+            {item.recurring && item.weekdays.length === 0 && <p>Exact recurring days not verified</p>}
+          </section>}
           {!moderation && <Link
             href={`${base}/contributors/${item.contributor_id}`}
             className="text-link"

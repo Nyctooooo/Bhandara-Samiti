@@ -7,6 +7,7 @@ import {
   servingStatus,
   formatDate,
   formatTime,
+  formatServingWindows,
   distanceKm,
 } from "@/lib/domain";
 import { getListings } from "@/lib/server/data";
@@ -40,13 +41,15 @@ export function ListingCard({
       </p>
       <strong>
         {item.recurring ? "Regular service" : formatDate(item.starts_at)} /{" "}
-        {formatTime(item.recurring ? item.serving_start_time : item.starts_at)}–{formatTime(item.recurring ? item.serving_end_time : item.ends_at)}
+        {item.recurring ? formatServingWindows(item) : `${formatTime(item.starts_at)}–${formatTime(item.ends_at)}`}
       </strong>
-      <p>Free · Open to everyone</p>
+      <p>Check access details before visiting</p>
       <p className="confirmation">
         {item.confirmed_at
           ? `LAST CONFIRMED ${formatDate(item.confirmed_at)} · ${formatTime(item.confirmed_at)}`
-          : "SCHEDULE LISTED · LIVE SERVING NOT CONFIRMED"}
+          : item.recurring && (!item.serving_start_time || !item.serving_end_time || item.weekdays.length === 0)
+            ? "SCHEDULE DETAILS UNVERIFIED · LIVE SERVING NOT CONFIRMED"
+            : "SCHEDULE LISTED · LIVE SERVING NOT CONFIRMED"}
       </p>
       <Link href={`/bhandaras/${item.slug}#track`} className="btn full">
         Track Bhandara →

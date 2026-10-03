@@ -255,6 +255,18 @@ describe("Mandatory admin TOTP, including legacy endpoint", () => {
       event_name: "ADMIN_MFA_VERIFIED",
     });
   });
+  it("lets an otherwise-valid owner refresh expired workspace MFA and returns to the owner console", async () => {
+    m.rpc.mockImplementation(async (name: string) => ({
+      data: name === "my_access"
+        ? { ...access, admin: false, role: "owner" }
+        : null,
+      error: null,
+    }));
+    const r = await POST(req({ action: "mfa-verify", factorId: factor, code: "123456" }));
+    expect(r.status).toBe(200);
+    expect(await r.json()).toEqual({ ok: true, next: "/samiti-hq" });
+    expect(m.rpc).toHaveBeenCalledWith("record_auth_event", { event_name: "ADMIN_MFA_VERIFIED" });
+  });
   it("rejects a phone factor even if it could produce AAL2", async () => {
     m.list.mockResolvedValue({
       data: {

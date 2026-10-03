@@ -1,6 +1,18 @@
-import { formatDate, formatTime, type Listing } from "@/lib/domain";
+import { formatDate, formatServingWindows, formatTime, type Listing } from "@/lib/domain";
 import { Status } from "./finder";
 export function ListingDetails({ item }: { item: Listing }) {
+  const where = `${item.venue}\n${item.address}\n${item.locality}, ${item.city}, ${item.state}${item.postal_code ? ` ${item.postal_code}` : ""}`;
+  const when = item.recurring
+    ? [
+        "Regular service",
+        `${formatServingWindows(item)}${item.serving_start_time && item.serving_end_time ? " IST" : ""}`,
+        item.weekdays.length
+          ? item.weekdays.map((i) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][i]).join(", ")
+          : "Recurring schedule — exact days not verified",
+        item.recurrence_starts_on ? `From ${formatDate(`${item.recurrence_starts_on}T00:00:00+05:30`)}` : "",
+        item.recurrence_ends_on ? `Until ${formatDate(`${item.recurrence_ends_on}T00:00:00+05:30`)}` : "",
+      ].filter(Boolean).join("\n")
+    : `${formatDate(item.starts_at)} · ${formatTime(item.starts_at)}–${formatTime(item.ends_at)} IST`;
   return (
     <div className="stack">
       <Status item={item} />
@@ -9,14 +21,8 @@ export function ListingDetails({ item }: { item: Listing }) {
       <hr className="rule" />
       <dl className="detail-info">
         {[
-          [
-            "Where",
-            `${item.venue}\n${item.address}\n${item.locality}, ${item.city}, ${item.state} ${item.postal_code}`,
-          ],
-          [
-            "When",
-            `${item.recurring ? "Regular service" : formatDate(item.starts_at)} · ${formatTime(item.recurring ? item.serving_start_time : item.starts_at)}–${formatTime(item.recurring ? item.serving_end_time : item.ends_at)} IST${item.recurring ? "\n" + item.weekdays.map((i) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][i]).join(", ") + (item.recurrence_starts_on ? "\nFrom " + formatDate(item.recurrence_starts_on + "T00:00:00+05:30") : "") + (item.recurrence_ends_on ? "\nUntil " + formatDate(item.recurrence_ends_on + "T00:00:00+05:30") : "") : ""}`,
-          ],
+          ["Where", where],
+          ["When", when],
           ["What to expect", item.food],
           ["Access", item.access_info],
           ["Organizer", item.organizer],

@@ -1,12 +1,13 @@
 import { PGlite } from "@electric-sql/pglite";
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { beforeAll, afterAll, describe, it, expect } from "vitest";
+import { beforeAll, beforeEach, afterAll, describe, it, expect } from "vitest";
 import { listingInput } from "./fixtures";
 let db: PGlite;
 const A = "11111111-1111-4111-8111-111111111111",
   B = "22222222-2222-4222-8222-222222222222",
   ADMIN = "33333333-3333-4333-8333-333333333333",
+  MODERATOR = "66666666-6666-4666-8666-666666666666",
   PENDING = "44444444-4444-4444-8444-444444444444";
 async function as<T = Record<string, unknown>>(
   role: string,
@@ -95,6 +96,13 @@ beforeAll(async () => {
   await db.exec(readFileSync("supabase/migrations/202609160012_moderator_applications.sql", "utf8"));
   await db.exec(readFileSync("supabase/migrations/20260926000515_allow_undated_recurring_and_secure_applications.sql", "utf8"));
   await db.exec(readFileSync("supabase/migrations/202609270001_text_minimum_cleanup.sql", "utf8"));
+  await db.exec(readFileSync("supabase/migrations/202610020015_owner_rolling_mfa.sql", "utf8"));
+  await db.exec(readFileSync("supabase/migrations/202610020016_moderation_active_queue.sql", "utf8"));
+  await db.exec(readFileSync("supabase/migrations/202610020017_evidence_retention.sql", "utf8"));
+  await db.exec(readFileSync("supabase/migrations/202610020018_atal_second_serving_window.sql", "utf8"));
+  await db.exec(readFileSync("supabase/migrations/20261002103905_extend_save_bhandara_second_window.sql", "utf8"));
+  await db.exec(readFileSync("supabase/migrations/202610030001_nullable_recurring_listing_details.sql", "utf8"));
+  await db.query("update private.admins set owner_workspace_activity_at=now() where user_id=$1", [ADMIN]);
   for (const user of [A, B, PENDING]) {
     await as(
       "authenticated",
@@ -201,10 +209,37 @@ describe("Database grants, RLS and atomic workflow", () => {
     for (const missing of ["starts_at", "ends_at"] as const)
       await expect(draft(A, { ...listingInput, [missing]: null })).rejects.toThrow();
   });
-  it("requires recurring serving hours and validates independent recurrence date bounds", async () => {
+  it("accepts unknown recurring details but still rejects incomplete time pairs and invalid PINs", async () => {
+    const unknown = await draft(A, regular({
+      postal_code: null,
+      weekdays: [],
+      serving_start_time: null,
+      serving_end_time: null,
+    }));
+    const [stored] = (await db.query<{ postal_code: string | null; weekdays: number[]; serving_start_time: string | null; serving_end_time: string | null }>(
+      "select postal_code,weekdays,serving_start_time::text,serving_end_time::text from public.bhandaras where id=$1",
+      [unknown],
+    )).rows;
+    expect(stored).toEqual({ postal_code: null, weekdays: [], serving_start_time: null, serving_end_time: null });
+    await expect(draft(A, regular({ postal_code: "not-a-pin" }))).rejects.toThrow();
     for (const missing of ["serving_start_time", "serving_end_time"] as const)
       await expect(draft(A, regular({ [missing]: null }))).rejects.toThrow();
-    await expect(draft(A, regular({ weekdays: [] }))).rejects.toThrow();
+    await expect(draft(A, { ...regular(), serving_start_time_2: "18:00", serving_end_time_2: null })).rejects.toThrow();
+    const dual = await draft(A, { ...regular(), serving_start_time_2: "18:00", serving_end_time_2: "21:00" });
+    expect((await db.query<{ serving_start_time_2: string; serving_end_time_2: string }>(
+      "select serving_start_time_2::text,serving_end_time_2::text from public.bhandaras where id=$1", [dual],
+    )).rows[0]).toEqual({ serving_start_time_2: "18:00:00", serving_end_time_2: "21:00:00" });
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [unknown]);
+    await as("authenticated", ADMIN, "select public.moderate_bhandara($1,2,'approved','','')", [unknown], "aal2");
+    const [visible] = await as<{ postal_code: string | null; starts_at: string | null }>(
+      "anon", null, "select postal_code,starts_at from public.public_bhandaras where id=$1", [unknown],
+    );
+    expect(visible).toEqual({ postal_code: null, starts_at: null });
+    expect(await as("anon", null, "select id from public.search_bhandaras(timing=>'now') where id=$1", [unknown])).toEqual([]);
+    expect(await as("anon", null, "select id from public.search_bhandaras(timing=>'today') where id=$1", [unknown])).toEqual([]);
+    await db.exec("delete from private.rate_limits");
+  });
+  it("validates independent recurrence date bounds", async () => {
     await expect(draft(A, regular({ recurrence_starts_on: "2030-10-01", recurrence_ends_on: "2030-09-30" }))).rejects.toThrow();
 
     const startOnly = await draft(A, regular({ recurrence_starts_on: "2030-09-16" }));
@@ -350,6 +385,71 @@ describe("Database grants, RLS and atomic workflow", () => {
         ADMIN,
       ]);
     }
+  });
+  it("requires fresh owner TOTP after seven inactive days, then refreshes server-side activity", async () => {
+    await db.query("update private.admins set owner_workspace_activity_at=now()-interval '6 days' where user_id=$1", [ADMIN]);
+    const [recent] = await as<{ access: { admin: boolean } }>("authenticated", ADMIN, "select public.my_access() access", [], "aal2");
+    expect(recent.access.admin).toBe(true);
+
+    await db.query("update private.admins set owner_workspace_activity_at=now()-interval '7 days 1 second' where user_id=$1", [ADMIN]);
+    const [stale] = await as<{ access: { admin: boolean; role: string } }>("authenticated", ADMIN, "select public.my_access() access", [], "aal2");
+    expect(stale.access).toMatchObject({ admin: false, role: "owner" });
+
+    await as("authenticated", ADMIN, "select public.record_auth_event('ADMIN_MFA_VERIFIED')", [], "aal2");
+    const [reverified] = await as<{ access: { admin: boolean } }>("authenticated", ADMIN, "select public.my_access() access", [], "aal2");
+    expect(reverified.access.admin).toBe(true);
+  });
+  it("throttles owner activity writes and leaves moderators independent of owner inactivity", async () => {
+    await db.query("update private.admins set owner_workspace_activity_at=now()-interval '45 minutes' where user_id=$1", [ADMIN]);
+    const before = (await db.query<{ owner_workspace_activity_at: string }>("select owner_workspace_activity_at from private.admins where user_id=$1", [ADMIN])).rows[0];
+    expect((await as<{ touched: boolean }>("authenticated", ADMIN, "select public.touch_owner_workspace_activity() touched", [], "aal2"))[0].touched).toBe(true);
+    const refreshed = (await db.query<{ owner_workspace_activity_at: string }>("select owner_workspace_activity_at from private.admins where user_id=$1", [ADMIN])).rows[0];
+    expect(Date.parse(refreshed.owner_workspace_activity_at)).toBeGreaterThan(Date.parse(before.owner_workspace_activity_at));
+
+    await db.query("update private.admins set owner_workspace_activity_at=now()-interval '10 minutes' where user_id=$1", [ADMIN]);
+    const throttledBefore = (await db.query<{ owner_workspace_activity_at: string }>("select owner_workspace_activity_at from private.admins where user_id=$1", [ADMIN])).rows[0];
+    expect((await as<{ touched: boolean }>("authenticated", ADMIN, "select public.touch_owner_workspace_activity() touched", [], "aal2"))[0].touched).toBe(true);
+    const throttledAfter = (await db.query<{ owner_workspace_activity_at: string }>("select owner_workspace_activity_at from private.admins where user_id=$1", [ADMIN])).rows[0];
+    expect(Date.parse(throttledAfter.owner_workspace_activity_at)).toBe(Date.parse(throttledBefore.owner_workspace_activity_at));
+
+    await db.query("insert into auth.users(id) values($1)", [MODERATOR]);
+    await db.query("insert into auth.sessions(id,user_id) values($1,$1)", [MODERATOR]);
+    await db.query("insert into private.admins(user_id) values($1)", [MODERATOR]);
+    const [moderator] = await as<{ access: { admin: boolean; moderator: boolean; role: string } }>("authenticated", MODERATOR, "select public.my_access() access", [], "aal2", ["password", "totp"]);
+    expect(moderator.access).toMatchObject({ admin: false, moderator: true, role: "moderator" });
+  });
+  it("rejects expired owner activity, lost AAL2, revoked role, and invalid sessions", async () => {
+    await db.query("update private.admins set owner_workspace_activity_at=now()-interval '8 days' where user_id=$1", [ADMIN]);
+    expect((await as<{ access: { admin: boolean } }>("authenticated", ADMIN, "select public.my_access() access", [], "aal2"))[0].access.admin).toBe(false);
+    expect((await as<{ touched: boolean }>("authenticated", ADMIN, "select public.touch_owner_workspace_activity() touched", [], "aal2"))[0].touched).toBe(false);
+    expect((await as<{ access: { admin: boolean } }>("authenticated", ADMIN, "select public.my_access() access", [], "aal1"))[0].access.admin).toBe(false);
+
+    await db.query("update private.admins set owner_workspace_activity_at=now() where user_id=$1", [ADMIN]);
+    await db.query("update auth.sessions set not_after=now()-interval '1 second' where id=$1", [ADMIN]);
+    const [expired] = await as<{ access: { admin: boolean; sessionActive: boolean } }>("authenticated", ADMIN, "select public.my_access() access", [], "aal2");
+    expect(expired.access).toMatchObject({ admin: false, sessionActive: false });
+    await db.query("update auth.sessions set not_after=null where id=$1", [ADMIN]);
+    await db.query("update private.admins set active=false where user_id=$1", [ADMIN]);
+    const [revoked] = await as<{ access: { admin: boolean; adminEligible: boolean } }>("authenticated", ADMIN, "select public.my_access() access", [], "aal2");
+    expect(revoked.access).toMatchObject({ admin: false, adminEligible: false });
+    await db.query("update private.admins set active=true where user_id=$1", [ADMIN]);
+    await db.query("update private.admins set role='moderator' where user_id=$1", [ADMIN]);
+    const [demoted] = await as<{ access: { admin: boolean; moderator: boolean; role: string } }>("authenticated", ADMIN, "select public.my_access() access", [], "aal2", ["password", "totp"]);
+    expect(demoted.access).toMatchObject({ admin: false, moderator: true, role: "moderator" });
+    await db.query("update private.admins set role='owner' where user_id=$1", [ADMIN]);
+  });
+  it("shows terminal decisions for one hour using moderation action time, not listing updates", async () => {
+    const id = await draft();
+    await as("authenticated", A, "select public.submit_bhandara($1,1)", [id]);
+    await as("authenticated", ADMIN, "select public.moderate_bhandara($1,2,'rejected','Location could not be confirmed','')", [id], "aal2");
+    await as("service_role", null, "update public.moderation_actions set created_at=now()-interval '30 minutes' where bhandara_id=$1", [id]);
+    await as("service_role", null, "update public.bhandaras set updated_at=now()-interval '2 hours' where id=$1", [id]);
+    expect((await as("authenticated", ADMIN, "select id from public.moderation_recent_terminal_queue()", [], "aal2")).some((row) => row.id === id)).toBe(true);
+
+    await as("service_role", null, "update public.moderation_actions set created_at=now()-interval '61 minutes' where bhandara_id=$1", [id]);
+    await as("service_role", null, "update public.bhandaras set updated_at=now() where id=$1", [id]);
+    expect((await as("authenticated", ADMIN, "select id from public.moderation_recent_terminal_queue()", [], "aal2")).some((row) => row.id === id)).toBe(false);
+    expect(await as("authenticated", ADMIN, "select * from public.moderation_history($1)", [id], "aal2")).toHaveLength(1);
   });
   it("serving confirmation is limited to a real current session and ends correctly", async () => {
     const future = await draft();
@@ -1122,6 +1222,7 @@ describe("Database grants, RLS and atomic workflow", () => {
 describe("v1 staff, evidence and lifecycle acceptance", () => {
   const MOD = "55555555-5555-4555-8555-555555555555";
   const staff = (sql: string, params: unknown[] = []) => as("authenticated", MOD, sql, params, "aal2", ["password", "totp"]);
+  beforeEach(async () => { await db.exec("delete from private.rate_limits"); });
   it("owner activates a moderator; moderator cannot escalate or manage owner settings", async () => {
     await db.query("insert into auth.users values($1)", [MOD]);
     await db.query("insert into auth.sessions(id,user_id) values($1,$1)", [MOD]);
@@ -1245,6 +1346,10 @@ describe("v1 staff, evidence and lifecycle acceptance", () => {
     expect((await as("service_role",null,"select * from public.claim_evidence_cleanup()")).some(row=>row.id===evidenceId)).toBe(false);
     await as("authenticated",A,"select public.submit_bhandara($1,3)",[id]);
     await staff("select public.moderate_bhandara($1,4,'rejected','The event cannot be corroborated','')",[id]);
+    await as("service_role",null,"update public.bhandaras set starts_at=now()-interval '2 days',ends_at=now()-interval '1 day' where id=$1",[id]);
+    expect((await as("service_role",null,"select * from public.claim_evidence_cleanup()")).some(row=>row.id===evidenceId)).toBe(false);
+    await as("service_role",null,"update public.moderation_actions set created_at=now()-interval '8 days' where bhandara_id=$1 and decision='rejected'",[id]);
+    await as("service_role",null,"update public.bhandaras set updated_at=now() where id=$1",[id]);
     expect((await as("service_role",null,"select * from public.claim_evidence_cleanup()")).some(row=>row.id===evidenceId)).toBe(true);
     expect(await as("anon",null,"select id from public.public_bhandaras where id=$1",[id])).toEqual([]);
   });

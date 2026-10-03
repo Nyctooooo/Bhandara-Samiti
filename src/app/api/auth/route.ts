@@ -52,11 +52,15 @@ export async function POST(request: Request) {
         email: input.email,
         options: { shouldCreateUser: true },
       });
-      if (error)
+      if (error) {
+        console.warn("[auth] signInWithOtp failed", {
+          status: error.status,
+        });
         throw new HttpError(
           503,
           "Could not send a code right now. Please try again later.",
         );
+      }
       return Response.json({
         ok: true,
         message: "Check your inbox for a sign-in code.",

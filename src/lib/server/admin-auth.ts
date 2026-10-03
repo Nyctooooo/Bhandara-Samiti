@@ -75,7 +75,11 @@ export async function adminMfa(
   if (error)
     throw new HttpError(422, "That authenticator code is invalid or expired.");
   const access = await db.rpc("my_access");
-  if (access.error || !(access.data?.admin || access.data?.moderator))
+  const ownerReverified = access.data?.role === "owner"
+    && access.data.adminEligible
+    && access.data.adminPassword
+    && access.data.sessionActive;
+  if (access.error || !(access.data?.admin || access.data?.moderator || ownerReverified))
     throw new HttpError(
       403,
       "Admin verification could not be completed. Sign in again.",
@@ -88,7 +92,7 @@ export async function adminMfa(
   const next =
     destination === "/moderation"
       ? "/moderation"
-      : access.data.admin
+      : access.data.admin || ownerReverified
         ? "/samiti-hq"
         : "/moderation";
   return Response.json({ ok: true, next });

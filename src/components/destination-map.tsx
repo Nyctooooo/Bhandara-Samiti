@@ -47,8 +47,61 @@ export function DestinationPicker({ initial }: { initial?: Point }) {
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [selected, setSelected] = useState(!!initial), [confirmed, setConfirmed] = useState(false);
+  const [query, setQuery] = useState("");
+  const [searchResults, setSearchResults] = useState<Array<{ label: string; latitude: number; longitude: number }>>([]);
+  const [searching, setSearching] = useState(false);
   const choose = (point: Point) => { setPoint(point); setSelected(true); setConfirmed(false); };
+
+  async function searchLocation() {
+    const text = query.trim();
+    if (!text) {
+      setMessage("Type an address or landmark to search.");
+      setSearchResults([]);
+      return;
+    }
+    setSearching(true);
+    setMessage("");
+    try {
+      const response = await fetch(`/api/geocode?q=${encodeURIComponent(text)}`);
+      const data = await response.json() as { error?: string; results?: Array<{ label: string; latitude: number; longitude: number }> };
+      if (!response.ok) {
+        throw new Error(data.error ?? "Location search is currently unavailable.");
+      }
+      const results = data.results ?? [];
+      if (!results.length) {
+        setSearchResults([]);
+        setMessage("No matching venue or address was found. Try another nearby landmark or exact address.");
+        return;
+      }
+      setSearchResults(results);
+      setMessage(`Found ${results.length} matching result${results.length === 1 ? "" : "s"}. Choose one to place the pin.`);
+    } catch (error) {
+      setSearchResults([]);
+      setMessage(error instanceof Error ? error.message : "Location search failed.");
+    } finally {
+      setSearching(false);
+    }
+  }
+
   return <div className="stack">
+    <div className="stack-sm">
+      <label htmlFor="location-search">Search address or landmark</label>
+      <div className="row" style={{ gap: 8 }}>
+        <input id="location-search" type="text" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Hanuman Mandir, Connaught Place" style={{ flex: 1 }} />
+        <button type="button" className="btn outline" disabled={searching} onClick={searchLocation}>{searching ? "Searching…" : "Search"}</button>
+      </div>
+      {searchResults.length > 0 && (
+        <ul className="stack-sm" style={{ listStyle: "none", padding: 0, margin: 0 }}>
+          {searchResults.map((result) => (
+            <li key={`${result.label}-${result.latitude}-${result.longitude}`}>
+              <button type="button" className="btn outline" onClick={() => { choose({ latitude: result.latitude, longitude: result.longitude }); setQuery(result.label); setSearchResults([]); setMessage(`Pin placed at ${result.label}.`); }}>
+                {result.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
     <button type="button" className="btn outline" disabled={busy} onClick={async () => { setBusy(true); try { const p = await requestPosition(); choose({ latitude: p.coords.latitude, longitude: p.coords.longitude }); setMessage(p.coords.accuracy > 100 ? "Location accuracy is low. Move to an open area or adjust the Bhandara pin manually." : "Pin placed. Check that it marks the serving point."); } catch(e) { setMessage((e as Error).message); } finally { setBusy(false); } }}>{busy ? "Locating…" : "Use my current location"}</button>
     <p role="status">{message}</p><DestinationMap point={point} onChange={choose} />
     <input type="hidden" name="latitude" value={selected ? point.latitude : ""} /><input type="hidden" name="longitude" value={selected ? point.longitude : ""} />

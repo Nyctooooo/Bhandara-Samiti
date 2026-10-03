@@ -1,8 +1,11 @@
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import {
   listingSchema,
   servingStatus,
   sessionWindow,
+  formatServingWindows,
   safeReturn,
   distanceKm,
   filterSchema,
@@ -11,6 +14,8 @@ import {
   contactSchema,
   reportSchema,
 } from "../src/lib/domain";
+import { ListingDetails } from "../src/components/listing-details";
+import { createGeocodingProvider } from "../src/lib/server/verification-providers";
 import { pushSchema } from "../src/lib/push";
 import { listing, listingInput } from "./fixtures";
 describe("Input and privilege boundaries", () => {
@@ -50,10 +55,18 @@ describe("Input and privilege boundaries", () => {
       listingSchema.safeParse({ ...listingInput, latitude: 100 }).success,
     ).toBe(false);
   });
-  it("requires recurring days", () =>
-    expect(
-      listingSchema.safeParse({ ...listingInput, recurring: true, starts_at: null, ends_at: null, serving_start_time: "12:00", serving_end_time: "15:00" }).success,
-    ).toBe(false));
+  it("accepts honest unknown recurring details but validates supplied PINs and time pairs", () => {
+    const unknown = { ...listingInput, recurring: true, starts_at: null, ends_at: null,
+      postal_code: null, weekdays: [], serving_start_time: null, serving_end_time: null };
+    expect(listingSchema.safeParse(unknown).success).toBe(true);
+    expect(listingSchema.parse({ ...unknown, postal_code: "" }).postal_code).toBeNull();
+    expect(listingSchema.safeParse({ ...unknown, postal_code: "110001" }).success).toBe(true);
+    expect(listingSchema.safeParse({ ...unknown, postal_code: "11001" }).success).toBe(false);
+    expect(listingSchema.safeParse({ ...unknown, serving_start_time: "12:00" }).success).toBe(false);
+    expect(listingSchema.safeParse({ ...unknown, serving_start_time_2: "18:00" }).success).toBe(false);
+    expect(listingSchema.safeParse({ ...unknown, serving_start_time_2: "18:00", serving_end_time_2: "21:00" }).success).toBe(false);
+    expect(listingSchema.safeParse({ ...unknown, serving_start_time: "12:00", serving_end_time: "15:00", serving_start_time_2: "18:00", serving_end_time_2: "21:00" }).success).toBe(true);
+  });
   it("validates recurring hours and independent date bounds", () => {
     const recurring = {
       ...listingInput, recurring: true, weekdays: [0, 3],
@@ -94,7 +107,104 @@ describe("Input and privilege boundaries", () => {
       ).toBe(false);
   });
 });
+describe("Geoapify provider", () => {
+  it("selects the Geoapify adapter when configured", () => {
+    const provider = createGeocodingProvider({
+      GEOCODING_PROVIDER: "geoapify",
+      GEOAPIFY_API_KEY: "test-key",
+    });
+    expect(provider).not.toBeNull();
+    expect(provider?.search).toBeTypeOf("function");
+  });
+
+  it("normalizes valid forward-geocoding results without fabricating coordinates", async () => {
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = async () => ({
+      ok: true,
+      json: async () => ({
+        features: [{
+          properties: { formatted: "Hanuman Mandir, Connaught Place, New Delhi, Delhi, India" },
+          geometry: { coordinates: [77.2167, 28.6302] },
+          place_id: "geoapify-123",
+          rank: { confidence: 0.92 },
+        }],
+      }),
+    }) as Response;
+
+    try {
+      const provider = createGeocodingProvider({
+        GEOCODING_PROVIDER: "geoapify",
+        GEOAPIFY_API_KEY: "test-key",
+      });
+      expect(provider).not.toBeNull();
+      const results = await provider!.search("Hanuman Mandir, Connaught Place");
+      expect(results).toHaveLength(1);
+      expect(results[0]).toMatchObject({
+        latitude: 28.6302,
+        longitude: 77.2167,
+        provider: "geoapify",
+        formattedAddress: "Hanuman Mandir, Connaught Place, New Delhi, Delhi, India",
+      });
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it("returns an unresolved result when Geoapify returns no matches", async () => {
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = async () => ({
+      ok: true,
+      json: async () => ({ features: [] }),
+    }) as Response;
+
+    try {
+      const provider = createGeocodingProvider({
+        GEOCODING_PROVIDER: "geoapify",
+        GEOAPIFY_API_KEY: "test-key",
+      });
+      await expect(provider!.search("nonexistent place in missing city")).resolves.toEqual([]);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+  });
+
+  it("rejects malformed Geoapify coordinates and missing API keys safely", async () => {
+    const originalFetch = globalThis.fetch;
+    globalThis.fetch = async () => ({
+      ok: true,
+      json: async () => ({ features: [{ geometry: { coordinates: [999, -271] } }] }),
+    }) as Response;
+
+    try {
+      const provider = createGeocodingProvider({
+        GEOCODING_PROVIDER: "geoapify",
+        GEOAPIFY_API_KEY: "test-key",
+      });
+      await expect(provider!.search("bad place")).resolves.toEqual([]);
+    } finally {
+      globalThis.fetch = originalFetch;
+    }
+
+    const missingKeyProvider = createGeocodingProvider({
+      GEOCODING_PROVIDER: "geoapify",
+    });
+    expect(missingKeyProvider).toBeNull();
+  });
+});
 describe("Serving truth and IST", () => {
+  it("renders missing public facts without implying live or closed service", () => {
+    const unknown = { ...listing, recurring: true, starts_at: null, ends_at: null,
+      postal_code: null, weekdays: [], serving_start_time: null, serving_end_time: null };
+    expect(servingStatus(unknown)).toBe("Serving time not verified");
+    const html = renderToStaticMarkup(createElement(ListingDetails, { item: unknown }));
+    expect(html).toContain("Serving time not verified");
+    expect(html).toContain("Recurring schedule — exact days not verified");
+    expect(html).not.toContain("null");
+    expect(html).not.toContain("Open now");
+    expect(html).not.toContain("Closed");
+    expect(servingStatus({ ...unknown, serving_start_time: "12:00", serving_end_time: "15:00" })).toBe("Recurring schedule — exact days not verified");
+    expect(formatServingWindows({ serving_start_time: "12:00", serving_end_time: "15:00", serving_start_time_2: "18:00", serving_end_time_2: "21:00" })).toContain(" · ");
+  });
   it("does not schedule a recurring service before its first date", () => {
     expect(
       sessionWindow(
@@ -157,4 +267,30 @@ describe("Serving truth and IST", () => {
   });
   it("geographic distance is stable", () =>
     expect(distanceKm(28.6, 77.1, 28.6, 77.1)).toBe(0));
+  it("creates a provider only when geocoding configuration is present", () => {
+    const factory = createGeocodingProvider({
+      GEOCODING_PROVIDER: "mapbox",
+      MAPBOX_GEOCODING_API_KEY: "test-key",
+    });
+    expect(factory).not.toBeNull();
+    expect(createGeocodingProvider({})).toBeNull();
+    expect(createGeocodingProvider({ GEOCODING_PROVIDER: "geoapify" })).toBeNull();
+    expect(createGeocodingProvider({ GEOCODING_PROVIDER: "mapbox" })).toBeNull();
+  });
+  it("initializes no module provider without explicit environment configuration", async () => {
+    for (const key of [
+      "GEOCODING_PROVIDER",
+      "GEOAPIFY_API_KEY",
+      "MAPBOX_GEOCODING_API_KEY",
+      "NEXT_PUBLIC_MAP_API_KEY",
+    ]) vi.stubEnv(key, "");
+    vi.resetModules();
+    try {
+      const { geocodingProvider } = await import("../src/lib/server/verification-providers");
+      expect(geocodingProvider).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+      vi.resetModules();
+    }
+  });
 });

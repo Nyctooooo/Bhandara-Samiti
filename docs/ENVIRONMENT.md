@@ -12,14 +12,41 @@ Copy `.env.example` to `.env.local` and populate values locally. The supplied Su
 | `TURNSTILE_SECRET_KEY` | Server verification secret |
 | `NEXT_PUBLIC_TURNSTILE_SITE_KEY` | Widget key; rebuild when changed |
 | `RATE_LIMIT_SALT` | Random secret, at least 32 bytes; HMAC-protects rate-limit identifiers |
-| `TRUSTED_PROXY` | `cloudflare` or `nginx`; configure the corresponding protected ingress before setting |
+| `TRUSTED_PROXY` | `vercel`, `cloudflare`, or `nginx`; configure the corresponding protected ingress before setting |
 | `BUY_ME_A_COFFEE_URL` | Owner’s actual `https://buymeacoffee.com/<profile>` link |
 | `NEXT_PUBLIC_VAPID_PUBLIC_KEY` | Web Push public key; rebuild when changed |
 | `VAPID_PRIVATE_KEY` | Matching server-only private key |
 | `VAPID_SUBJECT` | Operator-controlled `mailto:` or HTTPS contact for Web Push |
 | `CRON_SECRET` | Random bearer secret for the push/maintenance scheduler |
+| `NEXT_PUBLIC_MAP_STYLE_URL` | Optional MapLibre-compatible public style URL; no separate browser key is needed by this app |
+| `NEXT_PUBLIC_MAP_ALLOWED_ORIGINS` | Optional HTTPS tile/style origins added to the Content Security Policy `connect-src` |
+| `GEOCODING_PROVIDER` | Explicitly select `geoapify`, `mapbox`, or `nominatim`; no provider is selected when unset |
+| `GEOAPIFY_API_KEY` | Server-only Geoapify API key used for forward geocoding, reverse geocoding, and import geocoding; never expose in the browser |
+| `MAPBOX_GEOCODING_API_KEY` | Server-only Mapbox geocoding key when `GEOCODING_PROVIDER=mapbox`; never expose in the browser |
+| `DATASET_FILE` | Optional local importer workbook path; never needed by the web server or Vercel deployment |
 
 `node scripts/check-environment.mjs` prints missing names without values. Generate random values with a trusted local secret manager. Keep public and private VAPID values paired. The coffee button deliberately stays disabled until the real creator profile exists.
+
+## Production email and map configuration
+
+### Resend / Supabase Auth SMTP
+
+The application code itself is correct when OTP emails fail with the generic message. The underlying issue is external: Resend remains in testing/sandbox mode until a verified sending domain exists, and a matching sender address is configured in Supabase Auth. In production, configure:
+
+1. A verified Resend domain and sender address on that domain.
+2. Supabase Auth custom SMTP details using `smtp.resend.com` and the provider's current port setting.
+3. SMTP username `resend` and the Resend API key entered only in Supabase Auth's SMTP password field.
+4. A `From` address that uses the verified domain, not a personal or test alias.
+
+This is operational setup outside the application code. The app should continue returning the generic OTP error unless the provider accepts the recipient address.
+
+### Map and geocoding
+
+Use a MapLibre-compatible style URL in `NEXT_PUBLIC_MAP_STYLE_URL` if street tiles are needed. This app does not consume a separate browser map-key variable. If the style provider requires a browser credential, use a provider-issued public, origin-restricted credential in its style URL. Address lookup is server-side: set `GEOCODING_PROVIDER=geoapify` and `GEOAPIFY_API_KEY`, or explicitly select another supported provider with its server-only key. Missing provider configuration leaves geocoding unavailable; it never selects a provider silently.
+
+## Dataset audit
+
+`npm run import:dataset -- --file=<workbook.xlsx> --report=<report.json>` performs a dry-run audit only. It can compare against existing records using `DATABASE_URL`, and it geocodes sequentially through the shared server-side provider when coordinates are absent. Rows that cannot be validated or conservatively deduplicated require manual review. Database writes are deliberately disabled; `--apply` is rejected.
 
 ## Supabase settings to finish after coding
 

@@ -1,5 +1,5 @@
 import { beforeEach, expect, it, vi } from "vitest";
-const m = vi.hoisted(() => ({ identity: vi.fn() }));
+const m = vi.hoisted(() => ({ identity: vi.fn(), rpc: vi.fn() }));
 vi.mock("../src/lib/server/supabase", () => ({ identity: m.identity }));
 vi.mock("next/navigation", () => ({
   redirect: (url: string) => {
@@ -22,6 +22,7 @@ const access = {
 };
 beforeEach(() => {
   vi.resetAllMocks();
+  m.rpc.mockResolvedValue({ data: true, error: null });
 });
 it("anonymous admin routes use the separate login while contributors retain OTP", async () => {
   m.identity.mockResolvedValue(null);
@@ -47,15 +48,25 @@ it("password-only admins can set up MFA but cannot enter the console", async () 
   await expect(requireAdmin()).rejects.toThrow("redirect:/samiti-hq/mfa");
 });
 it("admits a current password and TOTP verified admin", async () => {
-  const who = { access };
+  const who = { access, db: { rpc: m.rpc } };
   m.identity.mockResolvedValue(who);
   expect(await requireAdmin()).toBe(who);
+  expect(m.rpc).toHaveBeenCalledWith("touch_owner_workspace_activity");
+});
+
+it("requires MFA when the server-side owner activity check expires", async () => {
+  m.identity.mockResolvedValue({ access: { ...access, admin: false } });
+  await expect(requireAdmin()).rejects.toThrow("redirect:/samiti-hq/mfa");
+  m.identity.mockResolvedValue({ access, db: { rpc: m.rpc } });
+  m.rpc.mockResolvedValue({ data: false, error: null });
+  await expect(requireAdmin()).rejects.toThrow("redirect:/samiti-hq/mfa");
 });
 
 it("keeps moderator accounts outside the owner console", async () => {
   m.identity.mockResolvedValue({ access: { ...access, role: "moderator", admin: false, moderator: true } });
   await expect(requireAdmin()).rejects.toThrow("redirect:/moderation");
   expect(await requireModerator()).toBeTruthy();
+  expect(m.rpc).not.toHaveBeenCalled();
 });
 it("requires eligible password and live MFA sessions for moderation", async () => {
   for (const patch of [{adminEligible:false},{adminPassword:false},{sessionActive:false}]) {
