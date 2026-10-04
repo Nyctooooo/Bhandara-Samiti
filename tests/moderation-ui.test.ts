@@ -1,4 +1,4 @@
-import { renderToStaticMarkup } from "react-dom/server";
+import { renderToReadableStream, renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
@@ -6,9 +6,9 @@ import { beforeEach, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({ requireModerator: vi.fn(), requireAdmin: vi.fn() }));
 vi.mock("../src/lib/server/guards", () => mocks);
-vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("not found"); } }));
+vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("not found"); }, useRouter: () => ({ push: vi.fn(), refresh: vi.fn() }) }));
 
-import { ReviewQueue } from "../src/components/staff-review";
+import { ReviewQueue, StaffReview } from "../src/components/staff-review";
 
 beforeEach(() => vi.resetAllMocks());
 
@@ -54,6 +54,36 @@ it("keeps the review action and status filters on a populated moderator queue", 
   expect(html).toContain("Review");
   expect(html).toContain("Regular");
   expect(html).not.toContain("admin-art");
+});
+
+it("requires an explicit Archive or Cancel decision on an approved listing", async () => {
+  const item = {
+    id: "11111111-1111-4111-8111-111111111111", contributor_id: "22222222-2222-4222-8222-222222222222",
+    status: "approved", version: 4, title: "Community lunch", description: "Free community lunch for everyone.",
+    venue: "Community hall", address: "Community hall, Delhi", locality: "Central Delhi", city: "Delhi", state: "Delhi",
+    postal_code: "110001", recurring: true, weekdays: [0], serving_start_time: "12:00", serving_end_time: "15:00",
+    recurrence_starts_on: null, recurrence_ends_on: null, food: "Vegetarian lunch", access_info: "Everyone welcome",
+    confirmed_at: null, serving_ended_at: null, updated_at: "2030-09-17T00:00:00Z",
+  };
+  mocks.requireModerator.mockResolvedValue({ db: {
+    rpc: () => Promise.resolve({ data: [], error: null }),
+    from(table: string) {
+      return {
+        select() { return this; }, eq() { return this; }, order() { return this; }, limit() { return this; },
+        maybeSingle() { return Promise.resolve({ data: table === "bhandaras" ? item : { organization: "Samiti", trust: "verified" }, error: null }); },
+        then(resolve: (value: unknown) => void) { resolve({ data: [], error: null }); },
+      };
+    },
+  } });
+  const html = await new Response(await renderToReadableStream(await StaffReview({
+    params: Promise.resolve({ section: "bhandaras", id: item.id }), moderation: true,
+  }))).text();
+  expect(html).toMatch(/<select[^>]*name="decision"[^>]*required=""/);
+  expect(html).toContain('<option value="" selected="">Choose an action…</option>');
+  expect(html).toContain('<option value="archived">Archive</option>');
+  expect(html).toContain('<option value="cancelled">Cancel event</option>');
+  const source = readFileSync("src/components/staff-review.tsx", "utf8");
+  expect(source).toContain('key={`${item.id}:${item.status}:${item.version}`}');
 });
 
 it("keeps the real moderator empty-state markup compact at five viewport widths", async () => {

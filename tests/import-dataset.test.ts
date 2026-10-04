@@ -4,14 +4,17 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import XLSX from 'xlsx';
 import { describe, expect, it } from 'vitest';
+import { createGeocodingProvider } from '../src/lib/server/verification-providers';
 import {
   applyCandidates,
   inferCategory,
   main,
   parseWeekdays,
   requireApplyDatabaseUrl,
+  searchGeocodeWithRetry,
 } from '../scripts/import-dataset.mjs';
 import {
+  assessFixedVenueGeocode,
   buildGeocodingQuery,
   choosePrimarySheet,
   classifyLocation,
@@ -21,6 +24,14 @@ import {
 } from '../src/lib/dataset-import-audit';
 
 describe('dataset import audit utilities', () => {
+  const exactVenue = {
+    label: 'Gurdwara Sis Ganj Sahib', formattedAddress: 'Gurdwara Sis Ganj Sahib, Chandni Chowk, Delhi 110006, India',
+    latitude: 28.656, longitude: 77.232, locality: 'Chandni Chowk', city: 'Delhi', state: 'Delhi',
+    country: 'India', countryCode: 'in', resultType: 'amenity', confidence: 0.95,
+    confidenceCityLevel: 0.99, confidenceStreetLevel: 0.9, confidenceBuildingLevel: 0.9,
+    matchType: 'full_match', provider: 'geoapify',
+  };
+  const exactSource = { venue: 'Gurdwara Sis Ganj Sahib', address: 'Gurdwara Sis Ganj Sahib, Chandni Chowk, Delhi 110006', locality: 'Chandni Chowk' };
   const baseRow = {
     'Record ID': 'TEST01',
     'Meal / bhandara name': 'Atal Canteen - Test Venue',
@@ -47,7 +58,13 @@ describe('dataset import audit utilities', () => {
       XLSX.writeFile(book, path.join(cwd, 'input.xlsx'));
       const report = await main(['--file=input.xlsx', '--report=report.json'], {
         cwd,
-        geocode: geocode ?? (async () => ({ latitude: 28.63, longitude: 77.22, postcode, state: 'Delhi', country: 'India', provider: 'geoapify' })),
+        geocode: geocode ?? (async (query: string) => {
+          const source = rows.find((row) => query.includes(row['Location / address'] ?? '')) ?? rows[0];
+          return { label: source['Meal / bhandara name'], formattedAddress: query,
+            latitude: 28.63, longitude: 77.22, postcode, state: 'Delhi', country: 'India', countryCode: 'in',
+            resultType: 'amenity', matchType: 'full_match', confidence: 0.95, confidenceCityLevel: 0.99,
+            provider: 'geoapify' };
+        }),
         existingRecords: { checked: true, rows: existingRows },
       });
       expect(JSON.parse(fs.readFileSync(path.join(cwd, 'report.json'), 'utf8')).actual_imported).toBe(0);
@@ -127,6 +144,89 @@ describe('dataset import audit utilities', () => {
     }).category).toBe('AMBIGUOUS_FIXED');
   });
 
+  it('accepts an exact venue but rejects city, locality, outside-Delhi and weak district matches', () => {
+    expect(assessFixedVenueGeocode(exactVenue, exactSource)).toBe('accepted');
+    expect(assessFixedVenueGeocode({ ...exactVenue, label: 'Delhi', resultType: 'city' }, exactSource)).toBe('generic_result_type');
+    expect(assessFixedVenueGeocode({ ...exactVenue, label: 'Chandni Chowk', resultType: 'suburb' }, exactSource)).toBe('generic_result_type');
+    expect(assessFixedVenueGeocode({ ...exactVenue, state: 'Haryana' }, exactSource)).toBe('outside_delhi');
+    expect(assessFixedVenueGeocode({ ...exactVenue, state: undefined, city: undefined }, exactSource)).toBe('missing_region_metadata');
+    expect(assessFixedVenueGeocode({ ...exactVenue, matchType: 'match_by_city_or_disrict' }, exactSource)).toBe('generic_match_type');
+    expect(assessFixedVenueGeocode({ ...exactVenue, confidence: 0.55 }, exactSource)).toBe('low_confidence');
+    expect(assessFixedVenueGeocode({ ...exactVenue, confidence: undefined }, exactSource)).toBe('missing_quality_metadata');
+    expect(assessFixedVenueGeocode({ ...exactVenue, label: 'Unrelated Building',
+      formattedAddress: 'Unrelated Building, Chandni Chowk, Delhi 110006', resultType: 'building' }, exactSource))
+      .toBe('venue_address_mismatch');
+  });
+
+  it('constrains Geoapify to India and Delhi while retaining response quality metadata', async () => {
+    const originalFetch = globalThis.fetch;
+    let requestUrl: URL | undefined;
+    globalThis.fetch = async (input) => {
+      requestUrl = new URL(String(input));
+      return { ok: true, json: async () => ({ features: [{
+        geometry: { coordinates: [77.232, 28.656] }, properties: {
+          name: exactVenue.label, formatted: exactVenue.formattedAddress, lat: exactVenue.latitude, lon: exactVenue.longitude,
+          locality: exactVenue.locality, city: exactVenue.city, state: exactVenue.state,
+          country: exactVenue.country, country_code: exactVenue.countryCode, result_type: exactVenue.resultType,
+          rank: { confidence: exactVenue.confidence, confidence_city_level: exactVenue.confidenceCityLevel,
+            confidence_street_level: exactVenue.confidenceStreetLevel, confidence_building_level: exactVenue.confidenceBuildingLevel,
+            match_type: exactVenue.matchType },
+        },
+      }] }) } as Response;
+    };
+    try {
+      const provider = createGeocodingProvider({ GEOCODING_PROVIDER: 'geoapify', GEOAPIFY_API_KEY: 'test-key' },
+        { geoapifyFilter: 'rect:76.80,28.35,77.45,28.90|countrycode:in' });
+      const result = await provider!.search('Gurdwara Sis Ganj Sahib, Chandni Chowk, Delhi');
+      expect(requestUrl?.searchParams.get('filter')).toBe('rect:76.80,28.35,77.45,28.90|countrycode:in');
+      expect(requestUrl?.searchParams.get('text')).toContain('Chandni Chowk');
+      expect(result[0]).toMatchObject({ countryCode: 'in', resultType: 'amenity', matchType: 'full_match', confidenceBuildingLevel: 0.9 });
+    } finally { globalThis.fetch = originalFetch; }
+  });
+
+  it('retries a timeout within a fixed limit and preserves manual review after exhaustion', async () => {
+    let calls = 0;
+    const recovered = await searchGeocodeWithRetry({ search: async () => {
+      calls += 1;
+      if (calls === 1) throw new DOMException('timed out', 'TimeoutError');
+      return [exactVenue];
+    } }, 'venue', { maxAttempts: 3, delay: async () => {} });
+    expect(recovered.attempts).toBe(2);
+    expect(recovered.matches[0]).toMatchObject({ label: exactVenue.label });
+    let failures = 0;
+    const exhausted = await dryRows([baseRow], '', [], async (query) => searchGeocodeWithRetry({ search: async () => {
+      failures += 1;
+      throw new DOMException('timed out', 'TimeoutError');
+    } }, query, { maxAttempts: 3, delay: async () => {} }));
+    expect(failures).toBe(3);
+    expect(exhausted.ready_to_import).toBe(0);
+    expect(exhausted.geocoding_timeout_failures).toBe(1);
+    expect(exhausted.manual_review_reason_breakdown.geocoding_error).toBe(1);
+    expect(exhausted.geocoding_diagnostics[0]).toMatchObject({ attempt_count: 3, accepted: false, rejection_reason: 'geocoding_error' });
+  });
+
+  it('revalidates a cached generic result for every row instead of accepting its coordinate', async () => {
+    let requests = 0;
+    const report = await dryRows([baseRow, { ...baseRow, 'Record ID': 'TEST02' }], '', [], async () => {
+      requests += 1;
+      return { ...exactVenue, label: 'Delhi', formattedAddress: 'Delhi, India', resultType: 'city', latitude: 28.6667, longitude: 77.1 };
+    });
+    expect(requests).toBe(1);
+    expect(report.ready_to_import).toBe(0);
+    expect(report.safely_geocoded).toBe(0);
+    expect(report.geocoding_diagnostics.map((entry) => [entry.record_id, entry.rejection_reason]))
+      .toEqual([['TEST01', 'generic_result_type'], ['TEST02', 'generic_result_type']]);
+  });
+
+  it('shortens only ATAL054 display title while preserving its complete address', async () => {
+    const fullAddress = 'Atal Canteen, Sadh Nagar, Palam, Near Community Centre and Delhi Metro Link Road, New Delhi 110045';
+    const report = await dryRows([{ ...baseRow, 'Record ID': 'ATAL054',
+      'Meal / bhandara name': 'Atal Canteen - Sadh Nagar, Palam, Near Community Centre and Delhi Metro Link Road, New Delhi 110045, Government Community Meal Programme',
+      'Location / address': fullAddress, Area: 'Sadh Nagar' }]);
+    expect(report.ready_to_import).toBe(1);
+    expect(report.ready_to_import_rows[0]).toMatchObject({ title: 'Atal Canteen - Sadh Nagar, Palam', address: fullAddress });
+  });
+
   it('preserves separate Atal lunch and dinner windows instead of collapsing them', () => {
     const parsed = parseServingWindow('11:00-14:00 and 18:30-21:30');
     expect(parsed.multipleWindows).toBe(true);
@@ -187,11 +287,11 @@ describe('dataset import audit utilities', () => {
   it('accepts precise non-Atal dual and single windows', async () => {
     const dual = await dryRows([{ ...baseRow, 'Record ID': 'LANGAR1', 'Meal / bhandara name': 'Gurdwara Test Langar', 'Location / address': 'Gurdwara Test, Central Delhi' }]);
     expect(dual.ready_to_import_rows[0]).toMatchObject({ category: 'langar', serving_start_time_2: '18:30' });
-    const single = await dryRows([{ ...baseRow, 'Record ID': 'BHAN1', 'Meal / bhandara name': 'Temple Bhandara', 'Meal serving window (IST)': '12:00-15:00' }]);
+    const single = await dryRows([{ ...baseRow, 'Record ID': 'BHAN1', 'Meal / bhandara name': 'Test Venue Temple Bhandara', 'Location / address': 'Test Venue Temple, Central Delhi', 'Meal serving window (IST)': '12:00-15:00' }]);
     expect(single.ready_to_import_rows[0]).toMatchObject({ category: 'bhandara', serving_start_time: '12:00', serving_end_time: '15:00', serving_start_time_2: null });
   });
   it('requires source-backed one-time event timestamps instead of fabricating dates', async () => {
-    const base = { ...baseRow, 'Meal / bhandara name': 'Temple Bhandara', Recurrence: 'One-time', 'Meal serving window (IST)': '12:00-15:00' };
+    const base = { ...baseRow, 'Meal / bhandara name': 'Test Venue Temple Bhandara', 'Location / address': 'Test Venue Temple, Central Delhi', Recurrence: 'One-time', 'Meal serving window (IST)': '12:00-15:00' };
     const missingDate = await dryRows([base]);
     expect(missingDate.ready_to_import).toBe(0);
     expect(missingDate.manual_review_reason_breakdown.missing_one_time_event_datetime).toBe(1);

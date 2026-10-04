@@ -12,10 +12,17 @@ export type NormalizedGeocodeResult = {
   formattedAddress?: string;
   addressLine?: string;
   city?: string;
+  locality?: string;
   district?: string;
   state?: string;
   postcode?: string;
   country?: string;
+  countryCode?: string;
+  resultType?: string;
+  matchType?: string;
+  confidenceCityLevel?: number;
+  confidenceStreetLevel?: number;
+  confidenceBuildingLevel?: number;
   provider: string;
   providerId?: string;
   confidence?: number;
@@ -57,12 +64,13 @@ function createBaseResult(label: string, latitude: number, longitude: number, pr
 
 function readGeoapifyDetails(feature: Record<string, unknown>, fallbackLabel: string, provider: string): NormalizedGeocodeResult | null {
   const properties = (feature.properties ?? {}) as Record<string, unknown>;
+  const rank = properties.rank && typeof properties.rank === "object" ? properties.rank as Record<string, unknown> : {};
   const geometry = (feature.geometry ?? {}) as Record<string, unknown>;
   const coords = Array.isArray(geometry.coordinates) ? geometry.coordinates : [];
   const longitude = normalizeCoordinate(coords[0]);
   const latitude = normalizeCoordinate(coords[1]);
-  const formattedAddress = typeof properties.formatted === "string" ? properties.formatted : fallbackLabel;
-  const label = typeof properties.name === "string" ? properties.name : fallbackLabel;
+  const formattedAddress = typeof properties.formatted === "string" ? properties.formatted : undefined;
+  const label = typeof properties.name === "string" ? properties.name : formattedAddress ?? fallbackLabel;
   const result = createBaseResult(
     label,
     latitude ?? Number(properties.lat),
@@ -72,18 +80,25 @@ function readGeoapifyDetails(feature: Record<string, unknown>, fallbackLabel: st
       formattedAddress,
       addressLine: typeof properties.address_line1 === "string" ? properties.address_line1 : undefined,
       city: typeof properties.city === "string" ? properties.city : (typeof properties.locality === "string" ? properties.locality : undefined),
+      locality: typeof properties.locality === "string" ? properties.locality : undefined,
       district: typeof properties.county === "string" ? properties.county : undefined,
       state: typeof properties.state === "string" ? properties.state : undefined,
       postcode: typeof properties.postcode === "string" ? properties.postcode : undefined,
       country: typeof properties.country === "string" ? properties.country : undefined,
+      countryCode: typeof properties.country_code === "string" ? properties.country_code : undefined,
+      resultType: typeof properties.result_type === "string" ? properties.result_type : undefined,
+      matchType: typeof rank.match_type === "string" ? rank.match_type : undefined,
+      confidenceCityLevel: typeof rank.confidence_city_level === "number" ? rank.confidence_city_level : undefined,
+      confidenceStreetLevel: typeof rank.confidence_street_level === "number" ? rank.confidence_street_level : undefined,
+      confidenceBuildingLevel: typeof rank.confidence_building_level === "number" ? rank.confidence_building_level : undefined,
       providerId: typeof feature.place_id === "string" ? feature.place_id : (typeof properties.place_id === "string" ? properties.place_id : undefined),
-      confidence: typeof properties.rank === "object" && properties.rank !== null && "confidence" in properties.rank ? Number((properties.rank as Record<string, unknown>).confidence) : undefined,
+      confidence: typeof rank.confidence === "number" ? rank.confidence : undefined,
     },
   );
   return result;
 }
 
-export function createGeocodingProvider(env: Record<string, string | undefined> = process.env): GeocodingProvider | null {
+export function createGeocodingProvider(env: Record<string, string | undefined> = process.env, options: { geoapifyFilter?: string } = {}): GeocodingProvider | null {
   const providerName = env.GEOCODING_PROVIDER?.trim().toLowerCase();
   const mapboxKey = env.MAPBOX_GEOCODING_API_KEY;
   const geoapifyKey = env.GEOAPIFY_API_KEY;
@@ -100,11 +115,14 @@ export function createGeocodingProvider(env: Record<string, string | undefined> 
         url.searchParams.set("apiKey", geoapifyKey);
         url.searchParams.set("limit", "5");
         url.searchParams.set("lang", "en");
+        if (options.geoapifyFilter) url.searchParams.set("filter", options.geoapifyFilter);
 
         const response = await fetch(url, { signal });
         if (!response.ok) {
           if (response.status === 401 || response.status === 403) throw new Error("Geocoding provider rejected the request.");
-          throw new Error("Geocoding provider request failed.");
+          const error = new Error("Geocoding provider request failed.") as Error & { transient?: boolean };
+          error.transient = response.status === 429 || response.status >= 500;
+          throw error;
         }
 
         const json = (await response.json()) as { features?: Array<Record<string, unknown>> };

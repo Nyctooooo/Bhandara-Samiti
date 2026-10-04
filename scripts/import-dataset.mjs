@@ -7,6 +7,7 @@ import XLSX from "xlsx";
 import { createGeocodingProvider } from "../src/lib/geocoding.ts";
 import {
   buildGeocodingQuery,
+  assessFixedVenueGeocode,
   choosePrimarySheet,
   classifyLocation,
   isApprovedAtalServingWindow,
@@ -218,12 +219,27 @@ function guessServingWindow(raw) {
 }
 
 function makeGeocoder() {
-  const provider = createGeocodingProvider(process.env);
+  // Geoapify supports intersecting country and rectangle filters; bias alone is insufficient.
+  const provider = createGeocodingProvider(process.env, { geoapifyFilter: "rect:76.80,28.35,77.45,28.90|countrycode:in" });
   if (!provider) return null;
-  return async (address) => {
-    const matches = await provider.search(address, AbortSignal.timeout(8000));
-    return matches[0] ?? null;
-  };
+  return (address) => searchGeocodeWithRetry(provider, address);
+}
+
+export async function searchGeocodeWithRetry(provider, address, { maxAttempts = 3, timeoutMs = 8000, delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms)) } = {}) {
+  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+    try {
+      return { matches: await provider.search(address, AbortSignal.timeout(timeoutMs)), attempts: attempt };
+    } catch (error) {
+      const transient = error?.name === "TimeoutError" || error?.name === "AbortError" || error?.transient === true;
+      if (!transient || attempt === maxAttempts) {
+        const safe = new Error(transient ? "Geocoding request timed out or remained unavailable after bounded retries." : "Geocoding request failed.");
+        safe.name = error?.name === "TimeoutError" || error?.name === "AbortError" ? "TimeoutError" : "GeocodingError";
+        safe.attempts = attempt;
+        throw safe;
+      }
+      await delay(250 * attempt);
+    }
+  }
 }
 
 async function loadExistingRecords() {
@@ -339,6 +355,8 @@ function makeReport(workbookName, primarySheetName, rows, workbook) {
     safely_geocoded: 0,
     geocoding_failed: 0,
     geocoding_manual_review: 0,
+    geocoding_timeout_failures: 0,
+    geocoding_diagnostics: [],
     schedule_valid: 0,
     schedule_ambiguous: 0,
     schedule_issues: 0,
@@ -485,7 +503,7 @@ export async function main(argv = process.argv.slice(2), options = {}) {
     );
 
     const rowNumber = index + 2;
-    const title = titleCase(row["meal_bhandara_name"] || row.name || row.bhandara_name || row.title || row["meal_name"] || row["meal / bhandara name"] || row["record_id"]);
+    let title = titleCase(row["meal_bhandara_name"] || row.name || row.bhandara_name || row.title || row["meal_name"] || row["meal / bhandara name"] || row["record_id"]);
     const organizer = normalizeText(row.organiser || row.organizer || row["organiser"] || row["organizer"] || row["organizer_name"] || row["source_organizer"]);
     const address = normalizeText(row.address || row["location_address"] || row["full_address"] || row["location / address"] || row.venue_address);
     const locality = titleCase(row.area || row.locality || row.neighborhood || row["area_"] || row["area / constituency"]);
@@ -502,6 +520,7 @@ export async function main(argv = process.argv.slice(2), options = {}) {
     const limitations = normalizeText(row.unverified_fields_limitations);
     const webCheckedOn = normalizeText(row.web_checked_on);
     const recordId = normalizeText(row["record_id"] || row.id || row["record id"] || row["meal_id"]).trim();
+    if (recordId === "ATAL054") title = "Atal Canteen - Sadh Nagar, Palam";
     const venue = extractVenueName({ title, venue: row.venue || row.venue_name || row.source_venue, address });
     const category = inferCategory({ title, organizer });
     report.category_counts[category] = Number(report.category_counts[category] ?? 0) + 1;
@@ -579,37 +598,56 @@ export async function main(argv = process.argv.slice(2), options = {}) {
         try {
           if (!geocode) throw new Error("Geocoding provider is not configured.");
           console.error(`[import] Geocoding ${index + 1}/${rows.length}...`);
-          cached = { result: await geocode(geocodeQuery), error: null };
-          console.error(`[import] Geocode ${index + 1}/${rows.length}: ${hasSafeCoordinates(cached.result) ? "succeeded" : "no safe match"}.`);
+          const response = await geocode(geocodeQuery);
+          cached = { matches: Array.isArray(response) ? response : Array.isArray(response?.matches) ? response.matches : response ? [response] : [],
+            attempts: response?.attempts ?? 1, error: null };
+          console.error(`[import] Geocode ${index + 1}/${rows.length}: ${cached.matches.some(hasSafeCoordinates) ? "returned candidates" : "no match"}.`);
         } catch (error) {
           console.error(`[import] Geocode ${index + 1}/${rows.length}: ${error?.name === "TimeoutError" || error?.name === "AbortError" ? "timed out" : "failed"}.`);
-          cached = { result: null, error: sanitizeErrorForLog(error?.message ?? String(error ?? "Geocoding request failed.")) };
+          cached = { matches: [], attempts: error?.attempts ?? 1, timeout: error?.name === "TimeoutError" || error?.name === "AbortError",
+            error: sanitizeErrorForLog(error?.message ?? "Geocoding request failed.") };
         }
         geocodeCache.set(geocodeKey, cached);
       }
-      geocodeResult = cached.result;
+      const assessments = cached.matches.map((match) => ({ match, reason: assessFixedVenueGeocode(match, { venue, address, locality }) }));
+      for (const { match, reason } of assessments) {
+        report.geocoding_diagnostics.push({ record_id: recordId, query: geocodeQuery,
+          returned_formatted_address: match.formattedAddress ?? null, result_type: match.resultType ?? null,
+          confidence: match.confidence ?? null, confidence_city_level: match.confidenceCityLevel ?? null,
+          confidence_street_level: match.confidenceStreetLevel ?? null, confidence_building_level: match.confidenceBuildingLevel ?? null,
+          match_type: match.matchType ?? null, returned_locality: match.locality ?? null,
+          returned_city: match.city ?? null, returned_district: match.district ?? null,
+          returned_state: match.state ?? null, returned_country: match.country ?? null, country_code: match.countryCode ?? null,
+          latitude: match.latitude ?? null, longitude: match.longitude ?? null,
+          accepted: reason === "accepted", rejection_reason: reason === "accepted" ? null : reason,
+          attempt_count: cached.attempts });
+      }
+      geocodeResult = assessments.find(({ reason }) => reason === "accepted")?.match ?? null;
+      if (!assessments.length) report.geocoding_diagnostics.push({ record_id: recordId, query: geocodeQuery,
+        returned_formatted_address: null, result_type: null, confidence: null, match_type: null,
+        returned_locality: null, returned_city: null, returned_state: null, returned_country: null,
+        latitude: null, longitude: null, accepted: false,
+        rejection_reason: cached.error ? "geocoding_error" : "no_match", attempt_count: cached.attempts });
       if (cached.error) {
         report.geocoding_failed += 1;
         report.geocoding_manual_review += 1;
+        if (cached.timeout) report.geocoding_timeout_failures += 1;
         reasonCodes.push("geocoding_error");
         reasons.push(cached.error);
-      } else if (hasSafeCoordinates(geocodeResult)) {
-        report.geocoding_succeeded += 1;
       } else {
-        geocodeResult = null;
-        report.geocoding_failed += 1;
-        report.geocoding_manual_review += 1;
-        reasonCodes.push("excluded_bad_geocode");
-        reasons.push("Geoapify did not resolve a safe coordinate for a fixed Delhi address.");
+        if (cached.matches.some(hasSafeCoordinates)) report.geocoding_succeeded += 1;
+        else report.geocoding_failed += 1;
+        if (geocodeResult) report.safely_geocoded += 1;
+        else {
+          report.geocoding_manual_review += 1;
+          const outside = assessments.some(({ reason }) => reason === "outside_delhi");
+          reasonCodes.push(outside ? "geocode_outside_delhi" : "excluded_bad_geocode");
+          reasons.push(outside ? "Geoapify did not confirm a Delhi, India venue." : "Geoapify did not confirm the exact venue or address; a generic map pin is unsafe.");
+        }
       }
     }
 
     const hasSafeFixedCoordinate = location.category === "GEOCODABLE_FIXED" && hasSafeCoordinates(geocodeResult);
-    if (hasSafeFixedCoordinate && ((geocodeResult.country && !/\bindia\b/i.test(geocodeResult.country))
-      || (geocodeResult.state && !/\bdelhi\b/i.test(geocodeResult.state)))) {
-      reasonCodes.push("geocode_outside_delhi");
-      reasons.push("Accepted coordinates do not confirm a Delhi, India location.");
-    }
     if (state && !/\bdelhi\b/i.test(state)) {
       reasonCodes.push("outside_delhi_dataset");
       reasons.push("source state does not match this Delhi workbook");
@@ -617,7 +655,8 @@ export async function main(argv = process.argv.slice(2), options = {}) {
     if (!hasSafeFixedCoordinate && location.category === "MOBILE_OR_CHANGING") {
       report.excluded_mobile_location += 1;
     }
-    if (!hasSafeFixedCoordinate && location.category !== "MOBILE_OR_CHANGING" && !reasonCodes.includes("geocoding_error")) {
+    if (!hasSafeFixedCoordinate && location.category !== "MOBILE_OR_CHANGING" &&
+        !reasonCodes.includes("geocoding_error") && !reasonCodes.includes("geocode_outside_delhi")) {
       report.excluded_bad_geocode += 1;
     }
 

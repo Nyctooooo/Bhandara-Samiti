@@ -408,6 +408,7 @@ async function ListingReview({ item, moderation }: { item: PrivateListing; moder
           <h3>Moderation decision</h3>
           {["pending", "approved"].includes(item.status) ? (
             <ApiForm
+              key={`${item.id}:${item.status}:${item.version}`}
               action="moderate"
               extra={{ id: item.id, version: item.version }}
               confirmation={`I reviewed the location, time, contributor and photos. Apply this decision to “${item.title}”.`}
@@ -415,6 +416,7 @@ async function ListingReview({ item, moderation }: { item: PrivateListing; moder
                 {
                   name: "decision",
                   label: "Decision",
+                  value: item.status === "approved" ? "" : undefined,
                   options:
                     item.status === "pending"
                       ? [
@@ -423,6 +425,7 @@ async function ListingReview({ item, moderation }: { item: PrivateListing; moder
                           ["rejected", "Reject"],
                         ]
                       : [
+                          ["", "Choose an action…"],
                           ["archived", "Archive"],
                           ["cancelled", "Cancel event"],
                         ],

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getListing } from "@/lib/server/data";
 import { publicClient } from "@/lib/server/supabase";
-import { ListingDetails } from "@/components/listing-details";
+import { ListingDetails, publicListingDescription } from "@/components/listing-details";
 import { PageTitle, Unavailable } from "@/components/shell";
 import { TrackDestination } from "@/components/destination-map";
 import { ShareButton } from "@/components/tools";
@@ -14,14 +14,15 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const { item } = await getListing(slug);
+  const description = item ? publicListingDescription(item.description).slice(0, 160) : "";
   return item
     ? {
         title: item.title,
-        description: item.description.slice(0, 160),
+        description,
         alternates: { canonical: `/bhandaras/${slug}` },
         openGraph: {
           title: item.title,
-          description: item.description.slice(0, 160),
+          description,
           url: `/bhandaras/${slug}`,
         },
       }
@@ -57,7 +58,7 @@ export default async function Detail({
       />
       <div className="workspace-grid">
         <div className="form-panel">
-          <ListingDetails item={item} />
+          <ListingDetails item={item} description={publicListingDescription(item.description)} />
         </div>
         <aside className="aside-card">
           <Image src="/art/campus-pin.png" width={240} height={240} alt="" />

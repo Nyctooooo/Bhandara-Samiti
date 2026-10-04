@@ -102,6 +102,7 @@ beforeAll(async () => {
   await db.exec(readFileSync("supabase/migrations/202610020018_atal_second_serving_window.sql", "utf8"));
   await db.exec(readFileSync("supabase/migrations/20261002103905_extend_save_bhandara_second_window.sql", "utf8"));
   await db.exec(readFileSync("supabase/migrations/202610030001_nullable_recurring_listing_details.sql", "utf8"));
+  await db.exec(readFileSync("supabase/migrations/202610040001_public_listing_description_boundary.sql", "utf8"));
   await db.query("update private.admins set owner_workspace_activity_at=now() where user_id=$1", [ADMIN]);
   for (const user of [A, B, PENDING]) {
     await as(
@@ -130,6 +131,45 @@ afterAll(async () => {
   await db?.close();
 });
 describe("Database grants, RLS and atomic workflow", () => {
+  it("projects imported audit text out of the anonymous view and search while staff keeps the raw description", async () => {
+    const description = [
+      "Workbook record: REL01",
+      "Serving: 12:00–15:00",
+      "Recurrence: Sunday and Wednesday",
+      "Price (INR): 0",
+      "Evidence type: Official page",
+      "Evidence date/freshness: 2026-10-01",
+      "Unverified fields/limitations: Vendor not confirmed",
+      "Source locator: Programme page 2",
+      "Web checked on: 2026-10-01",
+      "Source URLs: https://example.test/private-source",
+    ].join("\n");
+    const id = await draft(A, { ...listingInput, title: "Privacy boundary meal", description });
+    await as("service_role", null, "update public.bhandaras set status='approved' where id=$1", [id]);
+    const [publicRow] = await as<{ description: string }>("anon", null,
+      "select * from public.public_bhandaras where id=$1", [id]);
+    const [searchRow] = await as<{ description: string }>("anon", null,
+      "select * from public.search_bhandaras(query=>'privacy boundary') where id=$1", [id]);
+    const intended = "Serving: 12:00–15:00\nRecurrence: Sunday and Wednesday\nPrice (INR): 0";
+    expect(publicRow.description).toBe(intended);
+    expect(searchRow.description).toBe(intended);
+    for (const label of ["Workbook record:", "Evidence type:", "Evidence date/freshness:",
+      "Unverified fields/limitations:", "Source locator:", "Web checked on:", "Source URLs:"]) {
+      expect(JSON.stringify(publicRow)).not.toContain(label);
+      expect(JSON.stringify(searchRow)).not.toContain(label);
+    }
+    expect(JSON.stringify(publicRow)).not.toContain("https://example.test/private-source");
+    await expect(as("anon", null, "select description from public.bhandaras where id=$1", [id])).rejects.toThrow();
+    await expect(as("anon", null, "select private.public_listing_description($1)", [description])).rejects.toThrow();
+    const [staffRow] = await as<{ description: string }>("authenticated", ADMIN,
+      "select description from public.bhandaras where id=$1", [id], "aal2");
+    expect(staffRow.description).toBe(description);
+    const normalId = await draft(A, { ...listingInput, title: "Normal public description meal" });
+    await as("service_role", null, "update public.bhandaras set status='approved' where id=$1", [normalId]);
+    const [normal] = await as<{ description: string }>("anon", null,
+      "select description from public.public_bhandaras where id=$1", [normalId]);
+    expect(normal.description).toBe(listingInput.description);
+  });
   it("accepts one-character required text and rejects blank text after migration 014", async () => {
     const short = { ...listingInput, title: "A", description: "A", organizer: "A", venue: "A", address: "A", locality: "A", city: "A", state: "A", food: "A", access_info: "A" };
     const id = await draft(A, short);

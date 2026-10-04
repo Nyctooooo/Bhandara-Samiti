@@ -14,7 +14,7 @@ import {
   contactSchema,
   reportSchema,
 } from "../src/lib/domain";
-import { ListingDetails } from "../src/components/listing-details";
+import { ListingDetails, publicListingDescription } from "../src/components/listing-details";
 import { createGeocodingProvider } from "../src/lib/server/verification-providers";
 import { pushSchema } from "../src/lib/push";
 import { listing, listingInput } from "./fixtures";
@@ -192,6 +192,32 @@ describe("Geoapify provider", () => {
   });
 });
 describe("Serving truth and IST", () => {
+  it("shows only visitor details from imported descriptions on public listings", () => {
+    const description = [
+      "Workbook record: REL01",
+      "Serving: 12:00–15:00",
+      "Recurrence: Sunday and Wednesday",
+      "Price (INR): 0",
+      "Evidence type: Official page",
+      "Evidence date/freshness: 2026-10-01",
+      "Unverified fields/limitations: Vendor not confirmed",
+      "Source locator: Programme page 2",
+      "Web checked on: 2026-10-01",
+      "Source URLs: https://example.test/private-source",
+    ].join("\n");
+    const publicDescription = publicListingDescription(description);
+    expect(publicDescription).toBe("Serving: 12:00–15:00\nRecurrence: Sunday and Wednesday\nPrice (INR): 0");
+    const publicHtml = renderToStaticMarkup(createElement(ListingDetails, { item: { ...listing, description }, description: publicDescription }));
+    expect(publicHtml).toContain("Serving: 12:00–15:00");
+    expect(publicHtml).toContain("Price (INR): 0");
+    for (const privateText of ["REL01", "Evidence type", "Evidence date", "Unverified fields", "Source locator", "Web checked on", "Source URLs", "https://example.test/private-source"]) {
+      expect(publicHtml).not.toContain(privateText);
+    }
+    const staffHtml = renderToStaticMarkup(createElement(ListingDetails, { item: { ...listing, description } }));
+    expect(staffHtml).toContain("Workbook record: REL01");
+    expect(staffHtml).toContain("Source URLs: https://example.test/private-source");
+    expect(publicListingDescription("A regular community meal.")).toBe("A regular community meal.");
+  });
   it("renders missing public facts without implying live or closed service", () => {
     const unknown = { ...listing, recurring: true, starts_at: null, ends_at: null,
       postal_code: null, weekdays: [], serving_start_time: null, serving_end_time: null };

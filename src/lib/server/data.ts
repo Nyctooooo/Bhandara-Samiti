@@ -1,6 +1,11 @@
 import "server-only";
 import { publicClient } from "./supabase";
 import { type Filters, type Listing } from "../domain";
+import { publicListingDescription } from "../public-description";
+
+function publicListing(row: Listing): Listing {
+  return { ...row, description: publicListingDescription(row.description) };
+}
 export async function getListings(
   f: Filters,
 ): Promise<{ items: Listing[]; hasMore: boolean; unavailable: boolean }> {
@@ -18,7 +23,7 @@ export async function getListings(
       page_number: f.page,
     });
     if (error) throw error;
-    const rows = (data ?? []) as Listing[];
+    const rows = ((data ?? []) as Listing[]).map(publicListing);
     return {
       items: rows.slice(0, 12),
       hasMore: rows.length > 12,
@@ -38,7 +43,7 @@ export async function getListing(slug: string) {
       .eq("slug", slug)
       .maybeSingle();
     if (error) throw error;
-    return { item: data as Listing | null, unavailable: false };
+    return { item: data ? publicListing(data as Listing) : null, unavailable: false };
   } catch {
     return { item: null, unavailable: true };
   }

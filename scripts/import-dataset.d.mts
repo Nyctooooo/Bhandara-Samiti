@@ -11,6 +11,8 @@ export type ImportRow = {
 export type ImportReport = {
   dry_run: boolean;
   actual_imported: number;
+  geocoding_timeout_failures: number;
+  geocoding_diagnostics: Array<{ record_id: string; query: string; accepted: boolean; rejection_reason: string | null; attempt_count: number; [field: string]: unknown }>;
   imported_ids: Record<string, string>;
   ready_to_import: number;
   ready_to_import_rows: ImportRow[];
@@ -35,3 +37,8 @@ export function main(
 ): Promise<ImportReport>;
 export function parseWeekdays(raw: unknown): number[];
 export function requireApplyDatabaseUrl(cwd: string): string;
+export function searchGeocodeWithRetry(
+  provider: { search(address: string, signal?: AbortSignal): Promise<unknown[]> },
+  address: string,
+  options?: { maxAttempts?: number; timeoutMs?: number; delay?: (ms: number) => Promise<void> },
+): Promise<{ matches: unknown[]; attempts: number }>;

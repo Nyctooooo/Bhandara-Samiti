@@ -40,6 +40,55 @@ export function buildGeocodingQuery(address?: string, locality?: string, city?: 
   return /delhi|new delhi|nct|india/i.test(query) ? query : `${query}, Delhi, India`;
 }
 
+type FixedVenueMatch = {
+  label?: string; formattedAddress?: string; addressLine?: string;
+  latitude?: number; longitude?: number; locality?: string; city?: string; district?: string;
+  state?: string; country?: string; countryCode?: string; resultType?: string;
+  confidence?: number; confidenceCityLevel?: number; confidenceStreetLevel?: number;
+  confidenceBuildingLevel?: number; matchType?: string;
+};
+
+const matchWords = (value: string) => value.toLowerCase().replace(/gurudwara|gurudvara/g, "gurdwara")
+  .replace(/[^a-z0-9]+/g, " ").trim().split(/\s+/).filter(Boolean);
+
+export function assessFixedVenueGeocode(result: FixedVenueMatch | null, source: { venue: string; address: string; locality: string }) {
+  if (!result || !Number.isFinite(result.latitude) || !Number.isFinite(result.longitude)) return "invalid_coordinates";
+  const lat = result.latitude as number, lon = result.longitude as number;
+  if (lat < 28.35 || lat > 28.90 || lon < 76.80 || lon > 77.45 ||
+      (result.countryCode && result.countryCode.toLowerCase() !== "in") ||
+      (result.state && !/\bdelhi\b/i.test(result.state))) return "outside_delhi";
+  if (result.countryCode?.toLowerCase() !== "in" ||
+      !/\bdelhi\b/i.test(result.state ?? result.city ?? "")) return "missing_region_metadata";
+  if (!result.formattedAddress || !result.resultType || !result.matchType || !Number.isFinite(result.confidence)) return "missing_quality_metadata";
+  if (!["amenity", "building"].includes(result.resultType.toLowerCase())) return "generic_result_type";
+  if (!["full_match", "match_by_building", "inner_part"].includes(result.matchType.toLowerCase())) return "generic_match_type";
+  if ((result.confidence as number) < 0.8 ||
+      (result.confidenceCityLevel !== undefined && result.confidenceCityLevel < 0.8) ||
+      (result.confidenceBuildingLevel !== undefined && result.confidenceBuildingLevel < 0.7) ||
+      (result.resultType === "building" && result.confidenceStreetLevel !== undefined && result.confidenceStreetLevel < 0.7)) return "low_confidence";
+
+  const venueWords = matchWords(source.venue).filter((word) => !["langar", "bhandara", "sahib", "the", "and", "near", "new", "delhi"].includes(word));
+  const resultNameWords = new Set(matchWords(result.label ?? ""));
+  const namedVenue = venueWords.length >= 2 && venueWords.every((word) => resultNameWords.has(word));
+  // A six-digit PIN is not a building number. Only a short site/street number can prove address precision.
+  const sourceNumber = source.address.match(/\b[0-9]{1,4}(?:[/-][0-9]{1,4})?\b/)?.[0];
+  const returnedAddress = matchWords([result.addressLine, result.formattedAddress].filter(Boolean).join(" "));
+  const streetWords = matchWords(sourceNumber ? source.address.slice(source.address.indexOf(sourceNumber) + sourceNumber.length, source.address.indexOf(sourceNumber) + sourceNumber.length + 80) : "")
+    .filter((word) => word.length > 3 &&
+    !["delhi", "india", "near", "road", "street", "marg", "west", "east", "north", "south"].includes(word));
+  const exactBuildingAddress = result.resultType === "building" && Boolean(sourceNumber) &&
+    new RegExp(`\\b${sourceNumber?.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(result.formattedAddress) &&
+    streetWords.filter((word) => returnedAddress.includes(word)).length >= 2;
+  if (!namedVenue && !exactBuildingAddress) return "venue_address_mismatch";
+  const localityWords = matchWords(source.locality).filter((word) => word.length > 3 &&
+    !["delhi", "central", "north", "south", "east", "west", "district"].includes(word));
+  const returnedPlaceWords = new Set(matchWords([result.formattedAddress, result.locality, result.city, result.district].filter(Boolean).join(" ")));
+  if (localityWords.length && !localityWords.some((word) => returnedPlaceWords.has(word)) && !exactBuildingAddress) {
+    return "locality_mismatch";
+  }
+  return "accepted";
+}
+
 export function classifyLocation(input: { address?: string; locality?: string; city?: string; state?: string; title?: string }) {
   const address = normalizeText(input.address);
   const locality = normalizeText(input.locality);

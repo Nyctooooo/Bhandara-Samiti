@@ -1,6 +1,7 @@
 import { formatDate, formatServingWindows, formatTime, type Listing } from "@/lib/domain";
 import { Status } from "./finder";
-export function ListingDetails({ item }: { item: Listing }) {
+export { publicListingDescription } from "@/lib/public-description";
+export function ListingDetails({ item, description = item.description }: { item: Listing; description?: string }) {
   const where = `${item.venue}\n${item.address}\n${item.locality}, ${item.city}, ${item.state}${item.postal_code ? ` ${item.postal_code}` : ""}`;
   const when = item.recurring
     ? [
@@ -17,7 +18,7 @@ export function ListingDetails({ item }: { item: Listing }) {
     <div className="stack">
       <Status item={item} />
       <h2>{item.title}</h2>
-      <p className="whitespace-pre-line break-words">{item.description}</p>
+      <p className="whitespace-pre-line break-words">{description}</p>
       <hr className="rule" />
       <dl className="detail-info">
         {[
