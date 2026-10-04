@@ -3,63 +3,14 @@ import Link from "next/link";
 import {
   campuses,
   type Filters,
-  type Listing,
-  servingStatus,
-  formatDate,
-  formatTime,
-  formatServingWindows,
-  distanceKm,
 } from "@/lib/domain";
 import { getListings } from "@/lib/server/data";
-export function Status({ item }: { item: Listing }) {
-  const s = servingStatus(item);
+import { DiscoveryResults } from "./discovery-results";
+import { TemporalRefresh } from "./temporal-refresh";
+import { UseLocationButton } from "./visitor-location";
+export function FilterForm({ filters, action = "/bhandaras" }: { filters: Filters; action?: string }) {
   return (
-    <span
-      className={`status ${s === "Serving now" ? "live" : s === "Starting soon" ? "soon" : s === "Ended" ? "ended" : ""}`}
-    >
-      {s === "Serving now" ? "● " : ""}
-      {s}
-    </span>
-  );
-}
-export function ListingCard({
-  item,
-  filters,
-}: {
-  item: Listing;
-  filters?: Filters;
-}) {
-  return (
-    <article className="card">
-      <Status item={item} />
-      <h3>{item.title}</h3>
-      <p className="muted">
-        {item.locality}
-        {filters?.lat != null && filters.lng != null
-          ? ` · ${distanceKm(filters.lat, filters.lng, item.latitude, item.longitude).toFixed(1)} km`
-          : ""}
-      </p>
-      <strong>
-        {item.recurring ? "Regular service" : formatDate(item.starts_at)} /{" "}
-        {item.recurring ? formatServingWindows(item) : `${formatTime(item.starts_at)}–${formatTime(item.ends_at)}`}
-      </strong>
-      <p>Check access details before visiting</p>
-      <p className="confirmation">
-        {item.confirmed_at
-          ? `LAST CONFIRMED ${formatDate(item.confirmed_at)} · ${formatTime(item.confirmed_at)}`
-          : item.recurring && (!item.serving_start_time || !item.serving_end_time || item.weekdays.length === 0)
-            ? "SCHEDULE DETAILS UNVERIFIED · LIVE SERVING NOT CONFIRMED"
-            : "SCHEDULE LISTED · LIVE SERVING NOT CONFIRMED"}
-      </p>
-      <Link href={`/bhandaras/${item.slug}#track`} className="btn full">
-        Track Bhandara →
-      </Link>
-    </article>
-  );
-}
-export function FilterForm({ filters }: { filters: Filters }) {
-  return (
-    <form action="/bhandaras" className="filters" role="search">
+    <form action={action} className="filters" role="search">
       {filters.regular && <input type="hidden" name="regular" value="true" />}
       <label className="field search-field">
         Search
@@ -93,7 +44,7 @@ export function FilterForm({ filters }: { filters: Filters }) {
           defaultValue={filters.when}
         >
           {[
-            ["all", "All nearby"],
+            ["all", "All meals"],
             ["now", "Serving now"],
             ["soon", "Starting soon"],
             ["today", "Today"],
@@ -118,21 +69,6 @@ export function FilterForm({ filters }: { filters: Filters }) {
         Date
         <input type="date" name="date" defaultValue={filters.date} />
       </label>
-      {filters.lat != null && filters.lng != null && (
-        <>
-          <input type="hidden" name="lat" value={filters.lat} />
-          <input type="hidden" name="lng" value={filters.lng} />
-          <label className="field">
-            Within
-            <select name="radius" defaultValue={filters.radius}>
-              <option value="3">3 km</option>
-              <option value="5">5 km</option>
-              <option value="10">10 km</option>
-              <option value="25">25 km</option>
-            </select>
-          </label>
-        </>
-      )}
       <button className="btn">Find food →</button>
     </form>
   );
@@ -140,12 +76,15 @@ export function FilterForm({ filters }: { filters: Filters }) {
 export function filterURL(
   f: Filters,
   overrides: Record<string, string | number> = {},
+  pathname = "/bhandaras",
 ) {
   const params = new URLSearchParams();
-  Object.entries({ ...f, ...overrides }).forEach(([k, v]) => {
-    if (v !== undefined && v !== "") params.set(k, String(v));
-  });
-  return `/bhandaras?${params}`;
+  const values = { ...f, ...overrides };
+  for (const key of ["q", "campus", "when", "category", "regular", "date"] as const) {
+    const value = values[key];
+    if (value !== undefined && value !== "" && value !== "all") params.set(key, String(value));
+  }
+  return `${pathname}${params.size ? `?${params}` : ""}`;
 }
 export async function Finder({
   filters,
@@ -157,6 +96,7 @@ export async function Finder({
   const result = await getListings(filters);
   return (
     <section id="find-food" className="section stack">
+      {(filters.when === "now" || filters.when === "soon") && <TemporalRefresh />}
       <hr className="rule" />
       <div className="finder-top">
         <h2>
@@ -165,17 +105,16 @@ export async function Finder({
           SERVING?
         </h2>
         <div className="stack-sm">
-          <span className="eyebrow">YOUR STARTING POINT</span>
+          <span className="eyebrow">DISCOVER / DELHI</span>
           <strong>
             {filters.campus
               ? campuses[filters.campus]
-              : filters.lat
-                ? "Your shared location"
-                : "Choose a campus / area"}
+              : "All Delhi"}
           </strong>
           <p className="muted">
-            Check the latest confirmation before heading out.
+            Location sorts meals nearest first when you choose to share it.
           </p>
+          <UseLocationButton />
         </div>
       </div>
       <FilterForm filters={filters} />
@@ -183,11 +122,11 @@ export async function Finder({
         {[
           ["now", "Serving now"],
           ["soon", "Starting soon"],
-          ["all", "All nearby"],
+          ["all", "All meals"],
         ].map(([id, label]) => (
           <Link
             className={`btn ${filters.when === id ? "lime" : "outline"}`}
-            href={filterURL(filters, { when: id, page: 1 })}
+            href={filterURL(filters, { when: id })}
             key={id}
             aria-current={filters.when === id ? "page" : undefined}
           >
@@ -196,18 +135,12 @@ export async function Finder({
         ))}
         <Link
           className="btn outline"
-          href={filterURL(filters).replace("/bhandaras?", "/map?")}
+          href={filterURL(filters, {}, "/map")}
         >
           Map view →
         </Link>
       </div>
-      {result.items.length ? (
-        <div className="grid">
-          {(compact ? result.items.slice(0, 3) : result.items).map((item) => (
-            <ListingCard key={item.id} item={item} filters={filters} />
-          ))}
-        </div>
-      ) : (
+      {result.items.length ? <DiscoveryResults items={result.items} checkedAt={result.checkedAt} compact={compact} /> : (
         <div className="empty">
           <Image src="/art/campus-pin.png" alt="" width={140} height={140} />
           <div className="stack-sm">
@@ -219,10 +152,10 @@ export async function Finder({
             <p className="muted">
               {result.unavailable
                 ? "Nearby listings are temporarily unavailable. Please check back shortly."
-                : "Try another area or time. A regular schedule is not a live serving confirmation."}
+                : "No meals match these filters. Try All Delhi or another time."}
             </p>
             <Link
-              href={result.unavailable ? "/bhandaras" : "/bhandaras?when=all"}
+              href="/bhandaras"
               className="text-link"
             >
               {result.unavailable ? "Try again →" : "Clear filters →"}
@@ -230,35 +163,14 @@ export async function Finder({
           </div>
         </div>
       )}
-      {!compact && (filters.page > 1 || result.hasMore) && (
-        <nav className="row" aria-label="Results pages">
-          {filters.page > 1 && (
-            <Link
-              className="btn outline"
-              href={filterURL(filters, { page: filters.page - 1 })}
-            >
-              ← Previous
-            </Link>
-          )}
-          <span>Page {filters.page}</span>
-          {result.hasMore && (
-            <Link
-              className="btn outline"
-              href={filterURL(filters, { page: filters.page + 1 })}
-            >
-              Next →
-            </Link>
-          )}
-        </nav>
-      )}
       {compact && result.items.length > 3 && (
         <Link className="btn outline" href="/bhandaras">
-          See all nearby meals →
+          See all Delhi meals →
         </Link>
       )}
       <p className="muted text-sm">
-        Serving now means a confirmation within 30 minutes, during the listed
-        session. All times are Indian Standard Time.
+        Scheduled now means the listed IST serving window includes this time.
+        Confirmed now also has a recent serving confirmation. Distances use listed map pins, which may not mark an entrance. Check the details before travelling.
       </p>
     </section>
   );

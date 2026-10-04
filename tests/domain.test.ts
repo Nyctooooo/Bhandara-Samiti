@@ -241,18 +241,18 @@ describe("Serving truth and IST", () => {
   });
   const now = new Date("2030-09-13T08:00:00Z");
   it("schedule is not confirmation", () =>
-    expect(servingStatus(listing, now)).toBe("Scheduled today"));
+    expect(servingStatus(listing, now)).toBe("Scheduled now"));
   it("recent confirmation makes a scheduled session live", () =>
     expect(
       servingStatus({ ...listing, confirmed_at: "2030-09-13T07:45:00Z" }, now),
-    ).toBe("Serving now"));
+    ).toBe("Confirmed now"));
   it("stale and future confirmations are not live", () => {
     expect(
       servingStatus({ ...listing, confirmed_at: "2030-09-13T07:00:00Z" }, now),
-    ).toBe("Scheduled today");
+    ).toBe("Scheduled now");
     expect(
       servingStatus({ ...listing, confirmed_at: "2030-09-13T08:05:00Z" }, now),
-    ).toBe("Scheduled today");
+    ).toBe("Scheduled now");
   });
   it("ended overrides confirmation", () =>
     expect(
@@ -289,7 +289,7 @@ describe("Serving truth and IST", () => {
     ]);
     expect(
       servingStatus({ ...b, confirmed_at: "2030-09-13T18:55:00Z" }, t),
-    ).toBe("Serving now");
+    ).toBe("Confirmed now");
   });
   it("geographic distance is stable", () =>
     expect(distanceKm(28.6, 77.1, 28.6, 77.1)).toBe(0));

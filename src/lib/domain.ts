@@ -143,9 +143,6 @@ export const filterSchema = z.object({
   regular: z.enum(["true"]).optional(),
   date: z.iso.date().optional(),
   page: z.coerce.number().int().min(1).max(1000).default(1),
-  lat: z.coerce.number().min(-90).max(90).optional(),
-  lng: z.coerce.number().min(-180).max(180).optional(),
-  radius: z.coerce.number().min(1).max(50).default(3),
 });
 export type Filters = z.infer<typeof filterSchema>;
 export const TZ = "Asia/Kolkata";
@@ -162,35 +159,43 @@ export function sessionWindow(b: Listing, now = new Date()): [number, number] {
     return b.starts_at && b.ends_at
       ? [Date.parse(b.starts_at), Date.parse(b.ends_at)]
       : [Infinity, Infinity];
-  if (!b.serving_start_time || !b.serving_end_time) return [Infinity, Infinity];
+  if (!b.weekdays.length) return [Infinity, Infinity];
+  const windows = [
+    [b.serving_start_time, b.serving_end_time],
+    [b.serving_start_time_2, b.serving_end_time_2],
+  ].filter((pair): pair is [string, string] => Boolean(pair[0] && pair[1]));
+  if (!windows.length) return [Infinity, Infinity];
   const minutes = (s: string) => {
     const [hour, minute, second = 0] = s.split(":").map(Number);
     return hour * 60 + minute + second / 60;
   };
-  const startMinutes = minutes(b.serving_start_time);
-  let duration = minutes(b.serving_end_time) - startMinutes;
-  if (duration <= 0) duration += 1440;
+  let next: [number, number] = [Infinity, Infinity];
   for (let offset = -1; offset <= 7; offset++) {
     const day = istDay(new Date(now.getTime() + offset * 86400000));
     if ((b.recurrence_starts_on && day < b.recurrence_starts_on) ||
         (b.recurrence_ends_on && day > b.recurrence_ends_on) ||
         !b.weekdays.includes(new Date(`${day}T00:00:00Z`).getUTCDay()))
       continue;
-    const start = Date.parse(`${day}T${b.serving_start_time}+05:30`);
-    const end = start + duration * 60000;
-    if (end > now.getTime()) return [start, end];
+    for (const [startTime, endTime] of windows) {
+      let duration = minutes(endTime) - minutes(startTime);
+      if (duration <= 0) duration += 1440;
+      const start = Date.parse(`${day}T${startTime}+05:30`);
+      const end = start + duration * 60000;
+      if (end > now.getTime() && start < next[0]) next = [start, end];
+    }
   }
-  return [Infinity, Infinity];
+  return next;
 }
 export function servingStatus(b: Listing, now = new Date()) {
-  if (b.recurring && b.recurrence_ends_on && b.recurrence_ends_on < istDay(now))
-    return "Ended";
-  if (b.recurring && (!b.serving_start_time || !b.serving_end_time))
+  if (b.recurring && !((b.serving_start_time && b.serving_end_time) ||
+    (b.serving_start_time_2 && b.serving_end_time_2)))
     return "Serving time not verified";
   if (b.recurring && b.weekdays.length === 0)
     return "Recurring schedule — exact days not verified";
   const [start, end] = sessionWindow(b, now),
     t = now.getTime();
+  if (b.recurring && b.recurrence_ends_on && b.recurrence_ends_on < istDay(now) &&
+      !(start <= t && t < end)) return "Ended";
   if (
     b.serving_ended_at &&
     Date.parse(b.serving_ended_at) >= start &&
@@ -198,15 +203,13 @@ export function servingStatus(b: Listing, now = new Date()) {
   )
     return "Ended";
   if (end <= t) return "Ended";
-  if (
-    start <= t &&
-    t < end &&
-    b.confirmed_at &&
-    Date.parse(b.confirmed_at) >= start &&
-    t - Date.parse(b.confirmed_at) <= 30 * 60000 &&
-    Date.parse(b.confirmed_at) <= t
-  )
-    return "Serving now";
+  if (start <= t && t < end) {
+    if (b.confirmed_at && Date.parse(b.confirmed_at) >= start &&
+        t - Date.parse(b.confirmed_at) <= 30 * 60000 &&
+        Date.parse(b.confirmed_at) <= t)
+      return "Confirmed now";
+    return "Scheduled now";
+  }
   if (start > t && start - t <= 2 * 3600000) return "Starting soon";
   if (start !== Infinity && istDay(new Date(start)) === istDay(now))
     return "Scheduled today";
@@ -243,6 +246,62 @@ export function distanceKm(a: number, b: number, c: number, d: number) {
     Math.sin(((c - a) * r) / 2) ** 2 +
     Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2;
   return 6371 * 2 * Math.atan2(Math.sqrt(n), Math.sqrt(1 - n));
+}
+export function hasValidCoordinates(item: { latitude: number | null; longitude: number | null }) {
+  return typeof item.latitude === "number" && Number.isFinite(item.latitude) &&
+    item.latitude >= -90 && item.latitude <= 90 &&
+    typeof item.longitude === "number" && Number.isFinite(item.longitude) &&
+    item.longitude >= -180 && item.longitude <= 180 &&
+    !(item.latitude === 0 && item.longitude === 0);
+}
+export function sortByDistance(items: Listing[], point: { latitude: number; longitude: number }) {
+  return [...items].sort((a, b) => {
+    const first = hasValidCoordinates(a) ? distanceKm(point.latitude, point.longitude, a.latitude, a.longitude) : Infinity;
+    const second = hasValidCoordinates(b) ? distanceKm(point.latitude, point.longitude, b.latitude, b.longitude) : Infinity;
+    return first - second || a.title.localeCompare(b.title) || a.id.localeCompare(b.id);
+  });
+}
+export function displayDistance(km: number) {
+  return km < 1 ? `${Math.round(km * 1000 / 50) * 50} m away` : `${km.toFixed(1)} km away`;
+}
+export function filterListings(items: Listing[], filters: Filters, now = new Date()) {
+  const today = istDay(now);
+  const terms = filters.q.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const onDate = (item: Listing, date: string) => {
+    if (!item.recurring) return Boolean(item.starts_at && item.ends_at &&
+      istDay(new Date(item.starts_at)) <= date && istDay(new Date(item.ends_at)) >= date);
+    const scheduledOn = (sessionDay: string) =>
+      item.weekdays.includes(new Date(`${sessionDay}T00:00:00Z`).getUTCDay()) &&
+      (!item.recurrence_starts_on || item.recurrence_starts_on <= sessionDay) &&
+      (!item.recurrence_ends_on || item.recurrence_ends_on >= sessionDay);
+    if (scheduledOn(date)) return true;
+    const overnight = (item.serving_start_time && item.serving_end_time &&
+      item.serving_end_time <= item.serving_start_time) ||
+      (item.serving_start_time_2 && item.serving_end_time_2 &&
+        item.serving_end_time_2 <= item.serving_start_time_2);
+    if (!overnight) return false;
+    const previousDay = new Date(Date.parse(`${date}T00:00:00Z`) - 86400000)
+      .toISOString().slice(0, 10);
+    return scheduledOn(previousDay);
+  };
+  return items.filter((item) => {
+    if (filters.campus && item.campus !== filters.campus) return false;
+    if (filters.category && item.category !== filters.category) return false;
+    if (filters.regular === "true" && !item.recurring) return false;
+    if (terms.length && !terms.every((term) =>
+      [item.title, item.venue, item.locality, item.city].join(" ").toLocaleLowerCase().includes(term))) return false;
+    if (filters.date && !onDate(item, filters.date)) return false;
+    const status = servingStatus(item, now);
+    switch (filters.when) {
+      case "now": return status === "Confirmed now" || status === "Scheduled now";
+      case "soon": return status === "Starting soon";
+      case "today": return onDate(item, today);
+      case "upcoming": return item.recurring
+        ? !item.recurrence_ends_on || item.recurrence_ends_on >= today
+        : Boolean(item.starts_at && Date.parse(item.starts_at) > now.getTime());
+      default: return item.recurring || Boolean(item.ends_at && Date.parse(item.ends_at) > now.getTime());
+    }
+  }).sort((a, b) => a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
 }
 export function safeReturn(value: unknown) {
   return typeof value === "string" &&

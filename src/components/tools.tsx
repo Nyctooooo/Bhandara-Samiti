@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { UseLocationButton } from "./visitor-location";
 export function MotionControl() {
   const [paused, setPaused] = useState(false);
   return (
@@ -19,49 +19,7 @@ export function MotionControl() {
   );
 }
 export function LocateButton() {
-  const router = useRouter();
-  const [message, setMessage] = useState("");
-  const [busy, setBusy] = useState(false);
-  return (
-    <>
-      <button
-        type="button"
-        className="btn"
-        disabled={busy}
-        onClick={() => {
-          if (!navigator.geolocation) {
-            setMessage(
-              "Location is unavailable. Choose a campus or area below.",
-            );
-            return;
-          }
-          setBusy(true);
-          navigator.geolocation.getCurrentPosition(
-            (p) => {
-              router.push(
-                `/bhandaras?lat=${p.coords.latitude.toFixed(4)}&lng=${p.coords.longitude.toFixed(4)}&radius=3`,
-              );
-              setBusy(false);
-            },
-            () => {
-              setMessage(
-                "Location wasn’t shared. You can still choose a campus below.",
-              );
-              setBusy(false);
-            },
-            { timeout: 10000, maximumAge: 60000, enableHighAccuracy: false },
-          );
-        }}
-      >
-        {busy ? "Finding your location…" : "Find food near me →"}
-      </button>
-      {message && (
-        <p role="status" className="notice info">
-          {message}
-        </p>
-      )}
-    </>
-  );
+  return <UseLocationButton />;
 }
 export function ShareButton({ title }: { title: string }) {
   const [message, setMessage] = useState("");

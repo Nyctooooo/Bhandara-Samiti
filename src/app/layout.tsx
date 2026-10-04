@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { Header, Footer } from "@/components/shell";
 import { SiteFrame } from "@/components/site-frame";
+import { VisitorLocationProvider } from "@/components/visitor-location";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_ORIGIN || "http://localhost:3000"),
@@ -30,9 +31,11 @@ export default function RootLayout({
         <a href="#main" className="skip" tabIndex={0}>
           Skip to content
         </a>
-        <SiteFrame header={<Header />} footer={<Footer />}>
-          {children}
-        </SiteFrame>
+        <VisitorLocationProvider>
+          <SiteFrame header={<Header />} footer={<Footer />}>
+            {children}
+          </SiteFrame>
+        </VisitorLocationProvider>
       </body>
     </html>
   );

@@ -1,5 +1,5 @@
 import { formatDate, formatServingWindows, formatTime, type Listing } from "@/lib/domain";
-import { Status } from "./finder";
+import { LiveStatus } from "./live-status";
 export { publicListingDescription } from "@/lib/public-description";
 export function ListingDetails({ item, description = item.description }: { item: Listing; description?: string }) {
   const where = `${item.venue}\n${item.address}\n${item.locality}, ${item.city}, ${item.state}${item.postal_code ? ` ${item.postal_code}` : ""}`;
@@ -16,7 +16,7 @@ export function ListingDetails({ item, description = item.description }: { item:
     : `${formatDate(item.starts_at)} · ${formatTime(item.starts_at)}–${formatTime(item.ends_at)} IST`;
   return (
     <div className="stack">
-      <Status item={item} />
+      <LiveStatus item={item} />
       <h2>{item.title}</h2>
       <p className="whitespace-pre-line break-words">{description}</p>
       <hr className="rule" />

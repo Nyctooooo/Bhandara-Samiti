@@ -13,6 +13,10 @@ vi.mock("../src/lib/server/security", () => ({
 vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("not found"); }, useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("../src/components/destination-map", () => ({ TrackDestination: () => createElement("span", null, "Directions") }));
 vi.mock("../src/components/tools", () => ({ ShareButton: () => createElement("span", null, "Share") }));
+vi.mock("../src/components/visitor-location", () => ({
+  useVisitorLocation: () => ({ point: null, busy: false, message: "", request: vi.fn() }),
+  UseLocationButton: () => createElement("button", null, "Use my location"),
+}));
 
 import { getListing, getListings } from "../src/lib/server/data";
 import { GET } from "../src/app/api/bhandaras/route";
@@ -50,6 +54,7 @@ beforeEach(() => {
       select() { return this; }, eq() { return this; },
       maybeSingle: async () => ({ data: rawRow, error: null }),
       limit: async () => ({ data: table === "public_images" ? [] : [rawRow], error: null }),
+      range: async () => ({ data: table === "public_bhandaras" ? [rawRow] : [], error: null }),
     }),
   });
 });
@@ -78,4 +83,7 @@ it("keeps audit metadata out of the public API, detail page, metadata, and map p
   const mapHtml = renderToStaticMarkup(await MapPage({ searchParams: Promise.resolve({}) }));
   for (const label of labels) expect(mapHtml).not.toContain(label);
   expect(mapHtml).toContain(listing.title);
+  expect(mapHtml).toContain('action="/map"');
+  expect(mapHtml).toContain("Map of 1 meal locations");
+  expect(mapHtml).not.toContain('value="nsut-main" selected=""');
 });

@@ -21,7 +21,7 @@ export default async function Listings({
       {!result.success && (
         <div className="section">
           <p className="notice error">
-            Some filters were invalid. Showing all nearby meals.
+            Some filters were invalid. Showing all Delhi meals.
           </p>
         </div>
       )}

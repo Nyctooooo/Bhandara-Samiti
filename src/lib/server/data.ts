@@ -1,6 +1,6 @@
 import "server-only";
 import { publicClient } from "./supabase";
-import { type Filters, type Listing } from "../domain";
+import { filterListings, type Filters, type Listing } from "../domain";
 import { publicListingDescription } from "../public-description";
 
 function publicListing(row: Listing): Listing {
@@ -8,29 +8,27 @@ function publicListing(row: Listing): Listing {
 }
 export async function getListings(
   f: Filters,
-): Promise<{ items: Listing[]; hasMore: boolean; unavailable: boolean }> {
+): Promise<{ items: Listing[]; hasMore: boolean; unavailable: boolean; checkedAt: string }> {
   try {
-    const { data, error } = await publicClient().rpc("search_bhandaras", {
-      query: f.q,
-      area: f.campus ?? null,
-      timing: f.when,
-      food_category: f.category ?? null,
-      regular_only: f.regular === "true",
-      on_date: f.date ?? null,
-      lat: f.lat ?? null,
-      lng: f.lng ?? null,
-      radius: f.radius,
-      page_number: f.page,
-    });
-    if (error) throw error;
-    const rows = ((data ?? []) as Listing[]).map(publicListing);
+    const db = publicClient();
+    const rows: Listing[] = [];
+    const batchSize = 500;
+    for (let start = 0; ; start += batchSize) {
+      const { data, error } = await db.from("public_bhandaras")
+        .select("*").range(start, start + batchSize - 1);
+      if (error) throw error;
+      rows.push(...((data ?? []) as Listing[]).map(publicListing));
+      if (!data || data.length < batchSize) break;
+    }
+    const checkedAt = new Date();
     return {
-      items: rows.slice(0, 12),
-      hasMore: rows.length > 12,
+      items: filterListings(rows, f, checkedAt),
+      hasMore: false,
       unavailable: false,
+      checkedAt: checkedAt.toISOString(),
     };
   } catch {
-    return { items: [], hasMore: false, unavailable: true };
+    return { items: [], hasMore: false, unavailable: true, checkedAt: new Date().toISOString() };
   }
 }
 export async function getListing(slug: string) {
