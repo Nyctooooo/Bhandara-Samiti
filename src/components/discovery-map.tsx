@@ -3,13 +3,16 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { Map as MapInstance, Marker as MarkerInstance } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
-import { hasValidCoordinates, sortByDistance, type Listing } from "@/lib/domain";
+import { campusReferencePoint, hasValidCoordinates, sortByDistance, type Filters, type Listing } from "@/lib/domain";
 import { clusterMapLocations, type MapCluster } from "@/lib/map-clusters";
 import { useVisitorLocation } from "./visitor-location";
 
-export function DiscoveryMap({ items }: { items: Listing[] }) {
+export function DiscoveryMap({ items, campus }: { items: Listing[]; campus?: Filters["campus"] }) {
   const { point } = useVisitorLocation();
-  const locations = useMemo(() => (point ? sortByDistance(items, point) : items).filter(hasValidCoordinates), [items, point]);
+  const campusPoint = campusReferencePoint(campus);
+  const visitorPoint = campusPoint ? null : point;
+  const sortingPoint = campusPoint ?? point;
+  const locations = useMemo(() => (sortingPoint ? sortByDistance(items, sortingPoint) : items).filter(hasValidCoordinates), [items, sortingPoint]);
   const container = useRef<HTMLDivElement>(null);
   const panel = useRef<HTMLDivElement>(null);
   const map = useRef<MapInstance | null>(null);
@@ -76,28 +79,28 @@ export function DiscoveryMap({ items }: { items: Listing[] }) {
           return new lib.Marker({ element: pin, anchor: "bottom" })
             .setLngLat([group.longitude, group.latitude]).addTo(instance);
         });
-        if (point) {
+        if (visitorPoint) {
           const you = document.createElement("span");
           you.className = "visitor-pin";
           you.textContent = "YOU";
           you.setAttribute("aria-label", "Your location");
-          markers.current.push(new lib.Marker({ element: you }).setLngLat([point.longitude, point.latitude]).addTo(instance));
+          markers.current.push(new lib.Marker({ element: you }).setLngLat([visitorPoint.longitude, visitorPoint.latitude]).addTo(instance));
         }
       };
       instance.on("moveend", renderMarkers);
       removeListener = () => instance.off("moveend", renderMarkers);
       renderMarkers();
-      const scope = `${locations.map((item) => item.id).sort().join(",")}|${point?.latitude ?? ""},${point?.longitude ?? ""}`;
+      const scope = `${locations.map((item) => item.id).sort().join(",")}|${visitorPoint?.latitude ?? ""},${visitorPoint?.longitude ?? ""}`;
       if (scope !== fittedScope.current) {
         fittedScope.current = scope;
         const bounds = new lib.LngLatBounds();
         locations.forEach((item) => bounds.extend([item.longitude, item.latitude]));
-        if (point) bounds.extend([point.longitude, point.latitude]);
+        if (visitorPoint) bounds.extend([visitorPoint.longitude, visitorPoint.latitude]);
         if (!bounds.isEmpty()) instance.fitBounds(bounds, { padding: 60, maxZoom: 13, duration: 0 });
       }
     });
     return () => { active = false; removeListener?.(); };
-  }, [locations, point, ready]);
+  }, [locations, visitorPoint, ready]);
 
   return <div className="stack-sm">
     <div ref={container} className="discovery-map" role="region" aria-label={`Map of ${locations.length} meal locations`} />

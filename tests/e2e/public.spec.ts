@@ -45,6 +45,23 @@ test("location permission sorts without putting coordinates in the URL", async (
   await expect(page.locator(".discovery-pin").first()).toBeVisible();
   await expect(page.locator(".visitor-pin")).toBeVisible();
 });
+for (const [campus, name] of [["dtu", "DTU"], ["nsut-main", "NSUT Main"], ["igdtuw", "IGDTUW"]] as const) {
+  test(`${name} selection keeps the list and map in campus mode`, async ({ page }) => {
+    await page.goto(`/bhandaras?campus=${campus}`);
+    await expect(page.getByLabel("Campus / area", { exact: true })).toHaveValue(campus);
+    await expect(page.locator(".finder-top strong")).toHaveText(`Nearest to ${name}`);
+    await expect(page.locator(".finder-top .location-action")).toHaveCount(0);
+    await page.goto(`/map?campus=${campus}`);
+    await expect(page.getByLabel("Campus / area", { exact: true })).toHaveValue(campus);
+    await expect(page.getByText(`Nearest to ${name}`, { exact: false })).toBeVisible();
+    await expect(page.getByRole("link", { name: "List view →" })).toHaveAttribute("href", `/bhandaras?campus=${campus}`);
+  });
+}
+test("All Delhi keeps the optional private location control", async ({ page }) => {
+  await page.goto("/bhandaras");
+  await expect(page.locator(".finder-top strong")).toHaveText("All Delhi");
+  await expect(page.locator(".finder-top").getByRole("button", { name: "Use my location" })).toBeVisible();
+});
 test("mobile hero location success reveals focused results without publishing coordinates", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.addInitScript(() => {

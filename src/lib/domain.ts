@@ -9,6 +9,26 @@ export const campuses = {
   "iiit-delhi": "IIIT Delhi",
   other: "Other area",
 } as const;
+export const campusReferencePoints = {
+  // Campus reference points for discovery sorting, not entrances or meal pins.
+  // NSUT Main on-campus reference: https://mapcarta.com/W952148766
+  "nsut-main": { latitude: 28.61138, longitude: 77.03907 },
+  // NSUT East: https://www.researchgate.net/publication/375573178_Smart_antennas_in_direction_finding
+  "nsut-east": { latitude: 28.654470, longitude: 77.268027 },
+  // NSUT West: https://mapcarta.com/W263377748
+  "nsut-west": { latitude: 28.59454, longitude: 76.90874 },
+  // DTU: https://mapcarta.com/W111212532
+  dtu: { latitude: 28.75001, longitude: 77.11645 },
+  // IGDTUW: https://mapcarta.com/W48532704
+  igdtuw: { latitude: 28.66467, longitude: 77.23246 },
+  // IIT Delhi: https://mapcarta.com/W283148869
+  "iit-delhi": { latitude: 28.54487, longitude: 77.18978 },
+  // IIIT Delhi: https://mapcarta.com/W220356974
+  "iiit-delhi": { latitude: 28.54615, longitude: 77.27208 },
+} satisfies Record<Exclude<keyof typeof campuses, "other">, { latitude: number; longitude: number }>;
+export function campusReferencePoint(campus?: keyof typeof campuses) {
+  return campus && campus !== "other" ? campusReferencePoints[campus] : null;
+}
 export const campusSchema = z.enum(
   Object.keys(campuses) as [
     keyof typeof campuses,
@@ -284,8 +304,8 @@ export function filterListings(items: Listing[], filters: Filters, now = new Dat
       .toISOString().slice(0, 10);
     return scheduledOn(previousDay);
   };
-  return items.filter((item) => {
-    if (filters.campus && item.campus !== filters.campus) return false;
+  const eligible = items.filter((item) => {
+    if (filters.campus === "other" && item.campus !== "other") return false;
     if (filters.category && item.category !== filters.category) return false;
     if (filters.regular === "true" && !item.recurring) return false;
     if (terms.length && !terms.every((term) =>
@@ -301,7 +321,10 @@ export function filterListings(items: Listing[], filters: Filters, now = new Dat
         : Boolean(item.starts_at && Date.parse(item.starts_at) > now.getTime());
       default: return item.recurring || Boolean(item.ends_at && Date.parse(item.ends_at) > now.getTime());
     }
-  }).sort((a, b) => a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
+  });
+  const reference = campusReferencePoint(filters.campus);
+  return reference ? sortByDistance(eligible, reference) :
+    eligible.sort((a, b) => a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
 }
 export function safeReturn(value: unknown) {
   return typeof value === "string" &&

@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import {
   distanceKm, displayDistance, filterListings, filterSchema, hasValidCoordinates,
-  servingStatus, sessionWindow, sortByDistance, type Listing,
+  campusReferencePoints, servingStatus, sessionWindow, sortByDistance, type Listing,
 } from "../src/lib/domain";
 import { filterURL } from "../src/components/finder";
 import { ListingCard } from "../src/components/listing-card";
@@ -35,7 +35,7 @@ describe("public discovery and IST schedule", () => {
     expect(base).not.toHaveProperty("lat");
     expect(filterListings([regular, listing], base, now)).toHaveLength(2);
     expect(filterListings([regular, listing], filterSchema.parse({ campus: "nsut-main" }), now))
-      .toEqual([listing]);
+      .toEqual([listing, regular]);
     expect(filterListings([regular, listing], filterSchema.parse({ category: "langar", q: "Friday Delhi" }), now))
       .toEqual([regular]);
     expect(filterListings([regular], filterSchema.parse({ date: "2030-09-14" }), now)).toEqual([]);
@@ -124,5 +124,42 @@ describe("public discovery and IST schedule", () => {
     expect(hasValidCoordinates(noPin)).toBe(false);
     expect(filterListings([closest, far], filterSchema.parse({ category: "langar" }), now)).toHaveLength(2);
     expect(filterListings([closest, far], filterSchema.parse({ category: "bhandara" }), now)).toHaveLength(0);
+  });
+
+  it("treats every named campus as a geographic reference, retaining other-tagged listings", () => {
+    for (const [campus, reference] of Object.entries(campusReferencePoints)) {
+      const near = { ...regular, id: `${campus}-near`, title: "Near", latitude: reference.latitude + 0.001,
+        longitude: reference.longitude + 0.001, campus: "other" as const };
+      const far = { ...regular, id: `${campus}-far`, title: "Far", latitude: 28.85,
+        longitude: 77.35, campus: "other" as const };
+      const noPin = { ...regular, id: `${campus}-unmapped`, title: "Unmapped",
+        latitude: null as unknown as number, longitude: null as unknown as number, campus: "other" as const };
+      expect(filterListings([far, noPin, near], filterSchema.parse({ campus }), now)
+        .map((item) => item.id)).toEqual([near.id, far.id, noPin.id]);
+    }
+  });
+
+  it("keeps search, category, date and serving filters while sorting from a campus", () => {
+    const near = { ...regular, id: "near", title: "Friday community meal", latitude: 28.751,
+      longitude: 77.117, campus: "other" as const };
+    const far = { ...regular, id: "far", title: "Friday community meal", latitude: 28.61,
+      longitude: 77.03, campus: "other" as const };
+    const otherCategory = { ...near, id: "different-category", category: "bhandara" as const };
+    const rows = [far, otherCategory, near];
+    const filters = filterSchema.parse({ campus: "dtu", category: "langar", q: "Friday community",
+      date: "2030-09-13", when: "now" });
+    expect(filterListings(rows, filters, now).map((item) => item.id)).toEqual([near.id, far.id]);
+    expect(filterListings(rows, { ...filters, date: "2030-09-14" }, now)).toEqual([]);
+    expect(filterListings(rows, { ...filters, when: "soon" }, now)).toEqual([]);
+    expect(filterListings(rows, { ...filters, q: "missing" }, now)).toEqual([]);
+  });
+
+  it("preserves All Delhi and treats legacy Other area as a tag without a center", () => {
+    const tagged = { ...regular, id: "tagged", title: "Z Tagged", campus: "other" as const };
+    const named = { ...regular, id: "named", title: "A Named", campus: "dtu" as const };
+    expect(filterListings([tagged, named], filterSchema.parse({}), now).map((item) => item.id))
+      .toEqual([named.id, tagged.id]);
+    expect(filterListings([tagged, named], filterSchema.parse({ campus: "other" }), now))
+      .toEqual([tagged]);
   });
 });

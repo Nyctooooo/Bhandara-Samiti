@@ -96,6 +96,7 @@ export async function Finder({
   compact?: boolean;
 }) {
   const result = await getListings(filters);
+  const namedCampus = Boolean(filters.campus && filters.campus !== "other");
   return (
     <section id="find-food" className="section stack" tabIndex={-1}>
       {(filters.when === "now" || filters.when === "soon") && <TemporalRefresh />}
@@ -109,14 +110,17 @@ export async function Finder({
         <div className="stack-sm">
           <span className="eyebrow">DISCOVER / DELHI</span>
           <strong>
-            {filters.campus
-              ? campuses[filters.campus]
-              : "All Delhi"}
+            {namedCampus && filters.campus ? `Nearest to ${campuses[filters.campus]}` :
+              filters.campus === "other" ? "Other area listings" : "All Delhi"}
           </strong>
           <p className="muted">
-            Find free and low-cost community meals across Delhi. Share your location to sort nearest first.
+            {namedCampus
+              ? "Sorted from the selected campus to listed map pins. Your GPS does not change this order."
+              : filters.campus === "other"
+                ? "Showing listings tagged Other area. Share your location to sort these nearest first."
+                : "Find free and low-cost community meals across Delhi. Share your location to sort nearest first."}
           </p>
-          {!compact && <UseLocationButton />}
+          {!compact && !namedCampus && <UseLocationButton />}
         </div>
       </div>
       <FilterForm filters={filters} />
@@ -146,7 +150,7 @@ export async function Finder({
       <p id="serving-now-explanation" className="muted text-sm">
         {servingNowExplanation}
       </p>
-      {result.items.length ? <DiscoveryResults items={result.items} checkedAt={result.checkedAt} compact={compact} /> : (
+      {result.items.length ? <DiscoveryResults items={result.items} checkedAt={result.checkedAt} compact={compact} campus={filters.campus} /> : (
         <div id="meal-results" className="empty" role="region" aria-label="Meal results" tabIndex={-1}>
           <Image src="/art/campus-pin.png" alt="" width={140} height={140} />
           <div className="stack-sm">

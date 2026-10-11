@@ -14,8 +14,8 @@ export function Status({ item, now }: { item: Listing; now?: Date }) {
   </span>;
 }
 
-export function ListingCard({ item, point, now }: {
-  item: Listing; point?: VisitorPoint | null; now?: Date;
+export function ListingCard({ item, point, now, distanceFrom }: {
+  item: Listing; point?: VisitorPoint | null; now?: Date; distanceFrom?: string;
 }) {
   const distance = point && hasValidCoordinates(item)
     ? displayDistance(distanceKm(point.latitude, point.longitude, item.latitude, item.longitude))
@@ -23,7 +23,7 @@ export function ListingCard({ item, point, now }: {
   return <article className="card">
     <Status item={item} now={now} />
     <h3>{item.title}</h3>
-    <p className="muted">{item.locality}{distance ? ` · ${distance}` : ""}</p>
+    <p className="muted">{item.locality}{distance ? ` · ${distanceFrom ? `${distance.replace(/ away$/, "")} from ${distanceFrom}` : distance}` : ""}</p>
     <p className="mono">PRICE / {publicListingPrice(item.description)}</p>
     <strong>
       {item.recurring ? "Regular service" : formatDate(item.starts_at)} /{" "}

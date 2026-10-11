@@ -23,6 +23,7 @@ import { GET } from "../src/app/api/bhandaras/route";
 import { GET as GETDetail } from "../src/app/api/bhandaras/[slug]/route";
 import Detail, { generateMetadata } from "../src/app/bhandaras/[slug]/page";
 import MapPage from "../src/app/map/page";
+import { Finder } from "../src/components/finder";
 import { ListingCard } from "../src/components/listing-card";
 
 const rawDescription = [
@@ -37,7 +38,7 @@ const rawDescription = [
   "Web checked on: 2026-10-01",
   "Source URLs: https://example.test/private-source",
 ].join("\n");
-const rawRow = { ...listing, description: rawDescription };
+const rawRow = { ...listing, campus: "other" as const, description: rawDescription };
 const labels = ["Workbook record:", "Evidence type:", "Evidence date/freshness:",
   "Unverified fields/limitations:", "Source locator:", "Web checked on:", "Source URLs:",
   "https://example.test/private-source"];
@@ -110,4 +111,10 @@ it("keeps audit metadata out of the public API, detail page, metadata, and map p
   expect(mapHtml).toContain("free and low-cost meal locations");
   expect(mapHtml).toContain("Scheduled now is not live verification");
   expect(mapHtml).not.toContain('value="nsut-main" selected=""');
+  const campusMapHtml = renderToStaticMarkup(await MapPage({ searchParams: Promise.resolve({ campus: "dtu" }) }));
+  expect(campusMapHtml).toContain("Map of 1 meal locations");
+  expect(campusMapHtml).toContain("Nearest to DTU");
+  const campusListHtml = renderToStaticMarkup(await Finder({ filters: filterSchema.parse({ campus: "dtu" }) }));
+  expect(campusListHtml).toContain(listing.title);
+  expect(campusListHtml).toContain("Nearest to DTU");
 });
