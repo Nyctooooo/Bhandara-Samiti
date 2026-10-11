@@ -7,15 +7,15 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_ORIGIN || "http://localhost:3000"),
   title: {
-    default: "Bhandara Samiti — Free food. Good people. Near you.",
+    default: "Bhandara Samiti — Free & low-cost community meals near you.",
     template: "%s · Bhandara Samiti",
   },
   description:
-    "Find nearby bhandaras, regular langar and community meals in Delhi. Check the schedule and latest confirmation before you go.",
+    "Find free and low-cost bhandaras, langar and community meals in Delhi. Check price, schedule and latest confirmation before you go.",
   icons: { icon: "/icon.svg" },
   openGraph: {
     title: "Bhandara Samiti",
-    description: "Free food. Good people. Near you.",
+    description: "Free & low-cost community meals near you. Check price and serving times before you go.",
     type: "website",
     locale: "en_IN",
   },

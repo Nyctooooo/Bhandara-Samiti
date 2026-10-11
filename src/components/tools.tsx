@@ -19,7 +19,7 @@ export function MotionControl() {
   );
 }
 export function LocateButton() {
-  return <UseLocationButton />;
+  return <UseLocationButton revealResultsOnSuccess />;
 }
 export function ShareButton({ title }: { title: string }) {
   const [message, setMessage] = useState("");

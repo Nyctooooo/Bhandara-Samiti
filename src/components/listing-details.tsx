@@ -1,5 +1,6 @@
 import { formatDate, formatServingWindows, formatTime, type Listing } from "@/lib/domain";
 import { LiveStatus } from "./live-status";
+import { publicListingPrice } from "@/lib/public-description";
 export { publicListingDescription } from "@/lib/public-description";
 export function ListingDetails({ item, description = item.description }: { item: Listing; description?: string }) {
   const where = `${item.venue}\n${item.address}\n${item.locality}, ${item.city}, ${item.state}${item.postal_code ? ` ${item.postal_code}` : ""}`;
@@ -22,6 +23,7 @@ export function ListingDetails({ item, description = item.description }: { item:
       <hr className="rule" />
       <dl className="detail-info">
         {[
+          ["Price", publicListingPrice(description)],
           ["Where", where],
           ["When", when],
           ["What to expect", item.food],

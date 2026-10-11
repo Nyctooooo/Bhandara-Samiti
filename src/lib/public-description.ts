@@ -8,3 +8,15 @@ export function publicListingDescription(description: string) {
     .filter((line) => visitorLine.test(line) && !auditLabel.test(line))
     .join("\n");
 }
+
+export function publicListingPrice(description: string): string {
+  const priceLines = publicListingDescription(description).split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => /^Price \(INR\):/i.test(line));
+  if (priceLines.length !== 1) return "Price not verified";
+  const match = /^Price \(INR\):\s*(\d+(?:\.\d{1,2})?)\.?$/i.exec(priceLines[0]);
+  if (!match) return "Price not verified";
+  const amount = Number(match[1]);
+  if (!Number.isFinite(amount)) return "Price not verified";
+  return amount === 0 ? "FREE" : `₹${new Intl.NumberFormat("en-IN", { maximumFractionDigits: 2 }).format(amount)}`;
+}

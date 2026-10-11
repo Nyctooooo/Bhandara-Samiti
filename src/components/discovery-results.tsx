@@ -13,7 +13,7 @@ export function DiscoveryResults({ items, checkedAt, compact = false }: { items:
   }, []);
   const ordered = useMemo(() => point ? sortByDistance(items, point) : items, [items, point]);
   const now = tick && tick.getTime() > Date.parse(checkedAt) ? tick : new Date(checkedAt);
-  return <div className="grid">
+  return <div id="meal-results" className="grid" role="region" aria-label="Meal results" tabIndex={-1}>
     {(compact ? ordered.slice(0, 3) : ordered).map((item) =>
       <ListingCard key={item.id} item={item} point={point} now={now} />)}
   </div>;

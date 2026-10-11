@@ -10,8 +10,8 @@ export default function About() {
         title="ONE TABLE. MANY PLATES."
       >
         <p>
-          Bhandara Samiti helps students and neighbours find free community
-          meals around them.
+          Bhandara Samiti helps students and neighbours find free and low-cost
+          community meals around them.
         </p>
       </PageTitle>
       <div className="two about-editorial">
@@ -27,9 +27,9 @@ export default function About() {
           <h2>KEEP IT CURRENT.</h2>
           <p>
             Verified contributors prepare listings, and the Samiti reviews them
-            before publication. “Serving now” is reserved for a recent
-            confirmation during the listed session. A timetable alone doesn’t
-            mean food is being served.
+            before publication. “Scheduled now” follows the listed IST serving
+            window; “Confirmed now” also has a recent on-site confirmation.
+            A timetable alone doesn’t verify live serving.
           </p>
           <span className="eyebrow">03 / PASS IT ON</span>
           <h2>DO A LITTLE GOOD.</h2>

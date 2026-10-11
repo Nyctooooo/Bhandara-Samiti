@@ -19,14 +19,14 @@ export default function Home() {
             DELHI / COME HUNGRY. EVERYONE IS WELCOME.
           </span>
           <h1>
-            FREE FOOD.
+            FREE &amp;
             <br />
-            GOOD PEOPLE.
+            LOW-COST.
             <br />
             NEAR YOU.
           </h1>
           <p className="muted">
-            Find a bhandara nearby. Check what’s serving. Pull up a plate.
+            Find free and low-cost community meals nearby. Check what’s serving. Pull up a plate.
           </p>
           <div className="row">
             <LocateButton />
@@ -60,9 +60,9 @@ export default function Home() {
         <span className="eyebrow">DELHI / ONE TABLE. EVERYONE WELCOME.</span>
         <div className="art-poster">
           <h1>
-            FREE FOOD.
+            FREE &amp;
             <br />
-            NEAR YOU.
+            LOW-COST MEALS.
           </h1>
           <Image
             className="float-art"
@@ -81,7 +81,7 @@ export default function Home() {
           </span>
         </div>
         <p className="muted">
-          Find food nearby. Check what’s serving. Pull up a plate.
+          Find free and low-cost community meals nearby. Check what’s serving. Pull up a plate.
         </p>
         <div className="row">
           <LocateButton />

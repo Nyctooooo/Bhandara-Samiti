@@ -7,7 +7,7 @@ type LocationState = {
   point: VisitorPoint | null;
   busy: boolean;
   message: string;
-  request: () => void;
+  request: (onSuccess?: () => void) => void;
 };
 const LocationContext = createContext<LocationState | null>(null);
 
@@ -20,7 +20,7 @@ export function VisitorLocationProvider({ children }: { children: React.ReactNod
   const [message, setMessage] = useState("");
   const inFlight = useRef(false);
   const autoAttempted = useRef(false);
-  const request = useCallback(() => {
+  const request = useCallback((onSuccess?: () => void) => {
     if (inFlight.current) return;
     autoAttempted.current = true;
     if (!navigator.geolocation) {
@@ -37,6 +37,7 @@ export function VisitorLocationProvider({ children }: { children: React.ReactNod
         setBusy(false);
         setPoint({ latitude: coords.latitude, longitude: coords.longitude });
         setMessage("Showing nearest meals first. Your location stays in this browser tab.");
+        onSuccess?.();
       },
       () => {
         inFlight.current = false;
@@ -65,10 +66,17 @@ export function useVisitorLocation() {
   return context;
 }
 
-export function UseLocationButton() {
+export function UseLocationButton({ revealResultsOnSuccess = false }: { revealResultsOnSuccess?: boolean } = {}) {
   const { point, busy, message, request } = useVisitorLocation();
   return <span className="location-action">
-    <button type="button" className="btn" onClick={request} disabled={busy}>
+    <button type="button" className="btn" onClick={() => request(revealResultsOnSuccess ? () => {
+      const results = document.getElementById("meal-results") ?? document.getElementById("find-food");
+      results?.focus({ preventScroll: true });
+      results?.scrollIntoView({
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+        block: "start",
+      });
+    } : undefined)} disabled={busy}>
       {busy ? "Finding your location…" : point ? "Refresh my location" : "Use my location →"}
     </button>
     {message && <span className="location-message" role="status">{message}</span>}

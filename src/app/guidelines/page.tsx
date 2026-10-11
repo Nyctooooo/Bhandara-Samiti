@@ -16,7 +16,7 @@ export default function Guidelines() {
         </p>
         <h2>For contributors</h2>
         <p>
-          Only list genuine free community meals. Use a precise serving point
+          Only list genuine free or low-cost community meals. Use a precise serving point
           and accurate schedule. Get permission before uploading someone’s
           photo. Don’t publish personal phone numbers, private documents or
           unrelated promotional material.

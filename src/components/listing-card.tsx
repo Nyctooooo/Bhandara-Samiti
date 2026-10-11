@@ -4,6 +4,7 @@ import {
   hasValidCoordinates, servingStatus, type Listing,
 } from "@/lib/domain";
 import type { VisitorPoint } from "./visitor-location";
+import { publicListingPrice } from "@/lib/public-description";
 
 export function Status({ item, now }: { item: Listing; now?: Date }) {
   const status = servingStatus(item, now);
@@ -23,6 +24,7 @@ export function ListingCard({ item, point, now }: {
     <Status item={item} now={now} />
     <h3>{item.title}</h3>
     <p className="muted">{item.locality}{distance ? ` · ${distance}` : ""}</p>
+    <p className="mono">PRICE / {publicListingPrice(item.description)}</p>
     <strong>
       {item.recurring ? "Regular service" : formatDate(item.starts_at)} /{" "}
       {item.recurring ? formatServingWindows(item) : `${formatTime(item.starts_at)}–${formatTime(item.ends_at)}`}

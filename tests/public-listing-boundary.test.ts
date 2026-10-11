@@ -23,6 +23,7 @@ import { GET } from "../src/app/api/bhandaras/route";
 import { GET as GETDetail } from "../src/app/api/bhandaras/[slug]/route";
 import Detail, { generateMetadata } from "../src/app/bhandaras/[slug]/page";
 import MapPage from "../src/app/map/page";
+import { ListingCard } from "../src/components/listing-card";
 
 const rawDescription = [
   "Workbook record: REL01",
@@ -66,6 +67,26 @@ it("sanitizes listing and search/map data before returning it from the public se
   expectPublic(search.items);
   expect(search.items[0]).toMatchObject({ title: listing.title, address: listing.address,
     category: listing.category, recurring: listing.recurring });
+  const card = renderToStaticMarkup(createElement(ListingCard, { item: search.items[0] }));
+  for (const label of labels) expect(card).not.toContain(label);
+  expect(card).toContain("PRICE / FREE");
+});
+
+it("returns all 59 eligible public listings without a first-page cutoff", async () => {
+  const rows = Array.from({ length: 59 }, (_, index) => ({
+    ...rawRow, id: `meal-${index}`, slug: `meal-${index}`, title: `Meal ${index}`,
+  }));
+  mocks.publicClient.mockReturnValue({
+    from: () => ({
+      select() { return this; },
+      range: async (start: number, end: number) => ({ data: rows.slice(start, end + 1), error: null }),
+    }),
+  });
+  const result = await getListings(filterSchema.parse({}));
+  expect(result.unavailable).toBe(false);
+  expect(result.items).toHaveLength(59);
+  expect(new Set(result.items.map((item) => item.id)).size).toBe(59);
+  for (const item of result.items) expectPublic(item);
 });
 
 it("keeps audit metadata out of the public API, detail page, metadata, and map page", async () => {
@@ -80,10 +101,13 @@ it("keeps audit metadata out of the public API, detail page, metadata, and map p
   expectPublic(metadata);
   const html = renderToStaticMarkup(await Detail({ params }));
   expectPublic(html);
+  expect(html).toContain("<dt>Price</dt><dd>FREE</dd>");
   const mapHtml = renderToStaticMarkup(await MapPage({ searchParams: Promise.resolve({}) }));
   for (const label of labels) expect(mapHtml).not.toContain(label);
   expect(mapHtml).toContain(listing.title);
   expect(mapHtml).toContain('action="/map"');
   expect(mapHtml).toContain("Map of 1 meal locations");
+  expect(mapHtml).toContain("free and low-cost meal locations");
+  expect(mapHtml).toContain("Scheduled now is not live verification");
   expect(mapHtml).not.toContain('value="nsut-main" selected=""');
 });

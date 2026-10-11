@@ -14,7 +14,7 @@ export default function Terms() {
         </p>
         <h2>Community information</h2>
         <p>
-          Bhandara Samiti helps people discover free meals. Schedules and
+          Bhandara Samiti helps people discover free and low-cost meals. Schedules and
           availability can change. Review the latest information before
           travelling; hosts manage food preparation, access and serving at their
           own venues.

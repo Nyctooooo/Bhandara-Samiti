@@ -8,6 +8,7 @@ import { getListings } from "@/lib/server/data";
 import { DiscoveryResults } from "./discovery-results";
 import { TemporalRefresh } from "./temporal-refresh";
 import { UseLocationButton } from "./visitor-location";
+export const servingNowExplanation = "Serving now includes meals scheduled for this IST time. Confirmed now means a recent on-site confirmation; Scheduled now is not live verification.";
 export function FilterForm({ filters, action = "/bhandaras" }: { filters: Filters; action?: string }) {
   return (
     <form action={action} className="filters" role="search">
@@ -42,6 +43,7 @@ export function FilterForm({ filters, action = "/bhandaras" }: { filters: Filter
           id="when"
           name="when"
           defaultValue={filters.when}
+          aria-describedby="serving-now-explanation"
         >
           {[
             ["all", "All meals"],
@@ -95,7 +97,7 @@ export async function Finder({
 }) {
   const result = await getListings(filters);
   return (
-    <section id="find-food" className="section stack">
+    <section id="find-food" className="section stack" tabIndex={-1}>
       {(filters.when === "now" || filters.when === "soon") && <TemporalRefresh />}
       <hr className="rule" />
       <div className="finder-top">
@@ -112,9 +114,9 @@ export async function Finder({
               : "All Delhi"}
           </strong>
           <p className="muted">
-            Location sorts meals nearest first when you choose to share it.
+            Find free and low-cost community meals across Delhi. Share your location to sort nearest first.
           </p>
-          <UseLocationButton />
+          {!compact && <UseLocationButton />}
         </div>
       </div>
       <FilterForm filters={filters} />
@@ -129,6 +131,7 @@ export async function Finder({
             href={filterURL(filters, { when: id })}
             key={id}
             aria-current={filters.when === id ? "page" : undefined}
+            aria-describedby={id === "now" ? "serving-now-explanation" : undefined}
           >
             {label}
           </Link>
@@ -140,8 +143,11 @@ export async function Finder({
           Map view →
         </Link>
       </div>
+      <p id="serving-now-explanation" className="muted text-sm">
+        {servingNowExplanation}
+      </p>
       {result.items.length ? <DiscoveryResults items={result.items} checkedAt={result.checkedAt} compact={compact} /> : (
-        <div className="empty">
+        <div id="meal-results" className="empty" role="region" aria-label="Meal results" tabIndex={-1}>
           <Image src="/art/campus-pin.png" alt="" width={140} height={140} />
           <div className="stack-sm">
             <h3>
@@ -169,8 +175,7 @@ export async function Finder({
         </Link>
       )}
       <p className="muted text-sm">
-        Scheduled now means the listed IST serving window includes this time.
-        Confirmed now also has a recent serving confirmation. Distances use listed map pins, which may not mark an entrance. Check the details before travelling.
+        Distances use listed map pins, which may not mark an entrance. Check the details before travelling.
       </p>
     </section>
   );

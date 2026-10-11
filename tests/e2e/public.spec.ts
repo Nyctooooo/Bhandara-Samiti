@@ -5,8 +5,13 @@ test("public navigation, search filters and failure states are real", async ({
 }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "FREE FOOD. GOOD PEOPLE. NEAR YOU." }),
+    page.getByRole("heading", { name: "FREE & LOW-COST. NEAR YOU." }),
   ).toBeVisible();
+  await expect(page).toHaveTitle(/Free & low-cost community meals/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /free and low-cost/);
+  await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", /Free & low-cost/);
+  await expect(page.getByText("Serving now includes meals scheduled for this IST time.", { exact: false })).toBeVisible();
+  await expect(page.getByText("Confirmed now means a recent on-site confirmation", { exact: false })).toBeVisible();
   await expect(page.getByLabel("Campus / area", { exact: true })).toHaveValue("");
   await expect(page.getByText("All Delhi", { exact: true })).toBeVisible();
   await page.getByLabel("Campus / area", { exact: true }).selectOption("dtu");
@@ -39,6 +44,59 @@ test("location permission sorts without putting coordinates in the URL", async (
   await expect(page.getByRole("region", { name: /Map of \d+ meal locations/ })).toBeVisible();
   await expect(page.locator(".discovery-pin").first()).toBeVisible();
   await expect(page.locator(".visitor-pin")).toBeVisible();
+});
+test("mobile hero location success reveals focused results without publishing coordinates", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: {
+      getCurrentPosition: (success: PositionCallback) =>
+        success({ coords: { latitude: 28.61, longitude: 77.20 } } as GeolocationPosition),
+    } });
+  });
+  await page.goto("/");
+  await expect(page.locator(".mobile-hero").getByRole("button", { name: "Use my location" })).toBeVisible();
+  await page.locator(".mobile-hero").getByRole("button", { name: "Use my location" }).click();
+  await expect(page.locator("#meal-results")).toBeFocused();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await expect(page.locator(".mobile-hero .location-message")).toContainText("Showing nearest meals first");
+  await expect(page).not.toHaveURL(/(?:lat|lng|radius)=/);
+});
+
+test("mobile hero location denial and failure leave the page in place", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: {
+      getCurrentPosition: (_success: PositionCallback, error: PositionErrorCallback) =>
+        error({ code: 1 } as GeolocationPositionError),
+    } });
+  });
+  await page.goto("/");
+  await page.locator(".mobile-hero").getByRole("button", { name: "Use my location" }).click();
+  await expect(page.locator(".mobile-hero .location-message")).toContainText("All Delhi meals are still shown");
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.locator("#meal-results")).not.toBeFocused();
+  await expect(page).not.toHaveURL(/(?:lat|lng|radius)=/);
+});
+
+test("mobile hero does not scroll when geolocation is unavailable", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "geolocation", { configurable: true, value: undefined });
+  });
+  await page.goto("/");
+  await page.locator(".mobile-hero").getByRole("button", { name: "Use my location" }).click();
+  await expect(page.locator(".mobile-hero .location-message")).toContainText("Location is unavailable");
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+  await expect(page.locator("#meal-results")).not.toBeFocused();
+});
+test("map discovery explains prices and serving status accessibly", async ({ page }) => {
+  await page.goto("/map");
+  await expect(page.getByText("approved free and low-cost meal locations", { exact: false })).toBeVisible();
+  await expect(page.getByLabel("When", { exact: true })).toHaveAttribute("aria-describedby", "serving-now-explanation");
+  await expect(page.locator("#serving-now-explanation")).toContainText("Scheduled now is not live verification");
+  const results = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"]).analyze();
+  expect(results.violations).toEqual([]);
 });
 test("denied location leaves All Delhi discovery usable", async ({ page }) => {
   await page.addInitScript(() => {
@@ -206,7 +264,7 @@ test("mobile navigation is independent and touch-friendly", async ({
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "FREE FOOD. NEAR YOU.", exact: true }),
+    page.getByRole("heading", { name: "FREE & LOW-COST MEALS.", exact: true }),
   ).toBeVisible();
   await page.getByText("Menu", { exact: true }).click();
   await expect(
