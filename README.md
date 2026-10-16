@@ -2,7 +2,11 @@
 
 [Production website](https://bhandara-samiti.vercel.app) · Next.js 16, React 19, TypeScript, Supabase/PostgreSQL, and Vercel.
 
-Bhandara Samiti helps people find free and low-cost community meals in Delhi. Public discovery is address-first: listings show the written venue, address, locality, serving schedule, and price. A Google Maps **address search** is offered only when the written location is sufficiently specific. Public map pins, GPS ranking, distances, and coordinate directions are withheld while venue coordinates remain unverified. This address-first release is a local candidate until its scoped application change and database migration are deployed together.
+Bhandara Samiti helps people find free and low-cost community meals in Delhi. Public discovery is address-first: listings show the written venue, address, locality, serving schedule, and price. A Google Maps **address search** is offered only when the written location is sufficiently specific. Public map pins, GPS ranking, distances, and coordinate directions are withheld while venue coordinates remain unverified. This address-first release went live on 17 October 2026 IST with migration `20261015152815`.
+
+![Address-first home page on mobile](docs/screenshots/address-first-home-mobile.png)
+
+[Desktop screenshot](docs/screenshots/address-first-home-desktop.png)
 
 ## Architecture and data boundaries
 

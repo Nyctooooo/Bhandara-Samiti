@@ -1,6 +1,6 @@
 # Bhandara Samiti — verified release evidence
 
-**Evidence date:** 16 October 2026 IST. **Status:** address-first release candidate validated locally and on the trial database; production deployment is pending owner approval. This file does not claim the new behavior is live.
+**Evidence date:** 17 October 2026 IST. **Status:** address-first release live at [bhandara-samiti.vercel.app](https://bhandara-samiti.vercel.app). Git release commit `11e03d5f07ee36d17f85aa41528e4500fa095f80` was pushed to `main`; the live website was verified to serve its address-first behavior. Vercel's deployment metadata/SHA was not independently accessible from this session.
 
 ## Verified facts
 
@@ -16,8 +16,11 @@
 | TypeScript / lint / production build | Pass / pass with 2 existing importer warnings / pass | Local working tree; build uses Next webpack |
 | Production dependency audit | 0 known advisories | `npm audit --omit=dev`; the offline `xlsx` importer remains a development-only advisory |
 | Staging migration | Applied and verified | Trial Supabase only; approved public view masks coordinates, base table unchanged |
-| Production migration | Not applied | Production still has 21 migrations at this evidence date |
-| Git release SHA and production deployment | Pending | No commit, push, or deployment yet |
+| Production migration | Applied and verified | CLI dry run showed only `20261015152815`; production now records 22 migrations |
+| Production data integrity | Unchanged | Before and after: 61 total, 58 approved, 21 known bad coordinates, identical status/location digest `2fbfd7ef1c7752c67a52fcee83024b6b` |
+| Public coordinate boundary | Verified | Live view: 58 rows, zero coordinates; anonymous REST view returns null coordinates; coordinate search RPC returns HTTP 400 |
+| Git release SHA and production website | `11e03d5f07ee36d17f85aa41528e4500fa095f80` | Pushed to `main`; live `/map` serves “FIND THE ADDRESS.” |
+| Public Chromium browser tests | 13/13 | Re-run against the live production website after migration; 17 October 2026 IST |
 
 Local Lighthouse lab scores against the production build at localhost:3002 using Edge/Chromium:
 
@@ -37,11 +40,11 @@ These are local lab measurements, not field performance or production traffic. J
 - The known high advisories for `sharp` and transitive `source-map-js` were resolved with patch updates. `xlsx` is only used by the offline workbook importer and is now a development dependency; use trusted workbooks.
 - Owner location correction and experimental boundary code are excluded from this release.
 
-## Provisional 12-category scorecard
+## 12-category scorecard
 
-The prior independent production audit scored **6.4/10** on 15 October 2026. The candidate scores below are an independent judgment of **local/staging evidence only**, not a reassessment of the still-running production site. Weighted result: **8.0/10**. Production release readiness remains limited until deployment and live verification.
+The prior independent production audit scored **6.4/10** on 15 October 2026. The released score below is an evidence-based judgment after live public-flow and data-boundary verification, not a measurement of traffic or user outcomes. Weighted result: **8.1/10**.
 
-| Dimension | Weight | Prior | Candidate |
+| Dimension | Weight | Prior | Released |
 |---|---:|---:|---:|
 | Core functionality | 15% | 7.0 | 8.2 |
 | Security and authorization | 15% | 6.7 | 7.5 |
@@ -54,15 +57,15 @@ The prior independent production audit scored **6.4/10** on 15 October 2026. The
 | Code quality and maintainability | 5% | 6.5 | 7.4 |
 | SEO and discoverability | 3% | 7.3 | 8.2 |
 | Privacy and data handling | 3% | 7.7 | 8.6 |
-| Release readiness and operations | 4% | 3.5 | 6.0 |
+| Release readiness and operations | 4% | 3.5 | 8.0 |
 
-Scores are judgment calls, not instrument readings. Security is capped because live privileged flows were not re-tested in this release; data integrity is capped because written addresses and coordinates are not all independently verified; release readiness is capped because the candidate is not deployed.
+Scores are judgment calls, not instrument readings. Security is capped because live privileged flows were not re-tested in this release; data integrity is capped because written addresses and coordinates are not all independently verified. The separate owner correction feature remains deferred.
 
 A read-only check of a nonapproved production ID against the local candidate rendered the generic unavailable state with `noindex` and no listing details. Because Next.js streamed the response, its HTTP status was 200; this is a minor SEO/status limitation, not proof of data exposure.
 
 ## Resume bullets based on current evidence
 
-- Built an address-first Delhi community-meal discovery experience covering **58 approved listings**, quarantining **21 known incorrect coordinates** from public pins, distance claims, and directions while preserving staff audit data.
-- Validated a scoped Next.js/Supabase release candidate with **245 automated tests**, **13 Chromium public-flow checks**, and local Lighthouse mobile scores of **93 performance / 100 accessibility** on the home route.
+- Released an address-first Delhi community-meal discovery experience covering **58 approved listings**, withholding **21 known incorrect coordinates** from public pins, distance claims, and directions while preserving staff audit data.
+- Validated a scoped Next.js/Supabase production release with **245 automated tests**, **13 live Chromium public-flow checks**, and local Lighthouse mobile scores of **93 performance / 100 accessibility** on the home route.
 
-Do not claim production rollout, traffic, users, or impact until independently verified after deployment.
+Production rollout was verified through the public website and database checks above. Traffic, users, and community impact have not been measured.
