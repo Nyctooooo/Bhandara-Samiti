@@ -11,7 +11,7 @@ export async function GET(request: Request) {
     await rateLimit("public-search", ipKey(request), 60, 60);
     const result = await getListings(filters);
     if (result.unavailable)
-      throw new HttpError(503, "Nearby listings are temporarily unavailable.");
+      throw new HttpError(503, "Meal listings are temporarily unavailable.");
     return Response.json(
       { items: result.items, hasMore: result.hasMore, page: filters.page },
       { headers: { "Cache-Control": "no-store" } },

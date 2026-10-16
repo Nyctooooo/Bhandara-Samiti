@@ -4,7 +4,14 @@ import { filterListings, type Filters, type Listing } from "../domain";
 import { publicListingDescription } from "../public-description";
 
 function publicListing(row: Listing): Listing {
-  return { ...row, description: publicListingDescription(row.description) };
+  return {
+    ...row,
+    description: publicListingDescription(row.description),
+    // There is no per-listing venue-coordinate verification in the public model.
+    // Keep stored coordinates intact for staff, but do not send them to visitors.
+    latitude: null,
+    longitude: null,
+  };
 }
 export async function getListings(
   f: Filters,

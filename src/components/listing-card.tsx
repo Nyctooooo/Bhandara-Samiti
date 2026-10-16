@@ -1,9 +1,7 @@
 import Link from "next/link";
 import {
-  distanceKm, displayDistance, formatDate, formatServingWindows, formatTime,
-  hasValidCoordinates, servingStatus, type Listing,
+  formatDate, formatServingWindows, formatTime, servingStatus, type Listing,
 } from "@/lib/domain";
-import type { VisitorPoint } from "./visitor-location";
 import { publicListingPrice } from "@/lib/public-description";
 
 export function Status({ item, now }: { item: Listing; now?: Date }) {
@@ -14,16 +12,12 @@ export function Status({ item, now }: { item: Listing; now?: Date }) {
   </span>;
 }
 
-export function ListingCard({ item, point, now, distanceFrom }: {
-  item: Listing; point?: VisitorPoint | null; now?: Date; distanceFrom?: string;
-}) {
-  const distance = point && hasValidCoordinates(item)
-    ? displayDistance(distanceKm(point.latitude, point.longitude, item.latitude, item.longitude))
-    : null;
+export function ListingCard({ item, now }: { item: Listing; now?: Date }) {
   return <article className="card">
     <Status item={item} now={now} />
     <h3>{item.title}</h3>
-    <p className="muted">{item.locality}{distance ? ` · ${distanceFrom ? `${distance.replace(/ away$/, "")} from ${distanceFrom}` : distance}` : ""}</p>
+    <p className="muted">{item.venue} · {item.locality}</p>
+    <p>{item.address}</p>
     <p className="mono">PRICE / {publicListingPrice(item.description)}</p>
     <strong>
       {item.recurring ? "Regular service" : formatDate(item.starts_at)} /{" "}

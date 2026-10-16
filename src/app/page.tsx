@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Finder } from "@/components/finder";
-import { LocateButton } from "@/components/tools";
 import { filterSchema } from "@/lib/domain";
 export const dynamic = "force-dynamic";
 export default function Home() {
@@ -23,13 +22,13 @@ export default function Home() {
             <br />
             LOW-COST.
             <br />
-            NEAR YOU.
+            IN DELHI.
           </h1>
           <p className="muted">
-            Find free and low-cost community meals nearby. Check what’s serving. Pull up a plate.
+            Find free and low-cost community meals across Delhi. Check the address and serving details before you go.
           </p>
           <div className="row">
-            <LocateButton />
+            <Link className="btn" href="#find-food">Find food →</Link>
             <Link className="btn outline" href="#find-food">
               Choose campus / area
             </Link>
@@ -45,7 +44,7 @@ export default function Home() {
             style={{ height: "auto" }}
             alt="A thali of rice, roti and curry beneath a blue location pin"
             width={570}
-            height={560}
+            height={570}
             sizes="(max-width: 700px) 1px, 42vw"
             preload
           />
@@ -70,7 +69,7 @@ export default function Home() {
             style={{ height: "auto" }}
             alt="A welcoming thali of rice, roti and curry"
             width={240}
-            height={230}
+            height={240}
             sizes="(max-width:700px) 65vw, 1px"
             preload
           />
@@ -81,10 +80,10 @@ export default function Home() {
           </span>
         </div>
         <p className="muted">
-          Find free and low-cost community meals nearby. Check what’s serving. Pull up a plate.
+          Find free and low-cost community meals across Delhi. Check the address and serving details before you go.
         </p>
         <div className="row">
-          <LocateButton />
+          <Link className="btn" href="#find-food">Find food →</Link>
           <Link className="btn outline" href="#find-food">
             Choose campus / area
           </Link>

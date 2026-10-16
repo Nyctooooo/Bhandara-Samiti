@@ -20,12 +20,12 @@ export default function Privacy() {
         </p>
         <h2>Location and notifications</h2>
         <p>
-          Your location is requested only when you choose nearby discovery.
-          Coordinates are rounded to four decimal places and included in the
-          search URL; they are not added to your profile. Avoid sharing a
-          location-based URL if you do not want to share those coordinates. Area
-          preferences and optional device notification subscriptions are saved
-          to deliver updates.
+          Public meal discovery uses written venue addresses and area labels.
+          It does not request your device location or use stored venue pins for
+          distance ranking. Contributor location evidence is private to reviewers.
+          Area preferences and optional device notification subscriptions are saved
+          to deliver updates. Opening an address search sends the written location
+          query to Google Maps in a separate tab.
         </p>
         <h2>What is public</h2>
         <p>
@@ -38,9 +38,9 @@ export default function Privacy() {
         <p>
           The platform uses Supabase for authentication, database records and
           private media storage, and Cloudflare Turnstile for form verification.
-          Hosting will be chosen before launch. Device alerts use your browser’s
-          push service. Opening directions or creator support takes you to a
-          separate service.
+          The website is hosted on Vercel. Device alerts use your browser’s
+          push service. Opening address search or creator support takes you to
+          a separate service.
         </p>
         <h2>Cookies and retention</h2>
         <p>

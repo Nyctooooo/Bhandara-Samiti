@@ -128,7 +128,7 @@ export function Footer() {
             Find your next community meal. No account needed to browse.
           </p>
           <Link className="text-link footer-find" href="/bhandaras">
-            Find food nearby →
+            Find food in Delhi →
           </Link>
           <a
             className="text-link footer-linkedin"
@@ -174,7 +174,7 @@ export function Unavailable({ children }: { children?: React.ReactNode }) {
       <strong>We couldn’t load this right now.</strong>
       <p>
         {children ||
-          "Please try again shortly. We only show listings we can verify."}
+          "Please try again shortly. Approved listings will appear when they are available."}
       </p>
       <Link className="text-link" href="/">
         Back to home →

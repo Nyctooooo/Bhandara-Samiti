@@ -11,5 +11,6 @@ export default defineConfig([
     "playwright-report/**",
     "test-results/**",
     "public/vendor/maplibre-worker.js",
+    "public/vendor/maplibre-gl-shared.mjs",
   ]),
 ]);

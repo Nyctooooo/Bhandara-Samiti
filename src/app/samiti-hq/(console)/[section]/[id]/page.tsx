@@ -1,2 +1,4 @@
 import { StaffReview } from "@/components/staff-review";
-export default StaffReview;
+export default function Review(props: { params: Promise<{ section: string; id: string }> }) {
+  return <StaffReview {...props} />;
+}

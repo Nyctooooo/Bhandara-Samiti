@@ -93,7 +93,10 @@ export const listingSchema = z
     }
   });
 export type ListingInput = z.infer<typeof listingSchema>;
-export type Listing = ListingInput & {
+export type Listing = Omit<ListingInput, "latitude" | "longitude"> & {
+  // Public listings do not expose unverified venue coordinates.
+  latitude: number | null;
+  longitude: number | null;
   id: string;
   slug: string;
   confirmed_at: string | null;
@@ -102,7 +105,9 @@ export type Listing = ListingInput & {
   serving_start_time_2?: string | null;
   serving_end_time_2?: string | null;
 };
-export type PrivateListing = Listing & {
+export type PrivateListing = Omit<Listing, "latitude" | "longitude"> & {
+  latitude: number;
+  longitude: number;
   status: string;
   version: number;
   feedback: string;
@@ -267,12 +272,14 @@ export function distanceKm(a: number, b: number, c: number, d: number) {
     Math.cos(a * r) * Math.cos(c * r) * Math.sin(((d - b) * r) / 2) ** 2;
   return 6371 * 2 * Math.atan2(Math.sqrt(n), Math.sqrt(1 - n));
 }
-export function hasValidCoordinates(item: { latitude: number | null; longitude: number | null }) {
+export function hasValidCoordinates<T extends { latitude: number | null; longitude: number | null }>(item: T): item is T & { latitude: number; longitude: number } {
   return typeof item.latitude === "number" && Number.isFinite(item.latitude) &&
     item.latitude >= -90 && item.latitude <= 90 &&
     typeof item.longitude === "number" && Number.isFinite(item.longitude) &&
     item.longitude >= -180 && item.longitude <= 180 &&
-    !(item.latitude === 0 && item.longitude === 0);
+    !(item.latitude === 0 && item.longitude === 0) &&
+    // Quarantine a confirmed incorrect coordinate shared by 21 Delhi listings.
+    !(item.latitude === 28.557163 && item.longitude === 77.163665);
 }
 export function sortByDistance(items: Listing[], point: { latitude: number; longitude: number }) {
   return [...items].sort((a, b) => {
@@ -322,9 +329,13 @@ export function filterListings(items: Listing[], filters: Filters, now = new Dat
       default: return item.recurring || Boolean(item.ends_at && Date.parse(item.ends_at) > now.getTime());
     }
   });
-  const reference = campusReferencePoint(filters.campus);
-  return reference ? sortByDistance(eligible, reference) :
-    eligible.sort((a, b) => a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
+  // Campus tags can prioritize a directly associated listing, but unverified
+  // map pins must not be used to imply geographic proximity.
+  return eligible.sort((a, b) => {
+    const aTagged = Number(Boolean(filters.campus && a.campus === filters.campus));
+    const bTagged = Number(Boolean(filters.campus && b.campus === filters.campus));
+    return bTagged - aTagged || a.title.localeCompare(b.title) || a.id.localeCompare(b.id);
+  });
 }
 export function safeReturn(value: unknown) {
   return typeof value === "string" &&

@@ -126,7 +126,7 @@ describe("public discovery and IST schedule", () => {
     expect(filterListings([closest, far], filterSchema.parse({ category: "bhandara" }), now)).toHaveLength(0);
   });
 
-  it("treats every named campus as a geographic reference, retaining other-tagged listings", () => {
+  it("retains other-tagged listings for every named campus without pin-based ordering", () => {
     for (const [campus, reference] of Object.entries(campusReferencePoints)) {
       const near = { ...regular, id: `${campus}-near`, title: "Near", latitude: reference.latitude + 0.001,
         longitude: reference.longitude + 0.001, campus: "other" as const };
@@ -135,11 +135,11 @@ describe("public discovery and IST schedule", () => {
       const noPin = { ...regular, id: `${campus}-unmapped`, title: "Unmapped",
         latitude: null as unknown as number, longitude: null as unknown as number, campus: "other" as const };
       expect(filterListings([far, noPin, near], filterSchema.parse({ campus }), now)
-        .map((item) => item.id)).toEqual([near.id, far.id, noPin.id]);
+        .map((item) => item.id)).toEqual([far.id, near.id, noPin.id]);
     }
   });
 
-  it("keeps search, category, date and serving filters while sorting from a campus", () => {
+  it("keeps search, category, date and serving filters without coordinate sorting", () => {
     const near = { ...regular, id: "near", title: "Friday community meal", latitude: 28.751,
       longitude: 77.117, campus: "other" as const };
     const far = { ...regular, id: "far", title: "Friday community meal", latitude: 28.61,
@@ -148,7 +148,7 @@ describe("public discovery and IST schedule", () => {
     const rows = [far, otherCategory, near];
     const filters = filterSchema.parse({ campus: "dtu", category: "langar", q: "Friday community",
       date: "2030-09-13", when: "now" });
-    expect(filterListings(rows, filters, now).map((item) => item.id)).toEqual([near.id, far.id]);
+    expect(filterListings(rows, filters, now).map((item) => item.id)).toEqual([far.id, near.id]);
     expect(filterListings(rows, { ...filters, date: "2030-09-14" }, now)).toEqual([]);
     expect(filterListings(rows, { ...filters, when: "soon" }, now)).toEqual([]);
     expect(filterListings(rows, { ...filters, q: "missing" }, now)).toEqual([]);

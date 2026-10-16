@@ -5,7 +5,7 @@ import { getListing } from "@/lib/server/data";
 import { publicClient } from "@/lib/server/supabase";
 import { ListingDetails, publicListingDescription } from "@/components/listing-details";
 import { PageTitle, Unavailable } from "@/components/shell";
-import { TrackDestination } from "@/components/destination-map";
+import { AddressLookup } from "@/components/address-lookup";
 import { ShareButton } from "@/components/tools";
 export async function generateMetadata({
   params,
@@ -42,6 +42,9 @@ export default async function Detail({
       </div>
     );
   if (!item) notFound();
+  const hoursKnown = item.recurring
+    ? Boolean(item.serving_start_time && item.serving_end_time && item.weekdays.length)
+    : Boolean(item.starts_at && item.ends_at);
   const images = await publicClient()
     .from("public_images")
     .select("id,alt")
@@ -50,11 +53,11 @@ export default async function Detail({
   return (
     <div className="section stack">
       <Link className="text-link" href="/bhandaras">
-        ← Back to nearby food
+        ← Back to meal listings
       </Link>
       <PageTitle
         eyebrow="A PLACE AT THE TABLE"
-        title="COME WHILE IT’S SERVING."
+        title={hoursKnown ? "PLAN YOUR VISIT." : "CHECK THE DETAILS."}
       />
       <div className="workspace-grid">
         <div className="form-panel">
@@ -62,13 +65,7 @@ export default async function Detail({
         </div>
         <aside className="aside-card">
           <Image src="/art/campus-pin.png" width={240} height={240} alt="" />
-          <h3>Know where to go.</h3>
-          <p>
-            {item.venue}
-            <br />
-            {item.address}
-          </p>
-          <TrackDestination point={{ latitude: item.latitude, longitude: item.longitude }} />
+          <AddressLookup item={item} />
           <ShareButton title={item.title} />
           <Link className="text-link" href={`/report?listing=${item.id}`}>
             Report incorrect information

@@ -7,7 +7,6 @@ import {
 import { getListings } from "@/lib/server/data";
 import { DiscoveryResults } from "./discovery-results";
 import { TemporalRefresh } from "./temporal-refresh";
-import { UseLocationButton } from "./visitor-location";
 export const servingNowExplanation = "Serving now includes meals scheduled for this IST time. Confirmed now means a recent on-site confirmation; Scheduled now is not live verification.";
 export function FilterForm({ filters, action = "/bhandaras" }: { filters: Filters; action?: string }) {
   return (
@@ -23,7 +22,7 @@ export function FilterForm({ filters, action = "/bhandaras" }: { filters: Filter
         />
       </label>
       <div className="field">
-        <label htmlFor="campus">Campus / area</label>
+        <label htmlFor="campus">Campus association / area</label>
         <select
           id="campus"
           name="campus"
@@ -98,7 +97,7 @@ export async function Finder({
   const result = await getListings(filters);
   const namedCampus = Boolean(filters.campus && filters.campus !== "other");
   return (
-    <section id="find-food" className="section stack" tabIndex={-1}>
+    <section id="find-food" className="section stack finder-section" tabIndex={-1}>
       {(filters.when === "now" || filters.when === "soon") && <TemporalRefresh />}
       <hr className="rule" />
       <div className="finder-top">
@@ -110,17 +109,16 @@ export async function Finder({
         <div className="stack-sm">
           <span className="eyebrow">DISCOVER / DELHI</span>
           <strong>
-            {namedCampus && filters.campus ? `Nearest to ${campuses[filters.campus]}` :
+            {namedCampus && filters.campus ? `${campuses[filters.campus]} area` :
               filters.campus === "other" ? "Other area listings" : "All Delhi"}
           </strong>
           <p className="muted">
             {namedCampus
-              ? "Sorted from the selected campus to listed map pins. Your GPS does not change this order."
+              ? "Listings tagged to this campus appear first. Other Delhi meals remain visible; search a locality to narrow the list."
               : filters.campus === "other"
-                ? "Showing listings tagged Other area. Share your location to sort these nearest first."
-                : "Find free and low-cost community meals across Delhi. Share your location to sort nearest first."}
+                ? "Showing listings tagged Other area. Check each written address before visiting."
+                : "Find free and low-cost community meals across Delhi by venue or locality. Check the written address before visiting."}
           </p>
-          {!compact && !namedCampus && <UseLocationButton />}
         </div>
       </div>
       <FilterForm filters={filters} />
@@ -144,13 +142,13 @@ export async function Finder({
           className="btn outline"
           href={filterURL(filters, {}, "/map")}
         >
-          Map view →
+          Browse addresses →
         </Link>
       </div>
       <p id="serving-now-explanation" className="muted text-sm">
         {servingNowExplanation}
       </p>
-      {result.items.length ? <DiscoveryResults items={result.items} checkedAt={result.checkedAt} compact={compact} campus={filters.campus} /> : (
+      {result.items.length ? <DiscoveryResults items={result.items} checkedAt={result.checkedAt} compact={compact} /> : (
         <div id="meal-results" className="empty" role="region" aria-label="Meal results" tabIndex={-1}>
           <Image src="/art/campus-pin.png" alt="" width={140} height={140} />
           <div className="stack-sm">
@@ -161,7 +159,7 @@ export async function Finder({
             </h3>
             <p className="muted">
               {result.unavailable
-                ? "Nearby listings are temporarily unavailable. Please check back shortly."
+                ? "Meal listings are temporarily unavailable. Please check back shortly."
                 : "No meals match these filters. Try All Delhi or another time."}
             </p>
             <Link
@@ -178,9 +176,7 @@ export async function Finder({
           See all Delhi meals →
         </Link>
       )}
-      <p className="muted text-sm">
-        Distances use listed map pins, which may not mark an entrance. Check the details before travelling.
-      </p>
+      <p className="muted text-sm">Addresses and serving times are listed information, not on-site verification. Confirm details before travelling.</p>
     </section>
   );
 }
