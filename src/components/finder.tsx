@@ -148,7 +148,7 @@ export async function Finder({
       <p id="serving-now-explanation" className="muted text-sm">
         {servingNowExplanation}
       </p>
-      {result.items.length ? <DiscoveryResults items={result.items} checkedAt={result.checkedAt} compact={compact} /> : (
+      {result.items.length ? <DiscoveryResults items={compact ? result.items.slice(0, 3) : result.items} checkedAt={result.checkedAt} /> : (
         <div id="meal-results" className="empty" role="region" aria-label="Meal results" tabIndex={-1}>
           <Image src="/art/campus-pin.png" alt="" width={140} height={140} />
           <div className="stack-sm">

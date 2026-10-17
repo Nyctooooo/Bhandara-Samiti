@@ -53,3 +53,19 @@ export async function getListing(slug: string) {
     return { item: null, unavailable: true };
   }
 }
+
+export async function getPublicImages(listingId: string) {
+  try {
+    const { data, error } = await publicClient()
+      .from("public_images")
+      .select("id,alt")
+      .eq("bhandara_id", listingId)
+      .limit(5);
+    if (error) return [];
+    return (data ?? []).filter((image) =>
+      typeof image.id === "string" && typeof image.alt === "string");
+  } catch {
+    // Images are optional; a media lookup must not take down the listing.
+    return [];
+  }
+}

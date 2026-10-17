@@ -174,37 +174,12 @@ function validateCandidate(candidate) {
   return missing;
 }
 
-function scheduleSignature(record) {
-  const timestamp = (value) => {
-    if (!value) return "";
-    const parsed = value instanceof Date ? value : new Date(value);
-    return Number.isNaN(parsed.getTime()) ? String(value) : parsed.toISOString();
-  };
-  if (record.recurring) {
-    return `recurring:${record.weekdays.join(",")}:${record.serving_start_time ?? ""}:${record.serving_end_time ?? ""}:${record.recurrence_starts_on ?? ""}:${record.recurrence_ends_on ?? ""}`;
-  }
-  return `one-time:${timestamp(record.starts_at)}:${timestamp(record.ends_at)}`;
-}
-
-function distanceKm(left, right) {
-  const latitude = (left.latitude + right.latitude) / 2;
-  return Math.hypot(
-    (left.latitude - right.latitude) * 111.32,
-    (left.longitude - right.longitude) * 111.32 * Math.cos(latitude * Math.PI / 180),
-  );
-}
-
 function hasSafeCoordinates(result) {
   return Boolean(result
     && Number.isFinite(result.latitude)
     && result.latitude >= -90 && result.latitude <= 90
     && Number.isFinite(result.longitude)
     && result.longitude >= -180 && result.longitude <= 180);
-}
-
-function compareLocation(left, right) {
-  if (![left.latitude, left.longitude, right.latitude, right.longitude].every(Number.isFinite)) return true;
-  return distanceKm(left, right) <= 0.25;
 }
 
 function guessServingWindow(raw) {

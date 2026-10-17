@@ -18,7 +18,7 @@ vi.mock("../src/components/visitor-location", () => ({
   UseLocationButton: () => createElement("button", null, "Use my location"),
 }));
 
-import { getListing, getListings } from "../src/lib/server/data";
+import { getListing, getListings, getPublicImages } from "../src/lib/server/data";
 import { GET } from "../src/app/api/bhandaras/route";
 import { GET as GETDetail } from "../src/app/api/bhandaras/[slug]/route";
 import Detail, { generateMetadata } from "../src/app/bhandaras/[slug]/page";
@@ -114,6 +114,23 @@ it("reports a failed public data request as unavailable rather than an empty sea
   const html = renderToStaticMarkup(await Finder({ filters: filterSchema.parse({}) }));
   expect(html).toContain("Meal listings are temporarily unavailable.");
   expect(html).not.toContain("No meals match just yet.");
+});
+
+it("keeps the listing visible when its optional image lookup fails", async () => {
+  mocks.publicClient.mockReturnValue({
+    from: (table: string) => ({
+      select() { return this; }, eq() { return this; },
+      maybeSingle: async () => ({ data: rawRow, error: null }),
+      limit: async () => {
+        if (table === "public_images") throw new Error("media network unavailable");
+        return { data: [], error: null };
+      },
+    }),
+  });
+  expect(await getPublicImages(rawRow.id)).toEqual([]);
+  const html = renderToStaticMarkup(await Detail({ params: Promise.resolve({ slug: listing.slug }) }));
+  expect(html).toContain(listing.title);
+  expectPublic(html);
 });
 
 it("keeps audit metadata out of the public API, detail page, metadata, and map page", async () => {
