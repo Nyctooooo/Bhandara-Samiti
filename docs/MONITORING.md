@@ -33,8 +33,12 @@ issues even before any route-specific instrumentation.
 
 | Path | Schedule | What it does |
 |---|---|---|
-| `/api/jobs/notifications` | every 15 minutes | drains the push queue |
+| `/api/jobs/notifications` | daily, 09:00 | drains the push queue |
 | `/api/jobs/evidence` | daily, 03:00 | deletes expired private evidence |
+
+Both schedules are daily because the Vercel Hobby plan rejects anything more
+frequent. On Pro, change the notifications path to `*/15 * * * *` so alerts are
+not held for a day.
 
 Both require `CRON_SECRET` in the environment; Vercel sends it as
 `Authorization: Bearer $CRON_SECRET`. Check **Vercel → Cron Jobs** weekly for
