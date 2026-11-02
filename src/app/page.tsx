@@ -29,7 +29,7 @@ export default function Home() {
           </p>
           <div className="row">
             <Link className="btn" href="#find-food">Find food →</Link>
-            <Link className="btn outline" href="#find-food">
+            <Link className="btn outline" href="#campus">
               Choose campus / area
             </Link>
           </div>
@@ -84,7 +84,7 @@ export default function Home() {
         </p>
         <div className="row">
           <Link className="btn" href="#find-food">Find food →</Link>
-          <Link className="btn outline" href="#find-food">
+          <Link className="btn outline" href="#campus">
             Choose campus / area
           </Link>
         </div>

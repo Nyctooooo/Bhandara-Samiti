@@ -5,14 +5,14 @@ test("address-first public navigation, search and filters work", async ({ page }
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /FREE & LOW-COST.*IN DELHI/s })).toBeVisible();
   await expect(page).toHaveTitle(/Free & low-cost community meals/);
-  await expect(page.getByLabel("Campus association / area")).toHaveValue("");
-  await page.getByLabel("Campus association / area").selectOption("dtu");
+  await expect(page.getByLabel("Prioritise campus / area")).toHaveValue("");
+  await page.getByLabel("Prioritise campus / area").selectOption("dtu");
   await page.getByLabel("When").selectOption("today");
   await page.getByRole("button", { name: "Find food →" }).click();
   await expect(page).toHaveURL(/campus=dtu/);
   await expect(page.getByLabel("When")).toHaveValue("today");
   await page.goto("/bhandaras");
-  await expect(page.getByLabel("Campus association / area")).toHaveValue("");
+  await expect(page.getByLabel("Prioritise campus / area")).toHaveValue("");
   await page.getByLabel("Search", { exact: true }).fill("Bangla Sahib");
   await page.getByRole("button", { name: "Find food →" }).click();
   await expect(page).toHaveURL(/q=Bangla/);
@@ -37,7 +37,7 @@ test("public details never present stored coordinates as verified pins", async (
 test("campus selection keeps Delhi listings without GPS ranking", async ({ page }) => {
   for (const campus of ["dtu", "nsut-main", "igdtuw"]) {
     await page.goto(`/bhandaras?campus=${campus}`);
-    await expect(page.getByLabel("Campus association / area")).toHaveValue(campus);
+    await expect(page.getByLabel("Prioritise campus / area")).toHaveValue(campus);
     await expect(page.locator("#meal-results article.card")).toHaveCount(58);
     await expect(page.getByText(/tagged to this campus appear first/)).toBeVisible();
     await page.goto(`/map?campus=${campus}`);

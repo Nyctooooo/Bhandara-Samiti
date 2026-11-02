@@ -22,19 +22,24 @@ export function FilterForm({ filters, action = "/bhandaras" }: { filters: Filter
         />
       </label>
       <div className="field">
-        <label htmlFor="campus">Campus association / area</label>
+        <label htmlFor="campus">Prioritise campus / area</label>
         <select
           id="campus"
           name="campus"
           defaultValue={filters.campus ?? ""}
+          aria-describedby="campus-priority-explanation"
         >
-          <option value="">All areas</option>
+          <option value="">No preference (all Delhi)</option>
           {Object.entries(campuses).map(([id, name]) => (
             <option key={id} value={id}>
               {name}
             </option>
           ))}
         </select>
+        <p id="campus-priority-explanation" className="muted text-sm">
+          Sorts listings tagged to this campus first. It does not hide meals
+          elsewhere in Delhi.
+        </p>
       </div>
       <div className="field">
         <label htmlFor="when">When</label>
