@@ -10,9 +10,9 @@ The 17 October 2026 release is documented separately in [RESUME_EVIDENCE.md](RES
 
 ## Two sets of numbers, and why they differ
 
-`RESUME_EVIDENCE.md` was measured on the release machine on 17 October 2026. The table below was measured on the `fix/public-listing-polish` branch on 3 November 2026, which sits on top of that release. They are not contradictory; they are different points in time:
+`RESUME_EVIDENCE.md` was measured on the release machine on 17 October 2026. The table below was measured in this tree on 3 November 2026, on top of that release. They are not contradictory; they are different points in time:
 
-- The test count moved from 245 to 263 because tests were added.
+- The test count moved from 245 to 265 because tests were added.
 - "0 known advisories" was recorded at release; `npm audit` now reports advisories published after that date.
 
 Where the two files disagree, treat `RESUME_EVIDENCE.md` as the release record and this file as the current tree's measurement.
