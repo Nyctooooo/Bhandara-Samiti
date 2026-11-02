@@ -11,73 +11,77 @@ import { TemporalRefresh } from "./temporal-refresh";
 export const servingNowExplanation = "Serving now includes meals scheduled for this IST time. Confirmed now means a recent on-site confirmation; Scheduled now is not live verification.";
 export function FilterForm({ filters, action = "/bhandaras" }: { filters: Filters; action?: string }) {
   return (
-    <form action={action} className="filters" role="search">
-      {filters.regular && <input type="hidden" name="regular" value="true" />}
-      <label className="field search-field">
-        Search
-        <input
-          name="q"
-          defaultValue={filters.q}
-          placeholder="Venue, locality or city"
-          maxLength={100}
-        />
-      </label>
-      <div className="field">
-        <label htmlFor="campus">Prioritise campus / area</label>
-        <select
-          id="campus"
-          name="campus"
-          defaultValue={filters.campus ?? ""}
-          aria-describedby="campus-priority-explanation"
-        >
-          <option value="">No preference (all Delhi)</option>
-          {Object.entries(campuses).map(([id, name]) => (
-            <option key={id} value={id}>
-              {name}
-            </option>
-          ))}
-        </select>
-        <p id="campus-priority-explanation" className="muted text-sm">
-          Sorts listings tagged to this campus first. It does not hide meals
-          elsewhere in Delhi.
-        </p>
-      </div>
-      <div className="field">
-        <label htmlFor="when">When</label>
-        <select
-          id="when"
-          name="when"
-          defaultValue={filters.when}
-          aria-describedby="serving-now-explanation"
-        >
-          {[
-            ["all", "All meals"],
-            ["now", "Serving now"],
-            ["soon", "Starting soon"],
-            ["today", "Today"],
-            ["upcoming", "Upcoming"],
-          ].map(([id, label]) => (
-            <option key={id} value={id}>
-              {label}
-            </option>
-          ))}
-        </select>
-      </div>
-      <label className="field">
-        Category
-        <select name="category" defaultValue={filters.category ?? ""}>
-          <option value="">All meals</option>
-          <option value="bhandara">Bhandara</option>
-          <option value="langar">Langar</option>
-          <option value="community-meal">Community meal</option>
-        </select>
-      </label>
-      <label className="field">
-        Date
-        <input type="date" name="date" defaultValue={filters.date} />
-      </label>
-      <button className="btn">Find food →</button>
-    </form>
+    <>
+      <form action={action} className="filters" role="search">
+        {filters.regular && <input type="hidden" name="regular" value="true" />}
+        <div className="field search-field">
+          <label htmlFor="q">Search</label>
+          <input
+            id="q"
+            name="q"
+            defaultValue={filters.q}
+            placeholder="Venue, locality or city"
+            maxLength={100}
+          />
+        </div>
+        <div className="field">
+          <label htmlFor="campus">Prioritise campus / area</label>
+          <select
+            id="campus"
+            name="campus"
+            defaultValue={filters.campus ?? ""}
+            aria-describedby="campus-priority-explanation"
+          >
+            <option value="">No preference</option>
+            {Object.entries(campuses).map(([id, name]) => (
+              <option key={id} value={id}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="when">When</label>
+          <select
+            id="when"
+            name="when"
+            defaultValue={filters.when}
+            aria-describedby="serving-now-explanation"
+          >
+            {[
+              ["all", "All meals"],
+              ["now", "Serving now"],
+              ["soon", "Starting soon"],
+              ["today", "Today"],
+              ["upcoming", "Upcoming"],
+            ].map(([id, label]) => (
+              <option key={id} value={id}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="category">Category</label>
+          <select id="category" name="category" defaultValue={filters.category ?? ""}>
+            <option value="">All meals</option>
+            <option value="bhandara">Bhandara</option>
+            <option value="langar">Langar</option>
+            <option value="community-meal">Community meal</option>
+          </select>
+        </div>
+        <div className="field">
+          <label htmlFor="date">Date</label>
+          <input id="date" type="date" name="date" defaultValue={filters.date} />
+        </div>
+        <button className="btn">Find food →</button>
+      </form>
+      {/* Kept outside the grid so the hint cannot change row alignment. */}
+      <p id="campus-priority-explanation" className="muted text-sm">
+        Sorts listings tagged to this campus first. It does not hide meals
+        elsewhere in Delhi.
+      </p>
+    </>
   );
 }
 export function filterURL(
