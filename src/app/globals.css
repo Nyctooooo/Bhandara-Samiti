@@ -2813,6 +2813,25 @@ html[data-motion="off"] .shell .btn {
   padding-top: 14px;
   border-top: 1px dashed rgb(0 0 0 / 22%);
 }
+.copy-field {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: stretch;
+}
+.copy-field input {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--ink);
+  background: var(--paper);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 12px;
+}
+.confirm-page {
+  min-height: 60vh;
+  justify-content: center;
+}
 
 /* ------------------------------------------------------------------
    Motion system

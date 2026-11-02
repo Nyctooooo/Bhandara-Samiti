@@ -7,6 +7,9 @@ import { formatDate, formatServingWindows, formatTime, uuid, type PrivateListing
 import { requireAdmin, requireModerator } from "@/lib/server/guards";
 import { ApiForm, CommandButton } from "@/components/forms";
 import { ListingDetails } from "@/components/listing-details";
+import { CopyField } from "@/components/copy-field";
+import { confirmUrl } from "@/lib/confirm";
+import { origin } from "@/lib/server/supabase";
 import { PageTitle, Unavailable } from "@/components/shell";
 
 export async function ReviewQueue({
@@ -357,6 +360,10 @@ async function ListingReview({ item, moderation }: { item: PrivateListing; moder
     who.db.from("contributors").select("organization,trust").eq("id", item.contributor_id).maybeSingle(),
   ]);
   const historyRows = history.data as unknown as { id: string; decision: string; feedback: string; private_note?: string }[] | null;
+  // Owners can hand a host a one-tap link; moderators cannot mint one.
+  const confirmLink = moderation
+    ? null
+    : await who.db.rpc("mint_confirmation_link", { p_listing_id: item.id });
   return (
     <>
       <div className="workspace-grid">
@@ -366,6 +373,22 @@ async function ListingReview({ item, moderation }: { item: PrivateListing; moder
             Review status: {item.status}
           </span>
           <ListingDetails item={item} />
+          {confirmLink?.data && (
+            <section className="stack-sm" aria-label="Host confirmation link">
+              <h3>Host confirmation link</h3>
+              <p className="muted text-sm">
+                Send this to the host. One tap records “still serving” without
+                an account, and the link works once.
+              </p>
+              <CopyField value={confirmUrl(origin(), String(confirmLink.data))} />
+            </section>
+          )}
+          {confirmLink?.error && (
+            <p className="muted text-sm">
+              Confirmation links start working after migration
+              202611030002 is applied.
+            </p>
+          )}
           {(!item.postal_code || (item.recurring && (!item.serving_start_time || !item.serving_end_time || item.weekdays.length === 0))) && <section className="stack-sm" aria-label="Information to verify">
             <h3>Information to verify</h3>
             {!item.postal_code && <p>PIN not available</p>}
