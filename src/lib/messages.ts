@@ -40,6 +40,7 @@ const hindi: Record<string, string> = {
   Terms: "नियम",
   Guidelines: "दिशानिर्देश",
   "ONE TABLE. MANY PLATES.": "एक मेज़। कई थालियाँ।",
+  "COME HUNGRY.": "भूखे आइए।",
   "Find your next community meal. No account needed to browse.":
     "अपना अगला सामुदायिक भोजन खोजें। देखने के लिए खाते की ज़रूरत नहीं।",
   "Find food in Delhi →": "दिल्ली में खाना खोजें →",

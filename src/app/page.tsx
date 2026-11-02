@@ -60,9 +60,7 @@ export default async function Home() {
             preload
           />
           <span className="sticker">
-            ONE TABLE.
-            <br />
-            MANY PLATES.
+            {t("ONE TABLE. MANY PLATES.")}
           </span>
         </div>
       </section>
@@ -90,11 +88,7 @@ export default async function Home() {
             sizes="(max-width:700px) 65vw, 1px"
             preload
           />
-          <span className="sticker">
-            COME
-            <br />
-            HUNGRY.
-          </span>
+          <span className="sticker">{t("COME HUNGRY.")}</span>
         </div>
         <p className="muted">
           {t("Find free and low-cost community meals across Delhi. Check the address and serving details before you go.")}

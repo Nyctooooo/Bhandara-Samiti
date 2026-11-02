@@ -3,6 +3,13 @@
 @import "@fontsource/manrope/latin-400.css";
 @import "@fontsource/manrope/latin-700.css";
 @import "@fontsource/ibm-plex-mono/latin-500.css";
+/* Devanagari faces: Plex for interface text (pairs with Plex Mono), Baloo for
+   the heavy poster headlines that Anton cannot render. */
+@import "@fontsource/ibm-plex-sans-devanagari/devanagari-400.css";
+@import "@fontsource/ibm-plex-sans-devanagari/devanagari-600.css";
+@import "@fontsource/ibm-plex-sans-devanagari/devanagari-700.css";
+@import "@fontsource/baloo-2/devanagari-700.css";
+@import "@fontsource/baloo-2/latin-700.css";
 @theme {
   --color-paper: #f3f0e8;
   --color-ink: #24241f;
@@ -37,6 +44,52 @@ body {
   color: var(--ink);
   font-family: "Manrope", sans-serif;
   line-height: 1.5;
+}
+
+/* ---------------------------------------------------------------
+   Devanagari typography
+   Manrope and Anton carry no Devanagari glyphs, so Hindi used to fall
+   back to whatever the device provided — usually a thin system font
+   that fought the posters. These faces carry the script properly and
+   the Hindi headings are given a little more room, because Devanagari
+   stacks marks above and below the baseline.
+   --------------------------------------------------------------- */
+html[lang="hi"] body {
+  font-family: "IBM Plex Sans Devanagari", "Manrope", sans-serif;
+  line-height: 1.62;
+}
+html[lang="hi"] h1,
+html[lang="hi"] h2,
+html[lang="hi"] h3,
+html[lang="hi"] .display,
+html[lang="hi"] .hero h1,
+html[lang="hi"] .mobile-hero h1,
+html[lang="hi"] .poster h2 {
+  font-family: "Baloo 2", "IBM Plex Sans Devanagari", sans-serif;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.22;
+}
+html[lang="hi"] .hero h1 {
+  font-size: clamp(46px, 5.6vw, 82px);
+}
+html[lang="hi"] h1 {
+  font-size: clamp(38px, 4.4vw, 62px);
+}
+html[lang="hi"] h2 {
+  font-size: clamp(30px, 3.3vw, 46px);
+}
+html[lang="hi"] .eyebrow,
+html[lang="hi"] .mono {
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+html[lang="hi"] .sticker,
+html[lang="hi"] .footer-stamp {
+  font-family: "Baloo 2", "IBM Plex Sans Devanagari", sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
 }
 h1,
 h2,
