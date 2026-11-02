@@ -5,7 +5,10 @@ import { filterSchema } from "../src/lib/domain";
 import { listing } from "./fixtures";
 
 const mocks = vi.hoisted(() => ({ getListings: vi.fn(), results: vi.fn() }));
-vi.mock("../src/lib/server/data", () => ({ getListings: mocks.getListings }));
+vi.mock("../src/lib/server/data", () => ({
+  getListings: mocks.getListings,
+  getAreas: async () => ["Dwarka"],
+}));
 vi.mock("../src/components/discovery-results", () => ({
   DiscoveryResults: (props: unknown) => {
     mocks.results(props);

@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { campuses, filterSchema } from "@/lib/domain";
-import { getListings } from "@/lib/server/data";
+import { filterSchema } from "@/lib/domain";
+import { getAreas, getListings } from "@/lib/server/data";
 import { FilterForm, LoadMore, filterURL, servingNowExplanation } from "@/components/finder";
 import { DiscoveryResults } from "@/components/discovery-results";
 import { TemporalRefresh } from "@/components/temporal-refresh";
@@ -18,15 +18,14 @@ export default async function MapPage({ searchParams }: {
   const result = await getListings(filters);
   const total = result.items.length;
   const shown = Math.min(total, visibleFrom(raw.show));
-  const namedCampus = Boolean(filters.campus && filters.campus !== "other");
   return <div className="section stack address-directory">
     {(filters.when === "now" || filters.when === "soon") && <TemporalRefresh />}
     <PageTitle eyebrow="DELHI / MEAL ADDRESSES" title="FIND THE ADDRESS.">
-      <p>{namedCampus && filters.campus ? `${campuses[filters.campus]}-tagged listings appear first; all other Delhi listings remain visible.` :
-        filters.campus === "other" ? "Showing listings tagged Other area." :
-          "Browse approved free and low-cost meals by their written venue and address. Exact map pins are unavailable until locations are verified."}</p>
+      <p>{filters.area
+        ? `Every approved meal written in ${filters.area}. Clear the area filter to browse all of Delhi.`
+        : "Browse approved free and low-cost meals by their written venue and address. Exact map pins are unavailable until locations are verified."}</p>
     </PageTitle>
-    <FilterForm filters={filters} action="/map" />
+    <FilterForm filters={filters} areas={await getAreas()} action="/map" />
     <div className="row"><Link href={filterURL(filters)} className="btn outline">List view →</Link></div>
     <p id="serving-now-explanation" className="muted text-sm">{servingNowExplanation}</p>
     {result.unavailable ? <Unavailable /> : result.items.length ? <>

@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Finder } from "@/components/finder";
 import { filterSchema } from "@/lib/domain";
+import { getAreas } from "@/lib/server/data";
 export const dynamic = "force-dynamic";
-export default function Home() {
+export default async function Home() {
   const coffee = process.env.BUY_ME_A_COFFEE_URL;
   const coffeeURL =
     coffee &&
@@ -96,7 +97,7 @@ export default function Home() {
           ),
         )}
       </div>
-      <Finder filters={filterSchema.parse({})} compact />
+      <Finder filters={filterSchema.parse({})} areas={await getAreas()} compact />
       <section className="section posters home-features">
         <article className="poster violet regular-feature">
           <span className="eyebrow">01 / REGULAR PLACES</span>

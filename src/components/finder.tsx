@@ -1,19 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  campuses,
   type Filters,
 } from "@/lib/domain";
-import { getListings } from "@/lib/server/data";
+import { getAreas, getListings } from "@/lib/server/data";
 import { INITIAL_VISIBLE, VISIBLE_STEP, listHref } from "@/lib/pagination";
 import { DiscoveryResults } from "./discovery-results";
 import { TemporalRefresh } from "./temporal-refresh";
 export const servingNowExplanation = "Serving now includes meals scheduled for this IST time. Confirmed now means a recent on-site confirmation; Scheduled now is not live verification.";
-export function FilterForm({ filters, action = "/bhandaras" }: { filters: Filters; action?: string }) {
+export function FilterForm({ filters, areas, action = "/bhandaras" }: { filters: Filters; areas: string[]; action?: string }) {
   return (
     <>
       <form action={action} className="filters" role="search">
         {filters.regular && <input type="hidden" name="regular" value="true" />}
+        {filters.campus && <input type="hidden" name="campus" value={filters.campus} />}
         <div className="field search-field">
           <label htmlFor="q">Search</label>
           <input
@@ -25,16 +25,16 @@ export function FilterForm({ filters, action = "/bhandaras" }: { filters: Filter
           />
         </div>
         <div className="field">
-          <label htmlFor="campus">Prioritise campus / area</label>
+          <label htmlFor="area">Area / neighbourhood</label>
           <select
-            id="campus"
-            name="campus"
-            defaultValue={filters.campus ?? ""}
-            aria-describedby="campus-priority-explanation"
+            id="area"
+            name="area"
+            defaultValue={filters.area ?? ""}
+            aria-describedby="area-explanation"
           >
-            <option value="">No preference</option>
-            {Object.entries(campuses).map(([id, name]) => (
-              <option key={id} value={id}>
+            <option value="">All Delhi</option>
+            {areas.map((name) => (
+              <option key={name} value={name}>
                 {name}
               </option>
             ))}
@@ -77,9 +77,9 @@ export function FilterForm({ filters, action = "/bhandaras" }: { filters: Filter
         <button className="btn">Find food →</button>
       </form>
       {/* Kept outside the grid so the hint cannot change row alignment. */}
-      <p id="campus-priority-explanation" className="muted text-sm">
-        Sorts listings tagged to this campus first. It does not hide meals
-        elsewhere in Delhi.
+      <p id="area-explanation" className="muted text-sm">
+        Shows only meals whose written address is in this area. Clear it to see
+        all of Delhi.
       </p>
     </>
   );
@@ -91,7 +91,7 @@ export function filterURL(
 ) {
   const params = new URLSearchParams();
   const values = { ...f, ...overrides };
-  for (const key of ["q", "campus", "when", "category", "regular", "date"] as const) {
+  for (const key of ["q", "area", "campus", "when", "category", "regular", "date"] as const) {
     const value = values[key];
     if (value !== undefined && value !== "" && value !== "all") params.set(key, String(value));
   }
@@ -110,9 +110,11 @@ export function LoadMore({
 }) {
   if (total <= shown)
     return (
-      <p className="muted text-sm">
-        Showing all {total} meal{total === 1 ? "" : "s"}.
-      </p>
+      <div className="load-more">
+        <p className="muted text-sm">
+          Showing all {total} meal{total === 1 ? "" : "s"}.
+        </p>
+      </div>
     );
   const step = Math.min(VISIBLE_STEP, total - shown);
   return (
@@ -133,20 +135,24 @@ export function LoadMore({
 }
 export async function Finder({
   filters,
+  areas,
   compact = false,
   visible = INITIAL_VISIBLE,
   path = "/bhandaras",
 }: {
   filters: Filters;
+  /** Defaults to the distinct localities in the catalogue. */
+  areas?: string[];
   compact?: boolean;
   visible?: number;
   path?: string;
 }) {
   const result = await getListings(filters);
+  const areaOptions = areas ?? (await getAreas());
   const total = result.items.length;
   const shown = compact ? Math.min(total, 3) : Math.min(total, visible);
   const items = result.items.slice(0, shown);
-  const namedCampus = Boolean(filters.campus && filters.campus !== "other");
+  const namedArea = Boolean(filters.area);
   return (
     <section id="find-food" className="section stack finder-section" tabIndex={-1}>
       {(filters.when === "now" || filters.when === "soon") && <TemporalRefresh />}
@@ -159,20 +165,15 @@ export async function Finder({
         </h2>
         <div className="stack-sm">
           <span className="eyebrow">DISCOVER / DELHI</span>
-          <strong>
-            {namedCampus && filters.campus ? `${campuses[filters.campus]} area` :
-              filters.campus === "other" ? "Other area listings" : "All Delhi"}
-          </strong>
+          <strong>{namedArea ? filters.area : "All Delhi"}</strong>
           <p className="muted">
-            {namedCampus
-              ? "Listings tagged to this campus appear first. Other Delhi meals remain visible; search a locality to narrow the list."
-              : filters.campus === "other"
-                ? "Showing listings tagged Other area. Check each written address before visiting."
-                : "Find free and low-cost community meals across Delhi by venue or locality. Check the written address before visiting."}
+            {namedArea
+              ? `Every approved meal written in ${filters.area}. Clear the area filter to see all of Delhi.`
+              : "Find free and low-cost community meals across Delhi by venue or locality. Check the written address before visiting."}
           </p>
         </div>
       </div>
-      <FilterForm filters={filters} />
+      <FilterForm filters={filters} areas={areaOptions} />
       <div className="filter-tabs">
         {[
           ["now", "Serving now"],

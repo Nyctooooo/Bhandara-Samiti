@@ -1,7 +1,33 @@
 import "server-only";
+import { cache } from "react";
 import { publicClient } from "./supabase";
 import { filterListings, type Filters, type Listing } from "../domain";
 import { publicListingDescription } from "../public-description";
+
+/**
+ * The distinct written localities in the approved catalogue, for the
+ * neighbourhood filter. Cached per request so every Finder on a page shares one
+ * query.
+ */
+export const getAreas = cache(async function getAreas(): Promise<string[]> {
+  try {
+    const { data, error } = await publicClient()
+      .from("public_bhandaras")
+      .select("locality")
+      .limit(1000);
+    if (error) throw error;
+    const seen = new Map<string, string>();
+    for (const row of (data ?? []) as { locality: string | null }[]) {
+      const name = (row.locality ?? "").trim();
+      if (!name) continue;
+      const key = name.toLocaleLowerCase();
+      if (!seen.has(key)) seen.set(key, name);
+    }
+    return [...seen.values()].sort((a, b) => a.localeCompare(b));
+  } catch {
+    return [];
+  }
+});
 
 function publicListing(row: Listing): Listing {
   return {

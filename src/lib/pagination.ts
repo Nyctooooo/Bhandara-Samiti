@@ -1,6 +1,6 @@
 import type { Filters } from "./domain";
 
-const FILTER_KEYS = ["q", "campus", "when", "category", "regular", "date"] as const;
+const FILTER_KEYS = ["q", "area", "campus", "when", "category", "regular", "date"] as const;
 
 /** Cards shown before the reader asks for more. */
 export const INITIAL_VISIBLE = 6;

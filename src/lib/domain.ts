@@ -163,6 +163,9 @@ export const reportSchema = z.strictObject({
 export const filterSchema = z.object({
   q: z.string().trim().max(100).default(""),
   campus: campusSchema.optional(),
+  // Neighbourhood filter. Campus tags exist in the schema but the catalogue is
+  // almost entirely "other", so the working filter has to be the locality.
+  area: z.string().trim().max(80).optional(),
   when: z.enum(["all", "now", "soon", "today", "upcoming"]).default("all"),
   category: z.enum(["bhandara", "langar", "community-meal"]).optional(),
   regular: z.enum(["true"]).optional(),
@@ -313,6 +316,12 @@ export function filterListings(items: Listing[], filters: Filters, now = new Dat
   };
   const eligible = items.filter((item) => {
     if (filters.campus === "other" && item.campus !== "other") return false;
+    if (
+      filters.area &&
+      item.locality.trim().toLocaleLowerCase() !==
+        filters.area.trim().toLocaleLowerCase()
+    )
+      return false;
     if (filters.category && item.category !== filters.category) return false;
     if (filters.regular === "true" && !item.recurring) return false;
     if (terms.length && !terms.every((term) =>

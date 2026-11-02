@@ -159,9 +159,14 @@ it("keeps audit metadata out of the public API, detail page, metadata, and map p
   expect(mapHtml).not.toContain("discovery-map");
   expect(mapHtml).toContain("Scheduled now is not live verification");
   expect(mapHtml).not.toContain('value="nsut-main" selected=""');
+  // The working filter is the neighbourhood, because every listing is campus
+  // "other"; a campus URL from an older link must not break the page.
   const campusMapHtml = renderToStaticMarkup(await MapPage({ searchParams: Promise.resolve({ campus: "dtu" }) }));
-  expect(campusMapHtml).toContain("DTU-tagged listings appear first");
+  expect(campusMapHtml).toContain('name="area"');
+  expect(campusMapHtml).toContain('value="dtu"');
+  const areaMapHtml = renderToStaticMarkup(await MapPage({ searchParams: Promise.resolve({ area: "Dwarka" }) }));
+  expect(areaMapHtml).toContain("Every approved meal written in Dwarka");
   const campusListHtml = renderToStaticMarkup(await Finder({ filters: filterSchema.parse({ campus: "dtu" }) }));
   expect(campusListHtml).toContain(listing.title);
-  expect(campusListHtml).toContain("DTU area");
+  expect(campusListHtml).toContain("All Delhi");
 });

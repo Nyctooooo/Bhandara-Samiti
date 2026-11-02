@@ -5,14 +5,14 @@ test("address-first public navigation, search and filters work", async ({ page }
   await page.goto("/");
   await expect(page.getByRole("heading", { name: /FREE & LOW-COST.*IN DELHI/s })).toBeVisible();
   await expect(page).toHaveTitle(/Free & low-cost community meals/);
-  await expect(page.getByLabel("Prioritise campus / area")).toHaveValue("");
-  await page.getByLabel("Prioritise campus / area").selectOption("dtu");
+  await expect(page.getByLabel("Area / neighbourhood")).toHaveValue("");
+  await page.getByLabel("Area / neighbourhood").selectOption({ index: 1 });
   await page.getByLabel("When").selectOption("today");
   await page.getByRole("button", { name: "Find food →" }).click();
-  await expect(page).toHaveURL(/campus=dtu/);
+  await expect(page).toHaveURL(/area=/);
   await expect(page.getByLabel("When")).toHaveValue("today");
   await page.goto("/bhandaras");
-  await expect(page.getByLabel("Prioritise campus / area")).toHaveValue("");
+  await expect(page.getByLabel("Area / neighbourhood")).toHaveValue("");
   await page.getByLabel("Search", { exact: true }).fill("Bangla Sahib");
   await page.getByRole("button", { name: "Find food →" }).click();
   await expect(page).toHaveURL(/q=Bangla/);
@@ -47,16 +47,30 @@ test("public details never present stored coordinates as verified pins", async (
   await expect(page.getByText(/too broad for a reliable map search/)).toBeVisible();
 });
 
-test("campus selection keeps Delhi listings without GPS ranking", async ({ page }) => {
-  for (const campus of ["dtu", "nsut-main", "igdtuw"]) {
-    await page.goto(`/bhandaras?campus=${campus}`);
-    await expect(page.getByLabel("Prioritise campus / area")).toHaveValue(campus);
-    await expect(page.locator("#meal-results article.card")).toHaveCount(6);
-    await expect(page.getByText("Showing 6 of 58 meals.")).toBeVisible();
-    await expect(page.getByText(/tagged to this campus appear first/)).toBeVisible();
-    await page.goto(`/map?campus=${campus}`);
-    await expect(page.locator("#meal-results article.card")).toHaveCount(6);
-  }
+test("the area filter narrows the list to one neighbourhood", async ({ page }) => {
+  await page.goto("/bhandaras");
+  const select = page.getByLabel("Area / neighbourhood");
+  const values = await select
+    .locator("option")
+    .evaluateAll((options) =>
+      options.map((option) => (option as HTMLOptionElement).value).filter(Boolean),
+    );
+  expect(values.length).toBeGreaterThan(5);
+  const area = values[0];
+  await select.selectOption(area);
+  await page.getByRole("button", { name: "Find food →" }).click();
+  await expect
+    .poll(() => new URL(page.url()).searchParams.get("area"))
+    .toBe(area);
+  await expect(page.locator(".finder-top strong")).toHaveText(area);
+  await expect(page.getByText(new RegExp(`Every approved meal written in ${area}`))).toBeVisible();
+  const cards = await page.locator("#meal-results article.card").count();
+  expect(cards).toBeGreaterThan(0);
+  expect(cards).toBeLessThanOrEqual(6);
+  await expect(page.getByText(/Showing (?:all )?\d+(?: of \d+)? meals?\./)).toBeVisible();
+  await page.goto(`/map?area=${encodeURIComponent(area)}`);
+  await expect(page.locator("#meal-results article.card")).toHaveCount(cards);
+  await expect(page.getByText(new RegExp(`Every approved meal written in ${area}`))).toBeVisible();
 });
 
 test("an unmatched search offers a clear way back to all meals", async ({ page }) => {
