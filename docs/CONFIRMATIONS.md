@@ -33,11 +33,23 @@ route only validates the token's shape and forwards the answer.
 ## Required setup
 
 The flow needs migration **`202611030002_serving_confirmation_links.sql`**
-applied to the database:
+applied to the database.
+
+Use the Supabase CLI against the **production** project:
 
 ```sh
-supabase db push          # or your usual migration command
+supabase link --project-ref <production-ref>
+supabase db push --dry-run   # expect only 202611030001 and 202611030002
+supabase db push
 ```
+
+**Do not use `npm run db:migrate` for this.** It reads
+`private.schema_migrations`, which stopped being updated on 2026-09-14 (it holds
+9 rows while production has applied 22). Running it would replay roughly
+fourteen migrations that Supabase already applied by CLI. Also note that
+`supabase/.temp/linked-project.json` currently points at the **trial** project
+(`bhandara tria`), not the production one, so link production explicitly before
+pushing.
 
 Until it is applied:
 
