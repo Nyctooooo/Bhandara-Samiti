@@ -52,7 +52,11 @@ Run on Node.js 22.12 or newer. `npm run build` needs to write `public/vendor/map
 ## Scope notes
 
 - `release-evidence-*/`, `audit-output-*/` and `.venv/` are local scratch directories and are ignored by Git and by ESLint.
-- `supabase/migrations/202611030001_readable_listing_slugs.sql` gives new listings a readable slug. It is written but **not applied** to any database here, and the optional backfill for existing rows is commented out because it changes published URLs.
+- `supabase/migrations/202611030001_readable_listing_slugs.sql` and
+  `202611030002_serving_confirmation_links.sql` are **applied to production**
+  (3 November 2026, recorded in `supabase_migrations`). New listings get readable
+  slugs; the backfill for the existing 58 stays commented out because it would
+  change published URLs.
 - The experimental India boundary preview (`src/app/india-preview/`) and the owner location-correction feature are deliberately kept out of the release; the README documents both as deferred.
 
 For architecture, database, security and deployment notes, see [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/DATABASE.md](docs/DATABASE.md), [docs/SECURITY.md](docs/SECURITY.md) and [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).

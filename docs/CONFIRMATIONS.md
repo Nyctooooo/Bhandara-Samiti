@@ -30,32 +30,42 @@ hosts accounts.
 Every rule lives in `public.confirm_serving_via_link`, not in the API route. The
 route only validates the token's shape and forwards the answer.
 
-## Required setup
+## Applied state
 
-The flow needs migration **`202611030002_serving_confirmation_links.sql`**
-applied to the database.
+Both migrations are **applied to production** (3 November 2026) and recorded in
+`supabase_migrations.schema_migrations`, which now holds 26 rows:
 
-Use the Supabase CLI against the **production** project:
+- `202611030001_readable_listing_slugs`
+- `202611030002_serving_confirmation_links`
 
-```sh
-supabase link --project-ref <production-ref>
-supabase db push --dry-run   # expect only 202611030001 and 202611030002
-supabase db push
-```
+Verified against the live database:
 
-**Do not use `npm run db:migrate` for this.** It reads
-`private.schema_migrations`, which stopped being updated on 2026-09-14 (it holds
-9 rows while production has applied 22). Running it would replay roughly
-fourteen migrations that Supabase already applied by CLI. Also note that
-`supabase/.temp/linked-project.json` currently points at the **trial** project
-(`bhandara tria`), not the production one, so link production explicitly before
-pushing.
+| Check | Result |
+|---|---|
+| `private.confirmation_links` | exists |
+| `confirmation_target`, `confirm_serving_via_link`, `mint_confirmation_link` | exist |
+| `bhandaras_readable_slug` trigger | present |
+| One-tap submission (live site) | 303 → `?done=not_serving`, `serving_ended_at` set, version incremented, link consumed once |
+| Reusing a consumed link | refused: "This confirmation was already recorded" |
+| Confirming at 03:30 IST for an 11:00 session | refused: "There is no serving session nearby to confirm" |
+| Slug derivation | `atal-canteen-opposite-25-block-trilokpuri-trilokpuri-789961` |
 
-Until it is applied:
+### Two traps worth remembering
 
-- the confirmation link panel in `samiti-hq` explains that links start working
-  after the migration;
-- `/confirm/<token>` renders "THIS LINK IS NOT ACTIVE" rather than an error.
+- **Do not use `npm run db:migrate` here.** The repo runner reads
+  `private.schema_migrations`, which stopped being updated on 2026-09-14 (9 rows
+  while Supabase records 26). It would replay roughly fourteen migrations that
+  are already applied.
+- **`supabase/.temp/linked-project.json` points at the trial project**
+  (`bhandara tria`), not production. Link production explicitly before any
+  `supabase db push`.
+
+## Still opt-in
+
+The readable-slug **backfill** for the 58 existing listings stays commented out
+in `202611030001_readable_listing_slugs.sql`. New listings get readable slugs
+now; rewriting the published URLs would break links already shared, so that is a
+separate decision.
 
 No environment variable is required — the token is the credential.
 
