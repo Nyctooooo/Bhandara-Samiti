@@ -1,6 +1,76 @@
 import type { Listing } from "./domain";
 
-type WrittenLocation = Pick<Listing, "venue" | "address" | "locality" | "city" | "state">;
+type WrittenLocation = Pick<
+  Listing,
+  "venue" | "address" | "locality" | "city" | "state" | "postal_code"
+>;
+
+function normalizeText(value: string | null | undefined) {
+  return (value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+export function postalLine(item: WrittenLocation) {
+  const city = (item.city ?? "").trim();
+  const state = (item.state ?? "").trim();
+  const pin = (item.postal_code ?? "").trim();
+  const place =
+    state && normalizeText(state) !== normalizeText(city)
+      ? `${city}, ${state}`
+      : city;
+  return [place, pin].filter(Boolean).join(" ");
+}
+
+/**
+ * Written location parts with the repeated venue/address removed. Imported
+ * listings often carry the venue name again in the address and locality, and
+ * cards render the title above this text, so a naive join shows the same place
+ * three times. Pass `title` on listings that print one above the location.
+ */
+export function locationParts(
+  item: WrittenLocation & { title?: string },
+): string[] {
+  const title = normalizeText(item.title);
+  const address = normalizeText(item.address);
+  const venue = (item.venue ?? "").trim();
+  const locality = (item.locality ?? "").trim();
+  const parts: string[] = [];
+  const alreadyStated = (key: string) =>
+    Boolean(key) && parts.some((part) => normalizeText(part).includes(key));
+  const push = (value: string) => {
+    const key = normalizeText(value);
+    if (!key || alreadyStated(key)) return;
+    parts.push(value.trim());
+  };
+  if (venue && !title.includes(normalizeText(venue))) push(venue);
+  if (address && !title.includes(address)) push(item.address);
+  if (locality && !title.includes(normalizeText(locality))) push(locality);
+  const postal = postalLine(item);
+  if (postal && !title.includes(normalizeText(postal))) push(postal);
+  return parts;
+}
+
+/**
+ * Multi-line written address for detail pages. The street address is always
+ * kept — it is the actionable part — while the venue is dropped when the page
+ * heading above already states it.
+ */
+export function writtenWhere(item: WrittenLocation & { title?: string }) {
+  const title = normalizeText(item.title);
+  const venue = (item.venue ?? "").trim();
+  const locality = (item.locality ?? "").trim();
+  const lines: string[] = [];
+  const add = (value: string) => {
+    const key = normalizeText(value);
+    if (key && !lines.some((line) => normalizeText(line).includes(key)))
+      lines.push(value.trim());
+  };
+  if (venue && !title.includes(normalizeText(venue))) add(venue);
+  add(item.address);
+  if (locality && !title.includes(normalizeText(locality))) add(locality);
+  const postal = postalLine(item);
+  if (postal && !title.includes(normalizeText(postal))) add(postal);
+  return lines.join("\n");
+}
 
 export function hasSpecificWrittenAddress(item: WrittenLocation) {
   const address = item.address.trim();

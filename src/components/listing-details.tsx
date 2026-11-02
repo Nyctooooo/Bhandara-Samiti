@@ -1,9 +1,18 @@
 import { formatDate, formatServingWindows, formatTime, type Listing } from "@/lib/domain";
 import { LiveStatus } from "./live-status";
 import { publicListingPrice } from "@/lib/public-description";
+import { writtenWhere } from "@/lib/public-location";
 export { publicListingDescription } from "@/lib/public-description";
-export function ListingDetails({ item, description = item.description }: { item: Listing; description?: string }) {
-  const where = `${item.venue}\n${item.address}\n${item.locality}, ${item.city}, ${item.state}${item.postal_code ? ` ${item.postal_code}` : ""}`;
+export function ListingDetails({
+  item,
+  description = item.description,
+  sourceNote,
+}: {
+  item: Listing;
+  description?: string;
+  sourceNote?: string;
+}) {
+  const where = writtenWhere(item);
   const when = item.recurring
     ? [
         "Regular service",
@@ -15,33 +24,50 @@ export function ListingDetails({ item, description = item.description }: { item:
         item.recurrence_ends_on ? `Until ${formatDate(`${item.recurrence_ends_on}T00:00:00+05:30`)}` : "",
       ].filter(Boolean).join("\n")
     : `${formatDate(item.starts_at)} · ${formatTime(item.starts_at)}–${formatTime(item.ends_at)} IST`;
+  // The importer appends dated notes to the organizer field after a semicolon,
+  // e.g. "Government of NCT Delhi / DUSIB; April assigned food vendor: ...".
+  // Those notes describe the source snapshot, not the current organizer.
+  const [organizer, ...organizerNotes] = (item.organizer ?? "")
+    .split(";")
+    .map((part) => part.trim())
+    .filter(Boolean);
+  const notes = [sourceNote, ...organizerNotes].filter(Boolean).join("\n");
   return (
     <div className="stack">
       <LiveStatus item={item} />
       <h2>{item.title}</h2>
-      <p className="whitespace-pre-line break-words">{description}</p>
+      {description ? (
+        <p className="whitespace-pre-line break-words">{description}</p>
+      ) : null}
       <hr className="rule" />
       <dl className="detail-info">
         {[
-          ["Price", publicListingPrice(description)],
+          ["Price", publicListingPrice(item.description)],
           ["Where", where],
           ["When", when],
           ["What to expect", item.food],
           ["Access", item.access_info],
-          ["Organizer", item.organizer],
+          ["Organizer", organizer],
           [
             "Latest confirmation",
             item.confirmed_at
               ? `${formatDate(item.confirmed_at)} · ${formatTime(item.confirmed_at)} IST`
               : "No recent serving confirmation.",
           ],
-        ].map(([label, value]) => (
-          <div key={label}>
-            <dt>{label}</dt>
-            <dd>{value}</dd>
-          </div>
-        ))}
+        ]
+          .filter(([, value]) => Boolean(value))
+          .map(([label, value]) => (
+            <div key={label}>
+              <dt>{label}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
       </dl>
+      {notes ? (
+        <p className="muted text-sm whitespace-pre-line">
+          Source note (recorded from the original dataset): {notes}
+        </p>
+      ) : null}
       <p className="muted">
         Please respect the host, avoid food waste and follow the serving queue.
       </p>

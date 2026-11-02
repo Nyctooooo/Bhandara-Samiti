@@ -9,6 +9,32 @@ export function publicListingDescription(description: string) {
     .join("\n");
 }
 
+/**
+ * The imported description mixes visitor prose with scheduling metadata. The
+ * schedule and price already render as structured rows, so only prose belongs
+ * in the description paragraph.
+ */
+export function publicListingProse(description: string) {
+  return publicListingDescription(description)
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !visitorLine.test(line))
+    .join("\n");
+}
+
+/**
+ * Scheduling lines from the source dataset, kept as a labelled note so a
+ * month-stamped detail ("April assigned food vendor") is not read as current
+ * fact. The price is excluded because it has its own row.
+ */
+export function publicListingSourceNote(description: string) {
+  return publicListingDescription(description)
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => /^(Serving|Recurrence):/i.test(line))
+    .join("\n");
+}
+
 export function publicListingPrice(description: string): string {
   const priceLines = publicListingDescription(description).split(/\r?\n/)
     .map((line) => line.trim())

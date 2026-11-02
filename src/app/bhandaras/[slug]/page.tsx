@@ -3,6 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getListing, getPublicImages } from "@/lib/server/data";
 import { ListingDetails, publicListingDescription } from "@/components/listing-details";
+import {
+  publicListingProse,
+  publicListingSourceNote,
+} from "@/lib/public-description";
 import { PageTitle, Unavailable } from "@/components/shell";
 import { AddressLookup } from "@/components/address-lookup";
 import { ShareButton } from "@/components/tools";
@@ -13,7 +17,11 @@ export async function generateMetadata({
 }) {
   const { slug } = await params;
   const { item } = await getListing(slug);
-  const description = item ? publicListingDescription(item.description).slice(0, 160) : "";
+  // Keep the public projection (schedule plus prose, no audit labels) in the
+  // metadata so search results still describe when the meal is served.
+  const description = item
+    ? publicListingDescription(item.description).slice(0, 160)
+    : "";
   return item
     ? {
         title: item.title,
@@ -56,7 +64,11 @@ export default async function Detail({
       />
       <div className="workspace-grid">
         <div className="form-panel">
-          <ListingDetails item={item} description={publicListingDescription(item.description)} />
+          <ListingDetails
+            item={item}
+            description={publicListingProse(item.description)}
+            sourceNote={publicListingSourceNote(item.description)}
+          />
         </div>
         <aside className="aside-card">
           <Image src="/art/campus-pin.png" width={240} height={240} alt="" />

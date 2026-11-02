@@ -447,6 +447,15 @@ summary:focus-visible {
   font-size: 28px;
   overflow-wrap: anywhere;
 }
+.card h3 a:hover,
+.card h3 a:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+.filters .field {
+  scroll-margin-top: 96px;
+}
 .card .btn {
   margin-top: auto;
 }

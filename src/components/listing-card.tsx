@@ -3,6 +3,7 @@ import {
   formatDate, formatServingWindows, formatTime, servingStatus, type Listing,
 } from "@/lib/domain";
 import { publicListingPrice } from "@/lib/public-description";
+import { locationParts } from "@/lib/public-location";
 
 export function Status({ item, now }: { item: Listing; now?: Date }) {
   const status = servingStatus(item, now);
@@ -13,11 +14,13 @@ export function Status({ item, now }: { item: Listing; now?: Date }) {
 }
 
 export function ListingCard({ item, now }: { item: Listing; now?: Date }) {
+  const place = locationParts(item).join(" · ");
   return <article className="card">
     <Status item={item} now={now} />
-    <h3>{item.title}</h3>
-    <p className="muted">{item.venue} · {item.locality}</p>
-    <p>{item.address}</p>
+    <h3>
+      <Link href={`/bhandaras/${item.slug}`}>{item.title}</Link>
+    </h3>
+    {place && <p className="muted">{place}</p>}
     <p className="mono">PRICE / {publicListingPrice(item.description)}</p>
     <strong>
       {item.recurring ? "Regular service" : formatDate(item.starts_at)} /{" "}
@@ -31,6 +34,6 @@ export function ListingCard({ item, now }: { item: Listing; now?: Date }) {
           ? "SCHEDULE DETAILS UNVERIFIED · LIVE SERVING NOT CONFIRMED"
           : "SCHEDULE LISTED · LIVE SERVING NOT CONFIRMED"}
     </p>
-    <Link href={`/bhandaras/${item.slug}#track`} className="btn full">Track Bhandara →</Link>
+    <Link href={`/bhandaras/${item.slug}#track`} className="btn full">View address &amp; details →</Link>
   </article>;
 }
