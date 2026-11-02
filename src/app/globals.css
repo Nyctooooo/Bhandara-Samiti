@@ -2723,6 +2723,14 @@ html[data-motion="off"] .shell .btn {
 .listing-editor [hidden] { display: none; }
 .listing-editor legend { margin-bottom: 16px; font-weight: 700; }
 
+/* Load more sits between the first page of cards and the footnote. */
+.load-more {
+  display: grid;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px dashed rgb(0 0 0 / 22%);
+}
+
 /* ------------------------------------------------------------------
    Motion system
    Movement here is physical and information-bearing only: things press,

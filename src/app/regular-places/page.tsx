@@ -1,8 +1,14 @@
 import { Finder } from "@/components/finder";
 import { PageTitle } from "@/components/shell";
 import { filterSchema } from "@/lib/domain";
+import { visibleFrom } from "@/lib/pagination";
 export const metadata = { title: "Regular places" };
-export default function Regular() {
+export default async function Regular({
+  searchParams,
+}: {
+  searchParams: Promise<Record<string, string | undefined>>;
+}) {
+  const raw = await searchParams;
   return (
     <>
       <div className="section">
@@ -13,7 +19,11 @@ export default function Regular() {
           </p>
         </PageTitle>
       </div>
-      <Finder filters={filterSchema.parse({ regular: "true" })} />
+      <Finder
+        filters={filterSchema.parse({ regular: "true" })}
+        visible={visibleFrom(raw.show)}
+        path="/regular-places"
+      />
     </>
   );
 }

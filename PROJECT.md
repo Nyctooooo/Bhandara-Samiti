@@ -25,7 +25,7 @@ All commands run locally on 2026-11-03 IST on Node.js 24.18.0.
 |---|---|---|
 | Type check | `npx tsc --noEmit` | 0 errors (`strict: true`) |
 | Lint | `npm run lint` | 0 errors, 2 warnings |
-| Unit / integration tests | `npm run test` | 268 passed, 25 test files |
+| Unit / integration tests | `npm run test` | 271 passed, 26 test files |
 | Production build | `npm run build` | exit 0 |
 | Production dependencies | `npm audit --omit=dev` | 1 critical (next), 1 high (zod), none fixable at the pinned versions |
 

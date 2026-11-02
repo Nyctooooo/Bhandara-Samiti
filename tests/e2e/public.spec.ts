@@ -19,8 +19,21 @@ test("address-first public navigation, search and filters work", async ({ page }
   await expect(page.locator("#meal-results article.card")).toHaveCount(1);
   await page.goto("/map");
   await expect(page.getByRole("heading", { name: "FIND THE ADDRESS." })).toBeVisible();
+  await expect(page.locator("#meal-results article.card")).toHaveCount(6);
+  await expect(page.locator(".maplibregl-canvas")).toHaveCount(1);
+  await expect(page.locator(".discovery-pin")).toHaveCount(0);
+});
+
+test("the list starts at six and loads more on request", async ({ page }) => {
+  await page.goto("/bhandaras");
+  await expect(page.locator("#meal-results article.card")).toHaveCount(6);
+  await expect(page.getByText("Showing 6 of 58 meals.")).toBeVisible();
+  await page.getByRole("link", { name: /Load 12 more/ }).click();
+  await expect(page).toHaveURL(/show=18/);
+  await expect(page.locator("#meal-results article.card")).toHaveCount(18);
+  await page.getByRole("link", { name: /Show all 58/ }).click();
   await expect(page.locator("#meal-results article.card")).toHaveCount(58);
-  await expect(page.locator(".discovery-pin, .maplibregl-canvas")).toHaveCount(0);
+  await expect(page.getByText("Showing all 58 meals.")).toBeVisible();
 });
 
 test("public details never present stored coordinates as verified pins", async ({ page }) => {
@@ -38,10 +51,11 @@ test("campus selection keeps Delhi listings without GPS ranking", async ({ page 
   for (const campus of ["dtu", "nsut-main", "igdtuw"]) {
     await page.goto(`/bhandaras?campus=${campus}`);
     await expect(page.getByLabel("Prioritise campus / area")).toHaveValue(campus);
-    await expect(page.locator("#meal-results article.card")).toHaveCount(58);
+    await expect(page.locator("#meal-results article.card")).toHaveCount(6);
+    await expect(page.getByText("Showing 6 of 58 meals.")).toBeVisible();
     await expect(page.getByText(/tagged to this campus appear first/)).toBeVisible();
     await page.goto(`/map?campus=${campus}`);
-    await expect(page.locator("#meal-results article.card")).toHaveCount(58);
+    await expect(page.locator("#meal-results article.card")).toHaveCount(6);
   }
 });
 

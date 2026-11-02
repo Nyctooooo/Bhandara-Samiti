@@ -1,12 +1,13 @@
 import Link from "next/link";
 import { campuses, filterSchema } from "@/lib/domain";
 import { getListings } from "@/lib/server/data";
-import { FilterForm, filterURL, servingNowExplanation } from "@/components/finder";
+import { FilterForm, LoadMore, filterURL, servingNowExplanation } from "@/components/finder";
 import { DiscoveryResults } from "@/components/discovery-results";
 import { TemporalRefresh } from "@/components/temporal-refresh";
 import { PageTitle, Unavailable } from "@/components/shell";
 import { AreaMap } from "@/components/area-map";
 import { mealAreas } from "@/lib/meal-areas";
+import { visibleFrom } from "@/lib/pagination";
 export const metadata = { title: "Browse meal addresses" };
 export default async function MapPage({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>>;
@@ -15,6 +16,8 @@ export default async function MapPage({ searchParams }: {
   const parsed = filterSchema.safeParse(Object.fromEntries(Object.entries(raw).filter(([, value]) => value !== "")));
   const filters = parsed.success ? parsed.data : filterSchema.parse({});
   const result = await getListings(filters);
+  const total = result.items.length;
+  const shown = Math.min(total, visibleFrom(raw.show));
   const namedCampus = Boolean(filters.campus && filters.campus !== "other");
   return <div className="section stack address-directory">
     {(filters.when === "now" || filters.when === "soon") && <TemporalRefresh />}
@@ -29,7 +32,8 @@ export default async function MapPage({ searchParams }: {
     {result.unavailable ? <Unavailable /> : result.items.length ? <>
       <p className="notice info">Each marker is a <strong>neighbourhood</strong>, not a venue pin. It shows how many meals serve an area — check the written address on each listing before travelling.</p>
       <AreaMap areas={mealAreas(result.items)} active={filters.q} />
-      <DiscoveryResults items={result.items} checkedAt={result.checkedAt} />
+      <DiscoveryResults items={result.items.slice(0, shown)} checkedAt={result.checkedAt} />
+      <LoadMore filters={filters} shown={shown} total={total} path="/map" />
     </> : <div className="empty stack-sm">
       <p>No meals match these filters.</p>
       <Link href="/map" className="text-link">Clear filters →</Link>

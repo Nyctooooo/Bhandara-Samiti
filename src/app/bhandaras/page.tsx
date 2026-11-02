@@ -1,6 +1,7 @@
 import { Finder } from "@/components/finder";
 import { RememberListUrl } from "@/components/back-to-listings";
 import { filterSchema } from "@/lib/domain";
+import { visibleFrom } from "@/lib/pagination";
 export const metadata = {
   title: "Find food",
   alternates: { canonical: "/bhandaras" },
@@ -27,7 +28,11 @@ export default async function Listings({
           </p>
         </div>
       )}
-      <Finder filters={result.success ? result.data : filterSchema.parse({})} />
+      <Finder
+        filters={result.success ? result.data : filterSchema.parse({})}
+        visible={visibleFrom(raw.show)}
+        path="/bhandaras"
+      />
     </>
   );
 }

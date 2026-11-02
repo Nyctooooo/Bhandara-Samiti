@@ -5,6 +5,7 @@ import {
   type Filters,
 } from "@/lib/domain";
 import { getListings } from "@/lib/server/data";
+import { INITIAL_VISIBLE, VISIBLE_STEP, listHref } from "@/lib/pagination";
 import { DiscoveryResults } from "./discovery-results";
 import { TemporalRefresh } from "./temporal-refresh";
 export const servingNowExplanation = "Serving now includes meals scheduled for this IST time. Confirmed now means a recent on-site confirmation; Scheduled now is not live verification.";
@@ -92,14 +93,55 @@ export function filterURL(
   }
   return `${pathname}${params.size ? `?${params}` : ""}`;
 }
+export function LoadMore({
+  filters,
+  shown,
+  total,
+  path = "/bhandaras",
+}: {
+  filters: Filters;
+  shown: number;
+  total: number;
+  path?: string;
+}) {
+  if (total <= shown)
+    return (
+      <p className="muted text-sm">
+        Showing all {total} meal{total === 1 ? "" : "s"}.
+      </p>
+    );
+  const step = Math.min(VISIBLE_STEP, total - shown);
+  return (
+    <div className="load-more stack-sm">
+      <p className="muted text-sm">
+        Showing {shown} of {total} meals.
+      </p>
+      <div className="row">
+        <Link className="btn" href={listHref(filters, shown + step, path)}>
+          Load {step} more →
+        </Link>
+        <Link className="btn outline" href={listHref(filters, total, path)}>
+          Show all {total} →
+        </Link>
+      </div>
+    </div>
+  );
+}
 export async function Finder({
   filters,
   compact = false,
+  visible = INITIAL_VISIBLE,
+  path = "/bhandaras",
 }: {
   filters: Filters;
   compact?: boolean;
+  visible?: number;
+  path?: string;
 }) {
   const result = await getListings(filters);
+  const total = result.items.length;
+  const shown = compact ? Math.min(total, 3) : Math.min(total, visible);
+  const items = result.items.slice(0, shown);
   const namedCampus = Boolean(filters.campus && filters.campus !== "other");
   return (
     <section id="find-food" className="section stack finder-section" tabIndex={-1}>
@@ -153,7 +195,7 @@ export async function Finder({
       <p id="serving-now-explanation" className="muted text-sm">
         {servingNowExplanation}
       </p>
-      {result.items.length ? <DiscoveryResults items={compact ? result.items.slice(0, 3) : result.items} checkedAt={result.checkedAt} /> : (
+      {result.items.length ? <DiscoveryResults items={items} checkedAt={result.checkedAt} /> : (
         <div id="meal-results" className="empty" role="region" aria-label="Meal results" tabIndex={-1}>
           <Image src="/art/campus-pin.png" alt="" width={140} height={140} />
           <div className="stack-sm">
@@ -180,6 +222,9 @@ export async function Finder({
         <Link className="btn outline" href="/bhandaras">
           See all Delhi meals →
         </Link>
+      )}
+      {!compact && total > 0 && (
+        <LoadMore filters={filters} shown={shown} total={total} path={path} />
       )}
       <p className="muted text-sm">Addresses and serving times are listed information, not on-site verification. Confirm details before travelling.</p>
     </section>
