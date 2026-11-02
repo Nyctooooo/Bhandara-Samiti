@@ -38,8 +38,11 @@ export async function getListings(
     return { items: [], hasMore: false, unavailable: true, checkedAt: new Date().toISOString() };
   }
 }
+// Legacy rows keep "meal-<uuid>" slugs; new rows get a readable slug such as
+// "atal-canteen-trilokpuri-8f140d". Both shapes are accepted here.
+const listingSlug = /^(?:meal-[0-9a-f-]{36}|[a-z0-9]+(?:-[a-z0-9]+)*)$/;
 export async function getListing(slug: string) {
-  if (!/^meal-[0-9a-f-]{36}$/.test(slug))
+  if (slug.length > 80 || !listingSlug.test(slug))
     return { item: null, unavailable: false };
   try {
     const { data, error } = await publicClient()
