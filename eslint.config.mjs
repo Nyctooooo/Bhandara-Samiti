@@ -6,9 +6,12 @@ export default defineConfig([
   ...nextTs,
   globalIgnores([
     ".next/**",
+    ".venv/**",
+    "audit-output-*/**",
     "design-assets/**",
     "next-env.d.ts",
     "playwright-report/**",
+    "release-evidence-*/**",
     "test-results/**",
     "public/vendor/maplibre-worker.js",
     "public/vendor/maplibre-gl-shared.mjs",

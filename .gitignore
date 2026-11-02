@@ -10,6 +10,12 @@ playwright-report/
 .sites-runtime/
 *.log
 supabase/.temp/
+.venv/
+
+# Local build/audit scratch directories and source workbooks (not part of the repository)
+release-evidence-*/
+audit-output-*/
+*.xlsx
 
 /public/vendor/maplibre-worker.js
 /public/vendor/maplibre-gl-shared.mjs
