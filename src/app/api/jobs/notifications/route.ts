@@ -87,3 +87,6 @@ export async function POST(request: Request) {
     return fail(error);
   }
 }
+
+// Vercel Cron issues GET requests; both methods share the same secret check.
+export const GET = POST;

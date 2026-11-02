@@ -21,3 +21,6 @@ export async function POST(request: Request) {
     return Response.json({ ok: failed === 0, deleted, failed }, { status: failed ? 503 : 200 });
   } catch (error) { return fail(error); }
 }
+
+// Vercel Cron issues GET requests; both methods share the same secret check.
+export const GET = POST;

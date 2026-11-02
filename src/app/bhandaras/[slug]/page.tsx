@@ -12,6 +12,8 @@ import { AddressLookup } from "@/components/address-lookup";
 import { BackToListings } from "@/components/back-to-listings";
 import { getLocale } from "@/lib/server/locale";
 import { translator } from "@/lib/messages";
+import { jsonLdScript, listingJsonLd } from "@/lib/structured-data";
+import { origin } from "@/lib/server/supabase";
 import { ShareButton } from "@/components/tools";
 export async function generateMetadata({
   params,
@@ -60,6 +62,15 @@ export default async function Detail({
   const t = translator(locale);
   return (
     <div className="section stack">
+      <script
+        type="application/ld+json"
+        // Escaped by jsonLdScript so listing text cannot close the tag early.
+        dangerouslySetInnerHTML={{
+          __html: jsonLdScript(
+            listingJsonLd(item, `${origin()}/bhandaras/${slug}`),
+          ),
+        }}
+      />
       <BackToListings locale={locale} />
       <PageTitle
         eyebrow={t("A PLACE AT THE TABLE")}

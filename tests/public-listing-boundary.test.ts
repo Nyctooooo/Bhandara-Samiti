@@ -5,7 +5,10 @@ import { filterSchema } from "../src/lib/domain";
 import { listing } from "./fixtures";
 
 const mocks = vi.hoisted(() => ({ publicClient: vi.fn() }));
-vi.mock("../src/lib/server/supabase", () => ({ publicClient: mocks.publicClient }));
+vi.mock("../src/lib/server/supabase", () => ({
+  publicClient: mocks.publicClient,
+  origin: () => "https://example.test",
+}));
 vi.mock("../src/lib/server/security", () => ({
   rateLimit: vi.fn(), ipKey: () => "test", fail: (error: unknown) => { throw error; },
   HttpError: class HttpError extends Error {},
