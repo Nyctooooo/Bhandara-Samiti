@@ -1,12 +1,22 @@
 import { areaPoints } from "./area-points";
-import type { Listing } from "./domain";
+import { servingStatus, type Listing } from "./domain";
+
+export type MealAreaMeal = {
+  slug: string;
+  title: string;
+  status: string;
+};
 
 export type MealArea = {
   locality: string;
   latitude: number;
   longitude: number;
   count: number;
+  live: number;
+  meals: MealAreaMeal[];
 };
+
+const LIVE = new Set(["Scheduled now", "Confirmed now"]);
 
 /**
  * Groups approved listings by the neighbourhood they are written in. A locality
@@ -18,28 +28,45 @@ export type MealArea = {
 export function mealAreas(
   items: Listing[],
   points: Record<string, { latitude: number; longitude: number }> = areaPoints,
+  now = new Date(),
 ): MealArea[] {
   const index = new Map(
     Object.entries(points).map(([name, point]) => [
-      name.toLowerCase(),
+      name.trim().toLowerCase(),
       { name, ...point },
     ]),
   );
-  const counts = new Map<string, number>();
+  const groups = new Map<string, MealArea>();
   for (const item of items) {
     const key = (item.locality ?? "").trim().toLowerCase();
-    if (!key || !index.has(key)) continue;
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-  }
-  return [...counts.entries()]
-    .map(([key, count]) => {
-      const area = index.get(key)!;
-      return {
-        locality: area.name,
-        latitude: area.latitude,
-        longitude: area.longitude,
-        count,
+    const point = key ? index.get(key) : undefined;
+    if (!point) continue;
+    let area = groups.get(key);
+    if (!area) {
+      area = {
+        locality: point.name,
+        latitude: point.latitude,
+        longitude: point.longitude,
+        count: 0,
+        live: 0,
+        meals: [],
       };
-    })
-    .sort((a, b) => b.count - a.count || a.locality.localeCompare(b.locality));
+      groups.set(key, area);
+    }
+    const status = servingStatus(item, now);
+    area.count += 1;
+    if (LIVE.has(status)) area.live += 1;
+    area.meals.push({ slug: item.slug, title: item.title, status });
+  }
+  for (const area of groups.values()) {
+    area.meals.sort(
+      (a, b) =>
+        Number(LIVE.has(b.status)) - Number(LIVE.has(a.status)) ||
+        a.title.localeCompare(b.title),
+    );
+  }
+  return [...groups.values()].sort(
+    (a, b) =>
+      b.live - a.live || b.count - a.count || a.locality.localeCompare(b.locality),
+  );
 }

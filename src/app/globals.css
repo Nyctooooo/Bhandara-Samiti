@@ -775,8 +775,8 @@ summary:focus-visible {
 }
 .area-map {
   width: 100%;
-  height: min(58vh, 520px);
-  min-height: 340px;
+  height: min(64vh, 580px);
+  min-height: 360px;
   border: 2px solid var(--ink);
   background: #e5e1d6;
 }
@@ -794,21 +794,49 @@ summary:focus-visible {
   font-size: 13px;
   font-weight: 700;
   box-shadow: 0 2px 0 var(--ink);
+  transition: transform 0.12s ease;
+}
+.area-pin.sm {
+  min-width: 28px;
+  height: 28px;
+  font-size: 11px;
+}
+.area-pin.lg {
+  min-width: 48px;
+  height: 48px;
+  font-size: 16px;
+  box-shadow: 0 3px 0 var(--ink);
+}
+.area-pin:hover,
+.area-pin:focus-visible {
+  transform: scale(1.12);
+}
+.area-pin.live {
+  box-shadow:
+    0 0 0 4px var(--lime),
+    0 2px 0 var(--ink);
 }
 .area-pin.active {
-  background: var(--lime);
-  color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+.area-pin.active.live {
+  box-shadow:
+    0 0 0 4px var(--lime),
+    0 2px 0 #fff;
 }
 .area-map-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .area-map-legend a {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   padding: 8px 12px;
   border: 2px solid var(--ink);
   background: #fff;
@@ -816,6 +844,96 @@ summary:focus-visible {
 }
 .area-map-legend a[aria-current="page"] {
   background: var(--lime);
+}
+.area-count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  background: var(--cobalt);
+  color: #fff;
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 11px;
+  font-weight: 700;
+}
+.area-live {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: var(--lime);
+  color: var(--ink);
+  padding: 2px 6px;
+}
+.area-map-panel {
+  display: grid;
+  gap: 10px;
+  padding: 18px;
+  border: 2px solid var(--ink);
+  background: #fff;
+}
+.area-map-panel h3 {
+  font-size: 22px;
+  margin: 0;
+}
+.area-map-panel ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.area-map-panel li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgb(0 0 0 / 12%);
+}
+.area-map-panel a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.meal-live,
+.meal-status {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border: 1px solid var(--ink);
+}
+.meal-live {
+  background: var(--lime);
+}
+@media (max-width: 600px) {
+  .area-map {
+    height: min(56vh, 420px);
+    min-height: 300px;
+  }
+  .area-pin {
+    min-width: 28px;
+    height: 28px;
+    font-size: 11px;
+    border-width: 1.5px;
+  }
+  .area-pin.sm {
+    min-width: 24px;
+    height: 24px;
+    font-size: 10px;
+  }
+  .area-pin.lg {
+    min-width: 36px;
+    height: 36px;
+    font-size: 13px;
+  }
+  .area-map-legend a {
+    padding: 6px 9px;
+    font-size: 13px;
+  }
 }
 .discovery-pin,
 .visitor-pin {
