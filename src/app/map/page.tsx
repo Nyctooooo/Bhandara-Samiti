@@ -5,6 +5,8 @@ import { FilterForm, filterURL, servingNowExplanation } from "@/components/finde
 import { DiscoveryResults } from "@/components/discovery-results";
 import { TemporalRefresh } from "@/components/temporal-refresh";
 import { PageTitle, Unavailable } from "@/components/shell";
+import { AreaMap } from "@/components/area-map";
+import { mealAreas } from "@/lib/meal-areas";
 export const metadata = { title: "Browse meal addresses" };
 export default async function MapPage({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>>;
@@ -25,7 +27,8 @@ export default async function MapPage({ searchParams }: {
     <div className="row"><Link href={filterURL(filters)} className="btn outline">List view →</Link></div>
     <p id="serving-now-explanation" className="muted text-sm">{servingNowExplanation}</p>
     {result.unavailable ? <Unavailable /> : result.items.length ? <>
-      <p className="notice info">Map pins and distance ranking are paused while venue locations are verified. Search the written address on each listing where enough detail is available.</p>
+      <p className="notice info">Each marker is a <strong>neighbourhood</strong>, not a venue pin. It shows how many meals serve an area — check the written address on each listing before travelling.</p>
+      <AreaMap areas={mealAreas(result.items)} active={filters.q} />
       <DiscoveryResults items={result.items} checkedAt={result.checkedAt} />
     </> : <div className="empty stack-sm">
       <p>No meals match these filters.</p>

@@ -154,7 +154,8 @@ it("keeps audit metadata out of the public API, detail page, metadata, and map p
   for (const label of labels) expect(mapHtml).not.toContain(label);
   expect(mapHtml).toContain(listing.title);
   expect(mapHtml).toContain('action="/map"');
-  expect(mapHtml).toContain("Map pins and distance ranking are paused");
+  expect(mapHtml).toContain("not a venue pin");
+  expect(mapHtml).toContain('class="area-map"');
   expect(mapHtml).not.toContain("discovery-map");
   expect(mapHtml).toContain("Scheduled now is not live verification");
   expect(mapHtml).not.toContain('value="nsut-main" selected=""');

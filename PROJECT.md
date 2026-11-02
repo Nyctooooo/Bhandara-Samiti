@@ -12,7 +12,7 @@ The 17 October 2026 release is documented separately in [RESUME_EVIDENCE.md](RES
 
 `RESUME_EVIDENCE.md` was measured on the release machine on 17 October 2026. The table below was measured on the `fix/public-listing-polish` branch on 3 November 2026, which sits on top of that release. They are not contradictory; they are different points in time:
 
-- The test count moved from 245 to 259 because tests were added.
+- The test count moved from 245 to 263 because tests were added.
 - "0 known advisories" was recorded at release; `npm audit` now reports advisories published after that date.
 
 Where the two files disagree, treat `RESUME_EVIDENCE.md` as the release record and this file as the current tree's measurement.
@@ -25,7 +25,7 @@ All commands run locally on 2026-11-03 IST on Node.js 24.18.0.
 |---|---|---|
 | Type check | `npx tsc --noEmit` | 0 errors (`strict: true`) |
 | Lint | `npm run lint` | 0 errors, 2 warnings |
-| Unit / integration tests | `npm run test` | 259 passed, 23 test files |
+| Unit / integration tests | `npm run test` | 263 passed, 24 test files |
 | Production build | `npm run build` | exit 0 |
 | Production dependencies | `npm audit --omit=dev` | 1 critical (next), 1 high (zod), none fixable at the pinned versions |
 
