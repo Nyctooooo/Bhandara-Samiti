@@ -299,6 +299,40 @@ summary:focus-visible {
 .mobile-nav {
   display: none;
 }
+.link-pending {
+  display: inline-block;
+  width: 0;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0;
+  vertical-align: middle;
+  transition:
+    width 0.15s ease,
+    margin-left 0.15s ease,
+    opacity 0.15s ease;
+}
+.link-pending.is-pending {
+  width: 6px;
+  margin-left: 6px;
+  opacity: 0.6;
+  animation: pending-pulse 0.9s ease-in-out infinite;
+}
+@keyframes pending-pulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.85;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-pending.is-pending {
+    animation: none;
+    opacity: 0.6;
+  }
+}
 .mobile-nav summary {
   list-style: none;
 }

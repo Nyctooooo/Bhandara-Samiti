@@ -9,6 +9,7 @@ import {
 } from "@/lib/public-description";
 import { PageTitle, Unavailable } from "@/components/shell";
 import { AddressLookup } from "@/components/address-lookup";
+import { BackToListings } from "@/components/back-to-listings";
 import { ShareButton } from "@/components/tools";
 export async function generateMetadata({
   params,
@@ -55,9 +56,7 @@ export default async function Detail({
   const images = await getPublicImages(item.id);
   return (
     <div className="section stack">
-      <Link className="text-link" href="/bhandaras">
-        ← Back to meal listings
-      </Link>
+      <BackToListings />
       <PageTitle
         eyebrow="A PLACE AT THE TABLE"
         title={hoursKnown ? "PLAN YOUR VISIT." : "CHECK THE DETAILS."}

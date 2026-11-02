@@ -1,4 +1,5 @@
 import { Finder } from "@/components/finder";
+import { RememberListUrl } from "@/components/back-to-listings";
 import { filterSchema } from "@/lib/domain";
 export const metadata = {
   title: "Find food",
@@ -17,6 +18,7 @@ export default async function Listings({
   const result = filterSchema.safeParse(clean);
   return (
     <>
+      <RememberListUrl />
       <h1 className="sr-only">Find free and low-cost meals in Delhi</h1>
       {!result.success && (
         <div className="section">

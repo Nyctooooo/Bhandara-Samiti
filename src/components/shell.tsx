@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { MotionControl } from "./tools";
 import { PublicNavLink } from "./public-nav-link";
+import { MobileNav } from "./mobile-nav";
 const links = [
   ["/bhandaras", "Find food"],
   ["/regular-places", "Regular places"],
@@ -34,20 +35,13 @@ export function Header() {
           Contribute →
         </PublicNavLink>
       </div>
-      <details className="mobile-nav">
-        <summary className="btn outline">Menu</summary>
-        <nav className="mobile-menu" aria-label="Mobile navigation">
-          {[
-            ...links,
-            ["/contributor", "My workspace"],
-            ["/contact", "Contact"],
-          ].map(([url, label]) => (
-            <PublicNavLink href={url} key={url}>
-              {label}
-            </PublicNavLink>
-          ))}
-        </nav>
-      </details>
+      <MobileNav
+        links={[
+          ...links,
+          ["/contributor", "My workspace"],
+          ["/contact", "Contact"],
+        ]}
+      />
     </header>
   );
 }
