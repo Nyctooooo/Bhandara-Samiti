@@ -132,14 +132,52 @@ const hindi: Record<string, string> = {
   "A PLACE AT THE TABLE": "मेज़ पर एक जगह",
 
   "FIND THE ADDRESS.": "पता खोजें।",
+  "DELHI / MEAL ADDRESSES": "दिल्ली / भोजन के पते",
+  "01 / REGULAR PLACES": "01 / नियमित जगहें",
+  "SOME TABLES OPEN EVERY DAY.": "कुछ मेज़ें रोज़ खुलती हैं।",
+  "Find recurring langar and regular community meals. Check today’s schedule before you go.":
+    "नियमित लंगर और सामुदायिक भोजन खोजें। जाने से पहले आज का समय देखें।",
+  "Explore regular places →": "नियमित जगहें देखें →",
+  "02 / SAMITI ALERTS": "02 / समिति अलर्ट",
+  "GOOD FOOD. GREAT TIMING.": "अच्छा खाना। सही समय।",
+  "Follow your area. Get a heads-up when food is serving nearby.":
+    "अपने इलाक़े को फ़ॉलो करें। पास में खाना परोसते समय सूचना पाएँ।",
+  "FOLLOW YOUR AREA": "अपना इलाक़ा फ़ॉलो करें",
+  "New approved listings.": "नई स्वीकृत सूचियाँ।",
+  "Fresh serving confirmations.": "ताज़ा परोसने की पुष्टियाँ।",
+  "CHECK THE LISTING BEFORE YOU GO.": "जाने से पहले सूची देखें।",
+  "Join the alerts →": "अलर्ट से जुड़ें →",
+  "SUPPORT THE CREATOR": "निर्माता का सहयोग करें",
+  "ONE COFFEE. BIG THANKS.": "एक कॉफ़ी। बड़ा धन्यवाद।",
+  "Enjoy using Bhandara Samiti? Buy me a coffee to support the work behind the site.":
+    "भंडारा समिति उपयोगी लगी? साइट के पीछे के काम में सहयोग के लिए एक कॉफ़ी दें।",
+  "Buy me a coffee →": "एक कॉफ़ी दें →",
+  "Creator support will open soon.": "सहयोग जल्द शुरू होगा।",
+  "Totally optional. Finding food here stays free.":
+    "पूरी तरह वैकल्पिक। यहाँ खाना खोजना मुफ़्त रहेगा।",
+  "DELHI / ONE TABLE. EVERYONE WELCOME.": "दिल्ली / एक मेज़। सबका स्वागत।",
+  "DELHI / COME HUNGRY. EVERYONE IS WELCOME.":
+    "दिल्ली / भूखे आइए। सबका स्वागत है।",
+  "Marker size is the number of meals serving that neighbourhood. A lime ring means at least one is serving right now.":
+    "चिह्न का आकार उस इलाक़े में भोजन की संख्या है। हरे घेरे का अर्थ है कि अभी कम से कम एक परोसा जा रहा है।",
+  "Meals listed in this neighbourhood. Check the written address before travelling.":
+    "इस इलाक़े में सूचीबद्ध भोजन। जाने से पहले लिखा पता देखें।",
+  "Filter the list to {area} →": "सूची को {area} तक सीमित करें →",
+  Close: "बंद करें",
+  "Share this table ↗": "यह मेज़ साझा करें ↗",
+  "Map tiles are unavailable. The neighbourhood list below remains usable.":
+    "नक़्शा उपलब्ध नहीं है। नीचे दी इलाक़ों की सूची काम करेगी।",
+  "The interactive map is unavailable. Use the neighbourhood list below.":
+    "इंटरैक्टिव नक़्शा उपलब्ध नहीं है। नीचे दी इलाक़ों की सूची देखें।",
+  "Link copied.": "लिंक कॉपी हो गया।",
+  "Copy the link from your address bar to share.":
+    "साझा करने के लिए पता बार से लिंक कॉपी करें।",
   "Browse approved free and low-cost meals by their written venue and address. Exact map pins are unavailable until locations are verified.":
     "स्वीकृत मुफ़्त और कम दाम के भोजन लिखी जगह और पते से देखें। जगह सत्यापित होने तक सटीक नक़्शा पिन उपलब्ध नहीं।",
   "Every approved meal written in {area}. Clear the area filter to browse all of Delhi.":
     "{area} में लिखा हर स्वीकृत भोजन। पूरी दिल्ली देखने के लिए इलाक़ा फ़िल्टर हटाएँ।",
   "Each marker is a neighbourhood, not a venue pin. It shows how many meals serve an area — check the written address on each listing before travelling.":
     "हर चिह्न एक इलाक़ा है, कोई जगह-पिन नहीं। यह दिखाता है कि किसी इलाक़े में कितने भोजन हैं — जाने से पहले हर सूची का लिखा पता देखें।",
-  "Marker size is the number of meals serving that neighbourhood. A lime ring means at least one is serving right now.":
-    "चिह्न का आकार उस इलाक़े में भोजन की संख्या है। हरे घेरे का अर्थ है कि अभी कम से कम एक परोसा जा रहा है।",
   "Street tiles are not configured; area markers remain usable on a plain background.":
     "सड़क का नक़्शा कॉन्फ़िगर नहीं है; सादे बैकग्राउंड पर इलाक़ा चिह्न काम करते हैं।",
 };

@@ -24,7 +24,7 @@ export function MotionControl({ locale = "en" }: { locale?: Locale }) {
 export function LocateButton() {
   return <UseLocationButton revealResultsOnSuccess />;
 }
-export function ShareButton({ title }: { title: string }) {
+export function ShareButton({ title, locale = "en" }: { title: string; locale?: Locale }) {
   const [message, setMessage] = useState("");
   return (
     <>
@@ -36,15 +36,15 @@ export function ShareButton({ title }: { title: string }) {
               await navigator.share({ title, url: location.href });
             } else {
               await navigator.clipboard.writeText(location.href);
-              setMessage("Link copied.");
+              setMessage(translate(locale, "Link copied."));
             }
           } catch (error) {
             if (!(error instanceof DOMException && error.name === "AbortError"))
-              setMessage("Copy the link from your address bar to share.");
+              setMessage(translate(locale, "Copy the link from your address bar to share."));
           }
         }}
       >
-        Share this table ↗
+        {translate(locale, "Share this table ↗")}
       </button>
       <span role="status">{message}</span>
     </>

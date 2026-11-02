@@ -38,7 +38,7 @@ export function ListingDetails({
   const notes = [sourceNote, ...organizerNotes].filter(Boolean).join("\n");
   return (
     <div className="stack">
-      <LiveStatus item={item} />
+      <LiveStatus item={item} locale={locale} />
       <h2>{item.title}</h2>
       {description ? (
         <p className="whitespace-pre-line break-words">{description}</p>

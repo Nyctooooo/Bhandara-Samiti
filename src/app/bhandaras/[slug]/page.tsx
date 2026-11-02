@@ -88,9 +88,9 @@ export default async function Detail({
         <aside className="aside-card">
           <Image src="/art/campus-pin.png" width={240} height={240} alt="" />
           <AddressLookup item={item} locale={locale} />
-          <ShareButton title={item.title} />
+          <ShareButton title={item.title} locale={locale} />
           <Link className="text-link" href={`/report?listing=${item.id}`}>
-            Report incorrect information
+            {t("Report incorrect information")}
           </Link>
         </aside>
       </div>

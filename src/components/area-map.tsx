@@ -4,6 +4,7 @@ import Link from "next/link";
 import type { Map as MapInstance, Marker as MarkerInstance } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { MealArea } from "@/lib/meal-areas";
+import { translate, type Locale } from "@/lib/messages";
 
 const LIVE = new Set(["Scheduled now", "Confirmed now"]);
 
@@ -20,10 +21,14 @@ function sizeClass(count: number) {
 export function AreaMap({
   areas,
   active,
+  locale = "en",
 }: {
   areas: MealArea[];
   active?: string;
+  locale?: Locale;
 }) {
+  const t = (text: string, vars?: Record<string, string | number>) =>
+    translate(locale, text, vars);
   const container = useRef<HTMLDivElement>(null);
   const map = useRef<MapInstance | null>(null);
   const markers = useRef<MarkerInstance[]>([]);
@@ -186,8 +191,7 @@ export function AreaMap({
         aria-label="Map of Delhi meal neighbourhoods"
       />
       <p className="muted text-sm">
-        Marker size is the number of meals serving that neighbourhood. A lime
-        ring means at least one is serving right now.
+        {t("Marker size is the number of meals serving that neighbourhood. A lime ring means at least one is serving right now.")}
       </p>
       <ul className="area-map-legend">
         {areas.map((area) => (
@@ -214,7 +218,7 @@ export function AreaMap({
             href="/map"
             aria-current={!activeArea && !selected ? "page" : undefined}
           >
-            All Delhi
+            {t("All Delhi")}
           </Link>
         </li>
       </ul>
@@ -227,19 +231,18 @@ export function AreaMap({
               className="btn outline"
               onClick={() => setSelected(null)}
             >
-              Close
+              {t("Close")}
             </button>
           </div>
           <p className="muted text-sm">
-            {selectedArea.count} meal{selectedArea.count === 1 ? "" : "s"} listed
-            in this neighbourhood. Check the written address before travelling.
+            {t("Meals listed in this neighbourhood. Check the written address before travelling.")}
           </p>
           <ul>
             {selectedArea.meals.map((meal) => (
               <li key={meal.slug}>
                 <Link href={`/bhandaras/${meal.slug}`}>{meal.title}</Link>
                 <span className={LIVE.has(meal.status) ? "meal-live" : "meal-status"}>
-                  {meal.status}
+                  {translate(locale, meal.status)}
                 </span>
               </li>
             ))}
@@ -248,19 +251,18 @@ export function AreaMap({
             className="text-link"
             href={`/map?q=${encodeURIComponent(selectedArea.locality)}`}
           >
-            Filter the list to {selectedArea.locality} →
+            {t("Filter the list to {area} →", { area: selectedArea.locality })}
           </Link>
         </div>
       )}
       {!process.env.NEXT_PUBLIC_MAP_STYLE_URL && (
         <p className="notice info">
-          Street tiles are not configured; area markers remain usable on a plain
-          background.
+          {t("Street tiles are not configured; area markers remain usable on a plain background.")}
         </p>
       )}
       {error && (
         <p role="status" className="notice info">
-          {error}
+          {t(error)}
         </p>
       )}
     </div>

@@ -34,7 +34,7 @@ export default async function MapPage({ searchParams }: {
     <p id="serving-now-explanation" className="muted text-sm">{servingNowExplanation}</p>
     {result.unavailable ? <Unavailable /> : result.items.length ? <>
       <p className="notice info">Each marker is a <strong>neighbourhood</strong>, not a venue pin. It shows how many meals serve an area — check the written address on each listing before travelling.</p>
-      <AreaMap areas={mealAreas(result.items)} active={filters.q} />
+      <AreaMap areas={mealAreas(result.items)} active={filters.q} locale={locale} />
       <DiscoveryResults items={result.items.slice(0, shown)} checkedAt={result.checkedAt} locale={locale} />
       <LoadMore filters={filters} shown={shown} total={total} path="/map" locale={locale} />
     </> : <div className="empty stack-sm">

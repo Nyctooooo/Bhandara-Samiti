@@ -116,15 +116,10 @@ export default async function Home() {
       <Finder filters={filterSchema.parse({})} areas={await getAreas()} compact />
       <section className="section posters home-features">
         <article className="poster violet regular-feature">
-          <span className="eyebrow">01 / REGULAR PLACES</span>
-          <h2>
-            SOME TABLES
-            <br />
-            OPEN EVERY DAY.
-          </h2>
+          <span className="eyebrow">{t("01 / REGULAR PLACES")}</span>
+          <h2>{t("SOME TABLES OPEN EVERY DAY.")}</h2>
           <p>
-            Find recurring langar and regular community meals. Check today’s
-            schedule before you go.
+            {t("Find recurring langar and regular community meals. Check today’s schedule before you go.")}
           </p>
           <Image
             className="feature-art"
@@ -135,43 +130,34 @@ export default async function Home() {
             sizes="340px"
           />
           <Link className="btn lime full" href="/regular-places">
-            Explore regular places →
+            {t("Explore regular places →")}
           </Link>
         </article>
         <article className="poster cobalt alerts-feature">
-          <span className="eyebrow">02 / SAMITI ALERTS</span>
-          <h2>
-            GOOD FOOD.
-            <br />
-            GREAT TIMING.
-          </h2>
-          <p>Follow your area. Get a heads-up when food is serving nearby.</p>
+          <span className="eyebrow">{t("02 / SAMITI ALERTS")}</span>
+          <h2>{t("GOOD FOOD. GREAT TIMING.")}</h2>
+          <p>{t("Follow your area. Get a heads-up when food is serving nearby.")}</p>
           <div className="feature-notes">
-            <span className="mono">FOLLOW YOUR AREA</span>
+            <span className="mono">{t("FOLLOW YOUR AREA")}</span>
             <p>
-              New approved listings.
+              {t("New approved listings.")}
               <br />
-              Fresh serving confirmations.
+              {t("Fresh serving confirmations.")}
             </p>
-            <span className="mono">CHECK THE LISTING BEFORE YOU GO.</span>
+            <span className="mono">{t("CHECK THE LISTING BEFORE YOU GO.")}</span>
           </div>
           <Link className="btn lime full" href="/alerts">
-            Join the alerts →
+            {t("Join the alerts →")}
           </Link>
         </article>
       </section>
       <section className="section coffee-section">
         <div className="coffee">
           <div className="stack">
-            <span className="mono">SUPPORT THE CREATOR</span>
-            <h2>
-              ONE COFFEE.
-              <br />
-              BIG THANKS.
-            </h2>
+            <span className="mono">{t("SUPPORT THE CREATOR")}</span>
+            <h2>{t("ONE COFFEE. BIG THANKS.")}</h2>
             <p>
-              Enjoy using Bhandara Samiti? Buy me a coffee to support the work
-              behind the site.
+              {t("Enjoy using Bhandara Samiti? Buy me a coffee to support the work behind the site.")}
             </p>
             {coffeeURL ? (
               <a
@@ -180,7 +166,7 @@ export default async function Home() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Buy me a coffee →
+                {t("Buy me a coffee →")}
               </a>
             ) : (
               <div>
@@ -189,15 +175,15 @@ export default async function Home() {
                   disabled
                   aria-describedby="coffee-status"
                 >
-                  Buy me a coffee →
+                  {t("Buy me a coffee →")}
                 </button>
                 <p id="coffee-status" className="text-sm mt-2">
-                  Creator support will open soon.
+                  {t("Creator support will open soon.")}
                 </p>
               </div>
             )}
             <p className="text-sm">
-              Totally optional. Finding food here stays free.
+              {t("Totally optional. Finding food here stays free.")}
             </p>
           </div>
           <Image src="/art/coffee.svg" alt="" width={280} height={240} />
