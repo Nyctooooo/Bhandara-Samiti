@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { translate, type Locale } from "@/lib/messages";
 
 const KEY = "bhandara:lastListUrl";
 
@@ -17,7 +18,7 @@ export function RememberListUrl() {
   return null;
 }
 
-export function BackToListings() {
+export function BackToListings({ locale = "en" }: { locale?: Locale }) {
   const router = useRouter();
   return (
     <Link
@@ -38,7 +39,7 @@ export function BackToListings() {
         }
       }}
     >
-      ← Back to meal listings
+      ← {translate(locale, "Back to meal listings")}
     </Link>
   );
 }

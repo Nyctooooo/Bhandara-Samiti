@@ -2,6 +2,8 @@ import Link from "next/link";
 import { MotionControl } from "./tools";
 import { PublicNavLink } from "./public-nav-link";
 import { MobileNav } from "./mobile-nav";
+import { LanguageToggle } from "./language-toggle";
+import { translator, type Locale } from "@/lib/messages";
 const links = [
   ["/bhandaras", "Find food"],
   ["/regular-places", "Regular places"],
@@ -9,17 +11,18 @@ const links = [
   ["/alerts", "Alerts +"],
   ["/join", "Contribute →"],
 ] as const;
-export function Header() {
+export function Header({ locale }: { locale: Locale }) {
+  const t = translator(locale);
   return (
     <header className="header">
       <Link className="brand" href="/" aria-label="Bhandara Samiti home">
         <strong>BHANDARA.</strong>
         <small>SAMITI / DELHI</small>
       </Link>
-      <nav className="desktop-nav" aria-label="Main navigation">
+      <nav className="desktop-nav" aria-label={t("Main navigation")}>
         {links.slice(0, 3).map(([url, label]) => (
           <PublicNavLink href={url} key={url}>
-            {label}
+            {t(label)}
           </PublicNavLink>
         ))}
       </nav>
@@ -29,23 +32,26 @@ export function Header() {
           COMMUNITY TABLE
         </span>
         <PublicNavLink href="/alerts" className="btn">
-          Alerts +
+          {t("Alerts +")}
         </PublicNavLink>
         <PublicNavLink href="/join" className="btn outline">
-          Contribute →
+          {t("Contribute →")}
         </PublicNavLink>
       </div>
       <MobileNav
+        locale={locale}
         links={[
           ...links,
           ["/contributor", "My workspace"],
           ["/contact", "Contact"],
         ]}
       />
+      <LanguageToggle locale={locale} />
     </header>
   );
 }
-export function Footer() {
+export function Footer({ locale }: { locale: Locale }) {
+  const t = translator(locale);
   return (
     <footer className="footer">
       <div className="footer-topline">
@@ -60,12 +66,10 @@ export function Footer() {
         </h2>
         <div className="footer-community">
           <p className="footer-community-label mono">
-            GOOD FOOD. GOOD NEIGHBOURS.
+            {t("GOOD FOOD. GOOD NEIGHBOURS.")}
           </p>
           <p>
-            A shared meal brings us closer.
-            <br />
-            Help someone find their place at the table.
+            {t("A shared meal brings us closer. Help someone find their place at the table.")}
           </p>
           <span className="footer-stamp">
             EVERYONE
@@ -75,7 +79,7 @@ export function Footer() {
         </div>
       </div>
       <div className="footer-bottom">
-        <nav aria-label="Footer navigation">
+        <nav aria-label={t("Footer navigation")}>
           {[
             {
               title: "DISCOVER",
@@ -103,10 +107,10 @@ export function Footer() {
             },
           ].map(({ title, items }) => (
             <div className="footer-link-group" key={title}>
-              <h3 className="mono">{title}</h3>
+              <h3 className="mono">{t(title)}</h3>
               {items.map(([url, label]) => (
                 <Link href={url} key={url}>
-                  {label}
+                  {t(label)}
                 </Link>
               ))}
             </div>
@@ -119,10 +123,10 @@ export function Footer() {
             MANY PLATES.
           </p>
           <p className="footer-invitation">
-            Find your next community meal. No account needed to browse.
+            {t("Find your next community meal. No account needed to browse.")}
           </p>
           <Link className="text-link footer-find" href="/bhandaras">
-            Find food in Delhi →
+            {t("Find food in Delhi →")}
           </Link>
           <a
             className="text-link footer-linkedin"
@@ -133,7 +137,7 @@ export function Footer() {
             Connect on LinkedIn ↗
             <span className="sr-only"> (opens in a new tab)</span>
           </a>
-          <MotionControl />
+          <MotionControl locale={locale} />
         </div>
       </div>
       <div className="footer-colophon">

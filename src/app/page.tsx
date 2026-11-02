@@ -3,8 +3,12 @@ import Link from "next/link";
 import { Finder } from "@/components/finder";
 import { filterSchema } from "@/lib/domain";
 import { getAreas } from "@/lib/server/data";
+import { getLocale } from "@/lib/server/locale";
+import { translator } from "@/lib/messages";
 export const dynamic = "force-dynamic";
 export default async function Home() {
+  const locale = await getLocale();
+  const t = translator(locale);
   const coffee = process.env.BUY_ME_A_COFFEE_URL;
   const coffeeURL =
     coffee &&
@@ -16,26 +20,32 @@ export default async function Home() {
       <section className="hero">
         <div className="hero-copy">
           <span className="eyebrow">
-            DELHI / COME HUNGRY. EVERYONE IS WELCOME.
+            {t("DELHI / COME HUNGRY. EVERYONE IS WELCOME.")}
           </span>
           <h1>
-            FREE &amp;
-            <br />
-            LOW-COST.
-            <br />
-            IN DELHI.
+            {locale === "en" ? (
+              <>
+                FREE &amp;
+                <br />
+                LOW-COST.
+                <br />
+                IN DELHI.
+              </>
+            ) : (
+              t("FREE & LOW-COST. IN DELHI.")
+            )}
           </h1>
           <p className="muted">
-            Find free and low-cost community meals across Delhi. Check the address and serving details before you go.
+            {t("Find free and low-cost community meals across Delhi. Check the address and serving details before you go.")}
           </p>
           <div className="row">
-            <Link className="btn" href="#find-food">Find food →</Link>
+            <Link className="btn" href="#find-food">{t("Find food →")}</Link>
             <Link className="btn outline" href="#campus">
-              Choose campus / area
+              {t("Choose campus / area")}
             </Link>
           </div>
           <span className="mono text-[#23563c]">
-            NO ACCOUNT NEEDED TO EAT. NO ONE LEFT OUT.
+            {t("NO ACCOUNT NEEDED TO EAT. NO ONE LEFT OUT.")}
           </span>
         </div>
         <div className="hero-art">
@@ -57,12 +67,18 @@ export default async function Home() {
         </div>
       </section>
       <section className="mobile-hero">
-        <span className="eyebrow">DELHI / ONE TABLE. EVERYONE WELCOME.</span>
+        <span className="eyebrow">{t("DELHI / ONE TABLE. EVERYONE WELCOME.")}</span>
         <div className="art-poster">
           <h1>
-            FREE &amp;
-            <br />
-            LOW-COST MEALS.
+            {locale === "en" ? (
+              <>
+                FREE &amp;
+                <br />
+                LOW-COST MEALS.
+              </>
+            ) : (
+              t("FREE & LOW-COST. IN DELHI.")
+            )}
           </h1>
           <Image
             className="float-art"
@@ -81,12 +97,12 @@ export default async function Home() {
           </span>
         </div>
         <p className="muted">
-          Find free and low-cost community meals across Delhi. Check the address and serving details before you go.
+          {t("Find free and low-cost community meals across Delhi. Check the address and serving details before you go.")}
         </p>
         <div className="row">
-          <Link className="btn" href="#find-food">Find food →</Link>
+          <Link className="btn" href="#find-food">{t("Find food →")}</Link>
           <Link className="btn outline" href="#campus">
-            Choose campus / area
+            {t("Choose campus / area")}
           </Link>
         </div>
       </section>

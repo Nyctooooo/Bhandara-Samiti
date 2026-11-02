@@ -10,6 +10,8 @@ import {
 import { PageTitle, Unavailable } from "@/components/shell";
 import { AddressLookup } from "@/components/address-lookup";
 import { BackToListings } from "@/components/back-to-listings";
+import { getLocale } from "@/lib/server/locale";
+import { translator } from "@/lib/messages";
 import { ShareButton } from "@/components/tools";
 export async function generateMetadata({
   params,
@@ -54,12 +56,14 @@ export default async function Detail({
     ? Boolean(item.serving_start_time && item.serving_end_time && item.weekdays.length)
     : Boolean(item.starts_at && item.ends_at);
   const images = await getPublicImages(item.id);
+  const locale = await getLocale();
+  const t = translator(locale);
   return (
     <div className="section stack">
-      <BackToListings />
+      <BackToListings locale={locale} />
       <PageTitle
-        eyebrow="A PLACE AT THE TABLE"
-        title={hoursKnown ? "PLAN YOUR VISIT." : "CHECK THE DETAILS."}
+        eyebrow={t("A PLACE AT THE TABLE")}
+        title={t(hoursKnown ? "PLAN YOUR VISIT." : "CHECK THE DETAILS.")}
       />
       <div className="workspace-grid">
         <div className="form-panel">
@@ -67,11 +71,12 @@ export default async function Detail({
             item={item}
             description={publicListingProse(item.description)}
             sourceNote={publicListingSourceNote(item.description)}
+            locale={locale}
           />
         </div>
         <aside className="aside-card">
           <Image src="/art/campus-pin.png" width={240} height={240} alt="" />
-          <AddressLookup item={item} />
+          <AddressLookup item={item} locale={locale} />
           <ShareButton title={item.title} />
           <Link className="text-link" href={`/report?listing=${item.id}`}>
             Report incorrect information

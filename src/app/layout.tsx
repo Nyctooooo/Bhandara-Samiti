@@ -3,6 +3,8 @@ import "./globals.css";
 import { Header, Footer } from "@/components/shell";
 import { SiteFrame } from "@/components/site-frame";
 import { VisitorLocationProvider } from "@/components/visitor-location";
+import { getLocale } from "@/lib/server/locale";
+import { translate } from "@/lib/messages";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.APP_ORIGIN || "http://localhost:3000"),
@@ -20,19 +22,23 @@ export const metadata: Metadata = {
     locale: "en_IN",
   },
 };
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const locale = await getLocale();
   return (
-    <html lang="en" data-scroll-behavior="smooth">
+    <html lang={locale === "hi" ? "hi" : "en"} data-scroll-behavior="smooth">
       <body>
         <a href="#main" className="skip" tabIndex={0}>
-          Skip to content
+          {translate(locale, "Skip to content")}
         </a>
         <VisitorLocationProvider>
-          <SiteFrame header={<Header />} footer={<Footer />}>
+          <SiteFrame
+            header={<Header locale={locale} />}
+            footer={<Footer locale={locale} />}
+          >
             {children}
           </SiteFrame>
         </VisitorLocationProvider>

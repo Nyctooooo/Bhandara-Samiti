@@ -1,7 +1,8 @@
 "use client";
 import { useState } from "react";
+import { translate, type Locale } from "@/lib/messages";
 import { UseLocationButton } from "./visitor-location";
-export function MotionControl() {
+export function MotionControl({ locale = "en" }: { locale?: Locale }) {
   const [paused, setPaused] = useState(false);
   return (
     <button
@@ -14,7 +15,9 @@ export function MotionControl() {
         document.documentElement.dataset.motion = next ? "off" : "on";
       }}
     >
-      {paused ? "Play decorative motion" : "Pause decorative motion"}
+      {paused
+        ? translate(locale, "Play decorative motion")
+        : translate(locale, "Pause decorative motion")}
     </button>
   );
 }

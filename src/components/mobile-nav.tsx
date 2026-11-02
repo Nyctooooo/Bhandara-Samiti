@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
+import { translate, type Locale } from "@/lib/messages";
 import { PublicNavLink } from "./public-nav-link";
 
 /**
@@ -10,8 +11,10 @@ import { PublicNavLink } from "./public-nav-link";
  */
 export function MobileNav({
   links,
+  locale = "en",
 }: {
   links: readonly (readonly [string, string])[];
+  locale?: Locale;
 }) {
   const ref = useRef<HTMLDetailsElement>(null);
   const path = usePathname();
@@ -45,11 +48,11 @@ export function MobileNav({
       ref={ref}
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary className="btn outline">Menu</summary>
-      <nav className="mobile-menu" aria-label="Mobile navigation">
+      <summary className="btn outline">{translate(locale, "Menu")}</summary>
+      <nav className="mobile-menu" aria-label={translate(locale, "Mobile navigation")}>
         {links.map(([url, label]) => (
           <PublicNavLink href={url} key={url} onClick={close}>
-            {label}
+            {translate(locale, label)}
           </PublicNavLink>
         ))}
       </nav>

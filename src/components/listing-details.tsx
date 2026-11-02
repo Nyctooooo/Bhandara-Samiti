@@ -2,24 +2,28 @@ import { formatDate, formatServingWindows, formatTime, type Listing } from "@/li
 import { LiveStatus } from "./live-status";
 import { publicListingPrice } from "@/lib/public-description";
 import { writtenWhere } from "@/lib/public-location";
+import { translator, type Locale } from "@/lib/messages";
 export { publicListingDescription } from "@/lib/public-description";
 export function ListingDetails({
   item,
   description = item.description,
   sourceNote,
+  locale = "en",
 }: {
   item: Listing;
   description?: string;
   sourceNote?: string;
+  locale?: Locale;
 }) {
+  const t = translator(locale);
   const where = writtenWhere(item);
   const when = item.recurring
     ? [
-        "Regular service",
+        t("Regular service"),
         `${formatServingWindows(item)}${item.serving_start_time && item.serving_end_time ? " IST" : ""}`,
         item.weekdays.length
           ? item.weekdays.map((i) => ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][i]).join(", ")
-          : "Recurring schedule — exact days not verified",
+          : t("Recurring schedule — exact days not verified"),
         item.recurrence_starts_on ? `From ${formatDate(`${item.recurrence_starts_on}T00:00:00+05:30`)}` : "",
         item.recurrence_ends_on ? `Until ${formatDate(`${item.recurrence_ends_on}T00:00:00+05:30`)}` : "",
       ].filter(Boolean).join("\n")
@@ -42,17 +46,17 @@ export function ListingDetails({
       <hr className="rule" />
       <dl className="detail-info">
         {[
-          ["Price", publicListingPrice(item.description)],
-          ["Where", where],
-          ["When", when],
-          ["What to expect", item.food],
-          ["Access", item.access_info],
-          ["Organizer", organizer],
+          [t("Price"), publicListingPrice(item.description)],
+          [t("Where"), where],
+          [t("When"), when],
+          [t("What to expect"), item.food],
+          [t("Access"), item.access_info],
+          [t("Organizer"), organizer],
           [
-            "Latest confirmation",
+            t("Latest confirmation"),
             item.confirmed_at
               ? `${formatDate(item.confirmed_at)} · ${formatTime(item.confirmed_at)} IST`
-              : "No recent serving confirmation.",
+              : t("No recent serving confirmation."),
           ],
         ]
           .filter(([, value]) => Boolean(value))
@@ -65,11 +69,11 @@ export function ListingDetails({
       </dl>
       {notes ? (
         <p className="muted text-sm whitespace-pre-line">
-          Source note (recorded from the original dataset): {notes}
+          {t("Source note (recorded from the original dataset):")} {notes}
         </p>
       ) : null}
       <p className="muted">
-        Please respect the host, avoid food waste and follow the serving queue.
+        {t("Please respect the host, avoid food waste and follow the serving queue.")}
       </p>
     </div>
   );

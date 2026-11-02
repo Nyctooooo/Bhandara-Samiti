@@ -1,0 +1,162 @@
+export type Locale = "en" | "hi";
+export const LOCALE_COOKIE = "lang";
+export const LOCALES: { id: Locale; label: string; name: string }[] = [
+  { id: "en", label: "EN", name: "English" },
+  { id: "hi", label: "हिं", name: "हिंदी" },
+];
+
+export function normalizeLocale(value: string | undefined | null): Locale {
+  return value === "hi" ? "hi" : "en";
+}
+
+/**
+ * Public interface copy in Hindi. Keys are the English source strings, so an
+ * untranslated string falls back to English rather than breaking the page.
+ */
+const hindi: Record<string, string> = {
+  "Skip to content": "मुख्य सामग्री पर जाएँ",
+  "Find food": "खाना खोजें",
+  "Regular places": "नियमित जगहें",
+  About: "हमारे बारे में",
+  "Alerts +": "अलर्ट +",
+  "Contribute →": "योगदान दें →",
+  "My workspace": "मेरा कार्यक्षेत्र",
+  Contact: "संपर्क",
+  Menu: "मेन्यू",
+  "Main navigation": "मुख्य नेविगेशन",
+  "Mobile navigation": "मोबाइल नेविगेशन",
+  "Footer navigation": "फ़ुटर नेविगेशन",
+  Language: "भाषा",
+
+  "COME HUNGRY. LEAVE CONNECTED.": "भूखे आइए। जुड़कर जाइए।",
+  "GOOD FOOD. GOOD NEIGHBOURS.": "अच्छा खाना। अच्छे पड़ोसी।",
+  "A shared meal brings us closer. Help someone find their place at the table.":
+    "साझा भोजन हमें करीब लाता है। किसी को उसकी जगह दिलाने में मदद करें।",
+  "EVERYONE IS WELCOME.": "सबका स्वागत है।",
+  DISCOVER: "खोजें",
+  CONTRIBUTE: "योगदान",
+  INFO: "जानकारी",
+  Privacy: "गोपनीयता",
+  Terms: "नियम",
+  Guidelines: "दिशानिर्देश",
+  "ONE TABLE. MANY PLATES.": "एक मेज़। कई थालियाँ।",
+  "Find your next community meal. No account needed to browse.":
+    "अपना अगला सामुदायिक भोजन खोजें। देखने के लिए खाते की ज़रूरत नहीं।",
+  "Find food in Delhi →": "दिल्ली में खाना खोजें →",
+  "Pause decorative motion": "सजावटी गति रोकें",
+  "Play decorative motion": "सजावटी गति चलाएँ",
+
+  "FREE & LOW-COST. IN DELHI.": "मुफ़्त और कम दाम। दिल्ली में।",
+  "Find free and low-cost community meals across Delhi. Check the address and serving details before you go.":
+    "दिल्ली भर में मुफ़्त और कम दाम के सामुदायिक भोजन खोजें। जाने से पहले पता और परोसने का समय देखें।",
+  "Find food →": "खाना खोजें →",
+  "Choose campus / area": "इलाक़ा चुनें",
+  "NO ACCOUNT NEEDED TO EAT. NO ONE LEFT OUT.": "खाने के लिए खाता नहीं चाहिए। कोई छूटे नहीं।",
+
+  "WHAT’S SERVING?": "आज क्या परोसा जा रहा है?",
+  "DISCOVER / DELHI": "खोजें / दिल्ली",
+  "All Delhi": "पूरी दिल्ली",
+  "Find free and low-cost community meals across Delhi by venue or locality. Check the written address before visiting.":
+    "दिल्ली भर में मुफ़्त और कम दाम के सामुदायिक भोजन जगह या इलाक़े से खोजें। जाने से पहले लिखा पता देखें।",
+  Search: "खोजें",
+  "Venue, locality or city": "जगह, इलाक़ा या शहर",
+  "Area / neighbourhood": "इलाक़ा",
+  "Shows only meals whose written address is in this area. Clear it to see all of Delhi.":
+    "सिर्फ़ वही भोजन दिखाता है जिनका लिखा पता इस इलाक़े में है। पूरी दिल्ली देखने के लिए इसे हटाएँ।",
+  When: "कब",
+  Category: "श्रेणी",
+  Date: "तारीख़",
+  "All meals": "सभी भोजन",
+  "Serving now": "अभी परोसा जा रहा",
+  "Starting soon": "जल्द शुरू",
+  Today: "आज",
+  Upcoming: "आने वाले",
+  "Browse addresses →": "पते देखें →",
+  "List view →": "सूची देखें →",
+  "Serving now includes meals scheduled for this IST time. Confirmed now means a recent on-site confirmation; Scheduled now is not live verification.":
+    "‘अभी परोसा जा रहा’ में इस भारतीय समय के अनुसार निर्धारित भोजन हैं। ‘अभी पुष्ट’ का अर्थ है हाल की मौके पर पुष्टि; ‘अभी निर्धारित’ जीवंत सत्यापन नहीं है।",
+  "No meals match just yet.": "अभी कोई भोजन नहीं मिला।",
+  "The table is being set.": "मेज़ सज रही है।",
+  "No meals match these filters. Try All Delhi or another time.":
+    "इन फ़िल्टरों से कोई भोजन नहीं मिला। पूरी दिल्ली या दूसरा समय देखें।",
+  "Meal listings are temporarily unavailable. Please check back shortly.":
+    "भोजन सूची फ़िलहाल उपलब्ध नहीं है। कृपया थोड़ी देर बाद देखें।",
+  "Clear filters →": "फ़िल्टर हटाएँ →",
+  "Try again →": "फिर कोशिश करें →",
+  "See all Delhi meals →": "दिल्ली के सभी भोजन देखें →",
+  "Addresses and serving times are listed information, not on-site verification. Confirm details before travelling.":
+    "पते और परोसने का समय सूचीबद्ध जानकारी हैं, मौके पर सत्यापन नहीं। जाने से पहले पुष्टि करें।",
+
+  "PRICE /": "दाम /",
+  "Check access details before visiting": "जाने से पहले पहुँच की जानकारी देखें",
+  "View address & details →": "पता और जानकारी देखें →",
+  "Scheduled today": "आज निर्धारित",
+  "Scheduled now": "अभी निर्धारित",
+  "Confirmed now": "अभी पुष्ट",
+  Ended: "समाप्त",
+  "Serving time not verified": "परोसने का समय अप्रमाणित",
+  "Recurring schedule — exact days not verified": "नियमित समय — सटीक दिन अप्रमाणित",
+  "SCHEDULE LISTED · LIVE SERVING NOT CONFIRMED": "समय सूचीबद्ध · अभी परोसने की पुष्टि नहीं",
+  "SCHEDULE DETAILS UNVERIFIED · LIVE SERVING NOT CONFIRMED": "समय अप्रमाणित · अभी परोसने की पुष्टि नहीं",
+  "LAST CONFIRMED": "अंतिम पुष्टि",
+  "Regular service": "नियमित सेवा",
+
+  "Showing {shown} of {total} meals.": "{total} में से {shown} भोजन दिख रहे हैं।",
+  "Showing all {total} meals.": "सभी {total} भोजन दिख रहे हैं।",
+  "Showing all {total} meal.": "सभी {total} भोजन दिख रहा है।",
+  "Load {step} more →": "{step} और देखें →",
+  "Show all {total} →": "सभी {total} देखें →",
+
+  Price: "दाम",
+  Where: "कहाँ",
+  "What to expect": "क्या मिलेगा",
+  Access: "पहुँच",
+  Organizer: "आयोजक",
+  "Latest confirmation": "अंतिम पुष्टि",
+  "No recent serving confirmation.": "हाल की कोई पुष्टि नहीं।",
+  "Source note (recorded from the original dataset):": "स्रोत टिप्पणी (मूल डेटासेट से):",
+  "Please respect the host, avoid food waste and follow the serving queue.":
+    "मेज़बान का सम्मान करें, खाना बर्बाद न करें और कतार में लगें।",
+  "Back to meal listings": "भोजन सूची पर वापस",
+  "Find the written address": "लिखा हुआ पता देखें",
+  "Search address on Google Maps ↗": "Google Maps पर पता खोजें ↗",
+  "This opens an address search, not a verified serving-point pin. Confirm the venue before travelling.":
+    "यह पता खोज खोलता है, कोई सत्यापित पिन नहीं। जाने से पहले जगह की पुष्टि करें।",
+  "The available address is too broad for a reliable map search. Use the locality above and confirm the location with the host before travelling.":
+    "उपलब्ध पता भरोसेमंद नक़्शा खोज के लिए बहुत व्यापक है। ऊपर दिया इलाक़ा इस्तेमाल करें और जाने से पहले मेज़बान से पुष्टि करें।",
+  Share: "साझा करें",
+  "Share this table": "यह मेज़ साझा करें",
+  "Report incorrect information": "ग़लत जानकारी बताएँ",
+  "PLAN YOUR VISIT.": "अपनी यात्रा की योजना बनाएँ।",
+  "CHECK THE DETAILS.": "जानकारी जाँचें।",
+  "A PLACE AT THE TABLE": "मेज़ पर एक जगह",
+
+  "FIND THE ADDRESS.": "पता खोजें।",
+  "Browse approved free and low-cost meals by their written venue and address. Exact map pins are unavailable until locations are verified.":
+    "स्वीकृत मुफ़्त और कम दाम के भोजन लिखी जगह और पते से देखें। जगह सत्यापित होने तक सटीक नक़्शा पिन उपलब्ध नहीं।",
+  "Every approved meal written in {area}. Clear the area filter to browse all of Delhi.":
+    "{area} में लिखा हर स्वीकृत भोजन। पूरी दिल्ली देखने के लिए इलाक़ा फ़िल्टर हटाएँ।",
+  "Each marker is a neighbourhood, not a venue pin. It shows how many meals serve an area — check the written address on each listing before travelling.":
+    "हर चिह्न एक इलाक़ा है, कोई जगह-पिन नहीं। यह दिखाता है कि किसी इलाक़े में कितने भोजन हैं — जाने से पहले हर सूची का लिखा पता देखें।",
+  "Marker size is the number of meals serving that neighbourhood. A lime ring means at least one is serving right now.":
+    "चिह्न का आकार उस इलाक़े में भोजन की संख्या है। हरे घेरे का अर्थ है कि अभी कम से कम एक परोसा जा रहा है।",
+  "Street tiles are not configured; area markers remain usable on a plain background.":
+    "सड़क का नक़्शा कॉन्फ़िगर नहीं है; सादे बैकग्राउंड पर इलाक़ा चिह्न काम करते हैं।",
+};
+
+export function translate(
+  locale: Locale,
+  text: string,
+  vars?: Record<string, string | number>,
+): string {
+  const template = locale === "hi" ? (hindi[text] ?? text) : text;
+  if (!vars) return template;
+  return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+    key in vars ? String(vars[key]) : match,
+  );
+}
+
+export function translator(locale: Locale) {
+  return (text: string, vars?: Record<string, string | number>) =>
+    translate(locale, text, vars);
+}
