@@ -2,6 +2,7 @@ import { requireMember } from "@/lib/server/guards";
 import { ListingEditor } from "@/components/listing-editor";
 import { PageTitle } from "@/components/shell";
 import Link from "next/link";
+import { getAreas } from "@/lib/server/data";
 export default async function NewListing({
   searchParams,
 }: {
@@ -15,8 +16,8 @@ export default async function NewListing({
           Your contributor account must be verified before you can add a
           listing.
         </p>
-        <Link className="text-link" href="/contributor">
-          View application status →
+        <Link className="text-link" href="/contributor/apply">
+          Apply to become a verified contributor →
         </Link>
       </div>
     );
@@ -28,17 +29,20 @@ export default async function NewListing({
       />
       <div className="workspace-grid">
         <div className="form-panel">
-          <ListingEditor regular={(await searchParams).regular === "true"} />
+          <ListingEditor
+            regular={(await searchParams).regular === "true"}
+            areas={await getAreas()}
+          />
         </div>
         <aside className="aside-card">
-          <h3>A useful listing is a clear one.</h3>
+          <h3>Two steps, then review.</h3>
           <p>
-            Use an exact address and serving time. Add a landmark and let
-            visitors know what to expect.
+            Add the details and the place, then the timing. Search the address
+            to place the pin — that is what lets visitors find the door.
           </p>
           <p className="muted">
-            All form times use Indian Standard Time, even if your device is in
-            another timezone.
+            You can save a draft and finish later. Only staff can publish, so a
+            typo never goes live by accident.
           </p>
         </aside>
       </div>

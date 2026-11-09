@@ -8,6 +8,7 @@ import { ListingDetails } from "@/components/listing-details";
 import { CommandButton } from "@/components/forms";
 import { EvidenceUpload } from "@/components/evidence-upload";
 import { MediaManager } from "@/components/media";
+import { getAreas } from "@/lib/server/data";
 export default async function EditListing({
   params, searchParams,
 }: {
@@ -46,12 +47,12 @@ export default async function EditListing({
         <p className="notice">Review feedback: {item.feedback}</p>
       )}
       {query.submitted === "1" && item.status === "pending" && <section className="notice info" role="status"><h2>Submission received</h2><p>Status: Pending review</p><div className="row"><Link className="text-link" href={`/contributor/listings/${id}`}>View submission</Link><Link className="btn" href="/contributor/new">Add another Bhandara</Link><Link className="text-link" href="/contributor">Back to contributor home</Link></div></section>}
-      {editable && <p className="mono">Type → Location → Schedule → Evidence → Review</p>}
+      {editable && <p className="mono">Details → Schedule → Evidence → Review</p>}
       {editable && evidenceStep && <div id="evidence" className="form-panel stack"><EvidenceUpload listingId={id} /><div className="row"><Link className="btn outline" href={`/contributor/listings/${id}`}>← Back to details</Link><Link className="btn" href={`/contributor/listings/${id}/review`}>Continue to review →</Link></div></div>}
       <div className="workspace-grid">
         <div className="form-panel">
           {editable && !evidenceStep ? (
-            <ListingEditor item={item} />
+            <ListingEditor item={item} areas={await getAreas()} />
           ) : (
             <ListingDetails item={item} />
           )}

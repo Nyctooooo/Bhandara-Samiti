@@ -1,12 +1,7 @@
 "use client";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  campuses,
-  istDay,
-  listingSchema,
-  type PrivateListing,
-} from "@/lib/domain";
+import { istDay, listingSchema, type PrivateListing } from "@/lib/domain";
 import { DestinationPicker } from "./destination-map";
 import { saveTarget, saved, type DraftSaveSession } from "@/lib/listing-save";
 import { Fields, post, focusFormError, type FieldSpec } from "./forms";
@@ -32,18 +27,19 @@ const baseFields: FieldSpec[] = [
     maxLength: 300,
     wide: true,
   },
-  { name: "locality", label: "Locality", maxLength: 100 },
   { name: "city", label: "City", maxLength: 100, value: "New Delhi" },
   { name: "state", label: "State", maxLength: 100, value: "Delhi" },
-  { name: "postal_code", label: "Postal code", minLength: 6, maxLength: 6 },
   {
-    name: "campus",
-    label: "Nearest campus / area",
-    options: Object.entries(campuses),
+    name: "postal_code",
+    label: "Postal code (optional)",
+    minLength: 6,
+    maxLength: 6,
+    required: false,
   },
   {
     name: "category",
     label: "Meal category",
+    value: "bhandara",
     options: [
       ["bhandara", "Bhandara"],
       ["langar", "Langar"],
@@ -60,14 +56,17 @@ const baseFields: FieldSpec[] = [
     wide: true,
   },
 ];
+const OTHER = "__other";
 const dateValue = (v: string) =>
   `${istDay(new Date(v))}T${new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(v))}`;
 export function ListingEditor({
   item,
   regular = false,
+  areas = [],
 }: {
   item?: PrivateListing;
   regular?: boolean;
+  areas?: string[];
 }) {
   const [recurring, setRecurring] = useState(item?.recurring ?? regular),
     [busy, setBusy] = useState(false),
@@ -77,13 +76,28 @@ export function ListingEditor({
   const [step, setStep] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
   const saveSession = useRef<DraftSaveSession>({});
+  const knownArea = Boolean(item?.locality && areas.includes(item.locality));
+  const [locality, setLocality] = useState(
+    item?.locality ? (knownArea ? item.locality : OTHER) : "",
+  );
+  const [otherLocality, setOtherLocality] = useState(
+    item?.locality && !knownArea ? item.locality : "",
+  );
+  // Two steps only: everything about the meal and where it is, then when it runs.
   const typeNames = ["title", "description", "organizer", "category", "food", "access_info"];
-  const locationNames = ["venue", "address", "locality", "city", "state", "postal_code", "campus"];
+  const locationNames = ["venue", "address", "locality", "locality_other", "city", "state", "postal_code"];
+  const stepOf = (field: string) =>
+    typeNames.includes(field) || locationNames.includes(field) || field === "latitude" || field === "longitude"
+      ? 0
+      : 1;
   function nextStep() {
     const panel = formRef.current?.querySelector(`[data-step="${step}"]`);
     const invalid = panel && Array.from(panel.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input,textarea,select")).find((field) => !field.checkValidity());
     if (invalid) { invalid.reportValidity(); return; }
-    if (step === 1 && !new FormData(formRef.current!).get("latitude")) { setError("Choose the serving point using your location or the map."); return; }
+    if (step === 0 && !new FormData(formRef.current!).get("latitude")) {
+      setError("Place the pin so the address can be checked: search the address, use your location, or tap the map.");
+      return;
+    }
     setError(""); setStep(step + 1);
   }
   const scheduleFields: FieldSpec[] = recurring
@@ -112,13 +126,18 @@ export function ListingEditor({
       noValidate
       onSubmit={async (e) => {
         e.preventDefault();
-        if (step < 2) { nextStep(); return; }
+        if (step < 1) { nextStep(); return; }
         setBusy(true);
         setError("");
         setErrors({});
         const data = new FormData(e.currentTarget);
-        const payload = {
+        const payload: Record<string, unknown> = {
           ...Object.fromEntries(data),
+          campus: "other",
+          locality: (data.get("locality") === OTHER
+            ? String(data.get("locality_other") ?? "")
+            : String(data.get("locality") ?? "")
+          ).trim(),
           latitude: data.get("latitude") ? Number(data.get("latitude")) : NaN,
           longitude: data.get("longitude") ? Number(data.get("longitude")) : NaN,
           recurring,
@@ -130,6 +149,9 @@ export function ListingEditor({
           recurrence_starts_on: recurring ? String(data.get("recurrence_starts_on") || "") || null : null,
           recurrence_ends_on: recurring ? String(data.get("recurrence_ends_on") || "") || null : null,
         };
+        // Helpers for the two-step form, not part of the listing record.
+        delete payload.locality_other;
+        delete payload.locality_choice;
         const parsed = listingSchema.safeParse(payload);
         if (!parsed.success) {
           setErrors(
@@ -137,8 +159,7 @@ export function ListingEditor({
               parsed.error.issues.map((i) => [i.path.join("."), i.message]),
             ),
           );
-          const first = String(parsed.error.issues[0].path[0]);
-          setStep(typeNames.includes(first) ? 0 : [...locationNames,"latitude","longitude"].includes(first) ? 1 : 2);
+          setStep(stepOf(String(parsed.error.issues[0].path[0])));
           focusFormError(e.currentTarget, Object.fromEntries(parsed.error.issues.map((issue) => [issue.path.join("."),issue.message])));
           setError("Please check the highlighted fields.");
           setBusy(false);
@@ -161,26 +182,56 @@ export function ListingEditor({
         }
       }}
     >
-      <p className="mono" aria-label="Submission steps">Type → Location → Schedule → Evidence → Review</p>
-      <p>Step {step + 1} of 5. Save your details, add private evidence, then review. Only staff can approve publication.</p>
+      <p className="mono" aria-label="Submission steps">Details → Schedule → Evidence → Review</p>
+      <p>Step {step + 1} of 2. Only staff can approve publication, so you can save a draft at any point and finish later.</p>
       <fieldset data-step="0" hidden={step !== 0} className="stack">
-        <legend>Type — tell us about the meal</legend>
-        <Fields fields={fields.filter((f) => typeNames.includes(f.name))} errors={errors} />
-      <label className="checkbox-row">
-        <input
-          type="checkbox"
-          checked={recurring}
-          onChange={(e) => setRecurring(e.target.checked)}
-        />
-        This is a regular service (for example, a daily langar).
-      </label>
+        <legend>Details — what is it, and where?</legend>
+        <Fields fields={fields.filter((f) => f.name !== "locality" && typeNames.includes(f.name))} errors={errors} />
+        <div className="field">
+          <label htmlFor="locality">Locality / area</label>
+          <select
+            id="locality"
+            name="locality"
+            required
+            value={locality}
+            onChange={(event) => setLocality(event.target.value)}
+          >
+            <option value="">Choose the area</option>
+            {areas.map((name) => (
+              <option key={name} value={name}>{name}</option>
+            ))}
+            <option value={OTHER}>Other area (type it)</option>
+          </select>
+          {errors.locality && <p className="field-error">{errors.locality}</p>}
+        </div>
+        {locality === OTHER && (
+          <div className="field">
+            <label htmlFor="locality_other">Area name</label>
+            <input
+              id="locality_other"
+              name="locality_other"
+              required
+              maxLength={100}
+              value={otherLocality}
+              onChange={(event) => setOtherLocality(event.target.value)}
+            />
+            <p className="muted text-sm">
+              Use the name people in Delhi would say — it becomes the area filter and the map label.
+            </p>
+          </div>
+        )}
+        <Fields fields={fields.filter((f) => locationNames.includes(f.name) && f.name !== "locality" && f.name !== "locality_other")} errors={errors} />
+        <DestinationPicker initial={item ? { latitude: item.latitude, longitude: item.longitude } : undefined} />
+        <label className="checkbox-row">
+          <input
+            type="checkbox"
+            checked={recurring}
+            onChange={(e) => setRecurring(e.target.checked)}
+          />
+          This is a regular service (for example, a daily langar).
+        </label>
       </fieldset>
       <fieldset data-step="1" hidden={step !== 1} className="stack">
-        <legend>Location — where should visitors go?</legend>
-        <DestinationPicker initial={item ? { latitude: item.latitude, longitude: item.longitude } : undefined} />
-        <Fields fields={fields.filter((f) => locationNames.includes(f.name))} errors={errors} />
-      </fieldset>
-      <fieldset data-step="2" hidden={step !== 2} className="stack">
         <legend>Schedule — serving times in IST</legend>
         <Fields fields={fields.filter((f) => scheduleFields.some((schedule) => schedule.name === f.name))} errors={errors} />
       {recurring && (
@@ -212,7 +263,7 @@ export function ListingEditor({
       </p>
       <div className="row">
         {step > 0 && <button type="button" className="btn outline" disabled={busy} onClick={() => setStep(step - 1)}>← Back</button>}
-        {step < 2 ? <button type="button" className="btn" onClick={nextStep}>Continue →</button> : <button className="btn" disabled={busy}>{busy ? "Saving your draft…" : "Save draft & continue →"}</button>}
+        {step < 1 ? <button type="button" className="btn" onClick={nextStep}>Continue →</button> : <button className="btn" disabled={busy}>{busy ? "Saving your draft…" : "Save draft & continue →"}</button>}
       </div>
     </form>
   );
