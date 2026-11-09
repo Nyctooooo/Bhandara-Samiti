@@ -14,7 +14,7 @@ export default async function ReviewDraft({
   const { id } = await params;
   if (!uuid.safeParse(id).success) notFound();
   const who = await requireMember();
-  if (!who.access?.contributor) redirect("/contributor");
+  const verified = Boolean(who.access?.contributor);
   const { data, error } = await who.db
     .from("bhandaras")
     .select("*")
@@ -61,13 +61,19 @@ export default async function ReviewDraft({
         <Link className="btn outline" href={`/contributor/listings/${id}?step=evidence#evidence`}>
           ← Back to evidence
         </Link>
-        <CommandButton
-          body={{ action: "submit", id, version: item.version }}
-          redirectTo={`/contributor/listings/${id}?submitted=1`}
-          className="btn"
-        >
-          Submit for review →
-        </CommandButton>
+        {verified ? (
+          <CommandButton
+            body={{ action: "submit", id, version: item.version }}
+            redirectTo={`/contributor/listings/${id}?submitted=1`}
+            className="btn"
+          >
+            Submit for review →
+          </CommandButton>
+        ) : (
+          <Link className="btn" href="/contributor/apply">
+            Get verified to submit →
+          </Link>
+        )}
       </div>
     </div>
   );

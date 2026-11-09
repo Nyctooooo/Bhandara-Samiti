@@ -35,9 +35,9 @@ export default async function EditListing({
     .select("id,alt")
     .eq("bhandara_id", id)
     .limit(5);
-  const editable =
-    who.access?.contributor &&
-    ["draft", "changes_requested"].includes(item.status);
+  // Ownership is already enforced by the query above; verification only gates
+  // submission, so an unverified helper can still finish their draft.
+  const editable = ["draft", "changes_requested"].includes(item.status);
   return (
     <div className="stack">
       <PageTitle
