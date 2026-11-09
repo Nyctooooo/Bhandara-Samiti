@@ -16,6 +16,7 @@ export function normalizeLocale(value: string | undefined | null): Locale {
 const hindi: Record<string, string> = {
   "Skip to content": "मुख्य सामग्री पर जाएँ",
   "Find food": "खाना खोजें",
+  "Map view": "नक़्शा देखें",
   "Regular places": "नियमित जगहें",
   About: "हमारे बारे में",
   "Alerts +": "अलर्ट +",

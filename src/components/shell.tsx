@@ -6,6 +6,7 @@ import { LanguageToggle } from "./language-toggle";
 import { translator, type Locale } from "@/lib/messages";
 const links = [
   ["/bhandaras", "Find food"],
+  ["/map", "Map view"],
   ["/regular-places", "Regular places"],
   ["/about", "About"],
   ["/alerts", "Alerts +"],
@@ -20,7 +21,7 @@ export function Header({ locale }: { locale: Locale }) {
         <small>SAMITI / DELHI</small>
       </Link>
       <nav className="desktop-nav" aria-label={t("Main navigation")}>
-        {links.slice(0, 3).map(([url, label]) => (
+        {links.slice(0, 4).map(([url, label]) => (
           <PublicNavLink href={url} key={url}>
             {t(label)}
           </PublicNavLink>
