@@ -430,6 +430,73 @@ const hindi: Record<string, string> = {
   "← Previous": "← पिछला",
   "Next →": "अगला →",
   "Notification pages": "सूचना पृष्ठ",
+  "Please check the highlighted fields.": "कृपया चिह्नित फ़ील्ड देखें।",
+  "The save response was incomplete. Please retry.":
+    "सहेजने का जवाब अधूरा था। फिर कोशिश करें।",
+  "No matching venue or address was found. Try another nearby landmark or exact address.":
+    "कोई मिलती जगह या पता नहीं मिला। कोई दूसरा पास का लैंडमार्क या सटीक पता आज़माएँ।",
+  "Searching…": "खोज रहे हैं…",
+  Locating: "जगह ले रहे हैं…",
+  "Locating…": "जगह ले रहे हैं…",
+  "Location accuracy is low. Move to an open area or adjust the Bhandara pin manually.":
+    "जगह की सटीकता कम है। खुली जगह पर जाएँ या भंडारे का पिन हाथ से ठीक करें।",
+  "Pin placed. Check that it marks the serving point.":
+    "पिन लग गया। देखें कि यह परोसने की जगह दिखाता है।",
+
+  /* contributor editor */
+  "Bhandara name": "भंडारे का नाम",
+  "About this meal": "इस भोजन के बारे में",
+  "Public organizer name": "सार्वजनिक आयोजक का नाम",
+  Venue: "जगह का नाम",
+  "Address and landmark": "पता और पहचान (लैंडमार्क)",
+  City: "शहर",
+  State: "राज्य",
+  "Postal code (optional)": "पिन कोड (वैकल्पिक)",
+  "Meal category": "भोजन की श्रेणी",
+  "Food being served": "क्या परोसा जाएगा",
+  "Access and visitor information": "पहुँच और आगंतुक जानकारी",
+  "Locality / area": "इलाक़ा",
+  "Choose the area": "इलाक़ा चुनें",
+  "Other area (type it)": "दूसरा इलाक़ा (लिखें)",
+  "Area name": "इलाक़े का नाम",
+  "Use the name people in Delhi would say — it becomes the area filter and the map label.":
+    "वही नाम लिखें जो दिल्ली में लोग बोलते हैं — यही इलाक़े का फ़िल्टर और नक़्शे का नाम बनेगा।",
+  "Serving starts (IST)": "परोसना शुरू (भारतीय समय)",
+  "Serving ends (IST)": "परोसना बंद (भारतीय समय)",
+  "Starts from date": "किस तारीख़ से",
+  "Ends on date": "किस तारीख़ तक",
+  "Event starts (IST)": "कार्यक्रम शुरू (भारतीय समय)",
+  "Event ends (IST)": "कार्यक्रम खत्म (भारतीय समय)",
+  "This is a regular service (for example, a daily langar).":
+    "यह नियमित सेवा है (जैसे रोज़ का लंगर)।",
+  "Details — what is it, and where?": "जानकारी — क्या है और कहाँ है?",
+  "Schedule — serving times in IST": "समय — भारतीय समय में परोसने का वक़्त",
+  "Serving days (IST)": "परोसने के दिन",
+  "These serving times repeat on selected days. Start and end dates are optional; overnight sessions are supported.":
+    "ये समय चुने हुए दिनों में दोहराए जाते हैं। शुरू और अंत की तारीख़ें वैकल्पिक हैं; रात भर चलने वाले सत्र भी चलते हैं।",
+  "Details → Schedule → Evidence → Review": "जानकारी → समय → सबूत → समीक्षा",
+  "Step {step} of 2. Only staff can approve publication, so you can save a draft at any point and finish later.":
+    "चरण {step} / 2। प्रकाशन केवल स्टाफ स्वीकृत करता है, इसलिए आप कभी भी ड्राफ़्ट सहेजकर बाद में पूरा कर सकते हैं।",
+  "Continue →": "आगे बढ़ें →",
+  "← Back": "← पीछे",
+  "Save draft & continue →": "ड्राफ़्ट सहेजें और आगे बढ़ें →",
+  "Saving your draft…": "आपका ड्राफ़्ट सहेजा जा रहा है…",
+  "Place the pin so the address can be checked: search the address, use your location, or tap the map.":
+    "पता जाँचने के लिए पिन लगाएँ: पता खोजें, अपनी जगह इस्तेमाल करें, या नक़्शे पर टैप करें।",
+  "Search address or landmark": "पता या पहचान खोजें",
+  "Use my current location": "मेरी मौजूदा जगह इस्तेमाल करें",
+  "I confirm the pin marks the Bhandara destination.":
+    "मैं पुष्टि करता/करती हूँ कि पिन भंडारे की जगह दिखाता है।",
+  Sun: "रवि",
+  Mon: "सोम",
+  Tue: "मंगल",
+  Wed: "बुध",
+  Thu: "गुरु",
+  Fri: "शुक्र",
+  Sat: "शनि",
+  Bhandara: "भंडारा",
+  Langar: "लंगर",
+  "Community meal": "सामुदायिक भोजन",
   "REGULAR PLACES": "नियमित जगहें",
   "Recurring langar and community meals. A regular schedule is a plan; check the latest serving confirmation before travelling.":
     "नियमित लंगर और सामुदायिक भोजन। नियमित समय एक योजना है; जाने से पहले ताज़ा परोसने की पुष्टि देखें।",

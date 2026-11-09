@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
@@ -211,7 +211,7 @@ export function ApiForm({
   nested = false,
   publicKind,
   nonce = "",
-  label = "Save changes â†’",
+  label = "Save changes →",
   success = "Saved successfully.",
   redirectTo,
   confirmation,
@@ -315,7 +315,7 @@ export function ApiForm({
         {message && <p className="notice">{message}</p>}
       </div>
       <button className="btn" disabled={busy || (!!publicKind && !token)}>
-        {busy ? "Savingâ€¦" : label}
+        {busy ? "Saving…" : label}
       </button>
     </form>
   );
@@ -355,7 +355,7 @@ export function CommandButton({
           }
         }}
       >
-        {busy ? "Savingâ€¦" : children}
+        {busy ? "Saving…" : children}
       </button>
       <p role="status" className="text-sm">
         {message}

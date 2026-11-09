@@ -4,6 +4,7 @@ import type { Map as MapInstance, Marker as MarkerInstance } from "maplibre-gl";
 import "maplibre-gl/dist/maplibre-gl.css";
 import { distanceKm } from "@/lib/domain";
 import { directionsUrl } from "@/lib/evidence";
+import { translator, type Locale } from "@/lib/messages";
 export type Point = { latitude: number; longitude: number };
 export function DestinationMap({ point, onChange }: { point: Point; onChange?: (point: Point) => void }) {
   const container = useRef<HTMLDivElement>(null), map = useRef<MapInstance>(null), marker = useRef<MarkerInstance>(null);
@@ -42,7 +43,8 @@ export function requestPosition(): Promise<GeolocationPosition> {
     navigator.geolocation.getCurrentPosition(resolve, () => reject(new Error("Location was unavailable or declined. You can still enter an address and adjust the pin.")), { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
   });
 }
-export function DestinationPicker({ initial }: { initial?: Point }) {
+export function DestinationPicker({ initial, locale = "en" }: { initial?: Point; locale?: Locale }) {
+  const t = translator(locale);
   const [point, setPoint] = useState<Point>(initial || { latitude: 28.6139, longitude: 77.209 });
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
@@ -85,10 +87,10 @@ export function DestinationPicker({ initial }: { initial?: Point }) {
 
   return <div className="stack">
     <div className="stack-sm">
-      <label htmlFor="location-search">Search address or landmark</label>
+      <label htmlFor="location-search">{t("Search address or landmark")}</label>
       <div className="row" style={{ gap: 8 }}>
         <input id="location-search" type="text" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Hanuman Mandir, Connaught Place" style={{ flex: 1 }} />
-        <button type="button" className="btn outline" disabled={searching} onClick={searchLocation}>{searching ? "Searching…" : "Search"}</button>
+        <button type="button" className="btn outline" disabled={searching} onClick={searchLocation}>{searching ? t("Searching…") : t("Search")}</button>
       </div>
       {searchResults.length > 0 && (
         <ul className="stack-sm" style={{ listStyle: "none", padding: 0, margin: 0 }}>
@@ -102,10 +104,10 @@ export function DestinationPicker({ initial }: { initial?: Point }) {
         </ul>
       )}
     </div>
-    <button type="button" className="btn outline" disabled={busy} onClick={async () => { setBusy(true); try { const p = await requestPosition(); choose({ latitude: p.coords.latitude, longitude: p.coords.longitude }); setMessage(p.coords.accuracy > 100 ? "Location accuracy is low. Move to an open area or adjust the Bhandara pin manually." : "Pin placed. Check that it marks the serving point."); } catch(e) { setMessage((e as Error).message); } finally { setBusy(false); } }}>{busy ? "Locating…" : "Use my current location"}</button>
+    <button type="button" className="btn outline" disabled={busy} onClick={async () => { setBusy(true); try { const p = await requestPosition(); choose({ latitude: p.coords.latitude, longitude: p.coords.longitude }); setMessage(p.coords.accuracy > 100 ? t("Location accuracy is low. Move to an open area or adjust the Bhandara pin manually.") : t("Pin placed. Check that it marks the serving point.")); } catch(e) { setMessage((e as Error).message); } finally { setBusy(false); } }}>{busy ? t("Locating…") : t("Use my current location")}</button>
     <p role="status">{message}</p><DestinationMap point={point} onChange={choose} />
     <input type="hidden" name="latitude" value={selected ? point.latitude : ""} /><input type="hidden" name="longitude" value={selected ? point.longitude : ""} />
-    <label className="checkbox-row"><input type="checkbox" required checked={confirmed} disabled={!selected} onChange={(e) => setConfirmed(e.target.checked)} />I confirm the pin marks the Bhandara destination.</label>
+    <label className="checkbox-row"><input type="checkbox" required checked={confirmed} disabled={!selected} onChange={(e) => setConfirmed(e.target.checked)} />{t("I confirm the pin marks the Bhandara destination.")}</label>
   </div>;
 }
 

@@ -9,6 +9,7 @@ import { CommandButton } from "@/components/forms";
 import { EvidenceUpload } from "@/components/evidence-upload";
 import { MediaManager } from "@/components/media";
 import { getAreas } from "@/lib/server/data";
+import { getLocale } from "@/lib/server/locale";
 export default async function EditListing({
   params, searchParams,
 }: {
@@ -52,7 +53,7 @@ export default async function EditListing({
       <div className="workspace-grid">
         <div className="form-panel">
           {editable && !evidenceStep ? (
-            <ListingEditor item={item} areas={await getAreas()} />
+            <ListingEditor item={item} areas={await getAreas()} locale={await getLocale()} />
           ) : (
             <ListingDetails item={item} />
           )}

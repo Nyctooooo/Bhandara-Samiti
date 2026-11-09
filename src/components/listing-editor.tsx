@@ -2,6 +2,7 @@
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { istDay, listingSchema, type PrivateListing } from "@/lib/domain";
+import { translator, type Locale } from "@/lib/messages";
 import { DestinationPicker } from "./destination-map";
 import { saveTarget, saved, type DraftSaveSession } from "@/lib/listing-save";
 import { Fields, post, focusFormError, type FieldSpec } from "./forms";
@@ -63,11 +64,14 @@ export function ListingEditor({
   item,
   regular = false,
   areas = [],
+  locale = "en",
 }: {
   item?: PrivateListing;
   regular?: boolean;
   areas?: string[];
+  locale?: Locale;
 }) {
+  const t = translator(locale);
   const [recurring, setRecurring] = useState(item?.recurring ?? regular),
     [busy, setBusy] = useState(false),
     [error, setError] = useState(""),
@@ -95,7 +99,7 @@ export function ListingEditor({
     const invalid = panel && Array.from(panel.querySelectorAll<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>("input,textarea,select")).find((field) => !field.checkValidity());
     if (invalid) { invalid.reportValidity(); return; }
     if (step === 0 && !new FormData(formRef.current!).get("latitude")) {
-      setError("Place the pin so the address can be checked: search the address, use your location, or tap the map.");
+      setError(t("Place the pin so the address can be checked: search the address, use your location, or tap the map."));
       return;
     }
     setError(""); setStep(step + 1);
@@ -113,6 +117,8 @@ export function ListingEditor({
       ];
   const fields = [...baseFields, ...scheduleFields].map((f) => ({
     ...f,
+    label: t(f.label),
+    options: f.options?.map(([value, label]) => [value, t(label)] as [string, string]),
     value: item
       ? f.name === "starts_at" || f.name === "ends_at"
         ? item[f.name] ? dateValue(item[f.name]!) : ""
@@ -151,7 +157,6 @@ export function ListingEditor({
         };
         // Helpers for the two-step form, not part of the listing record.
         delete payload.locality_other;
-        delete payload.locality_choice;
         const parsed = listingSchema.safeParse(payload);
         if (!parsed.success) {
           setErrors(
@@ -161,7 +166,7 @@ export function ListingEditor({
           );
           setStep(stepOf(String(parsed.error.issues[0].path[0])));
           focusFormError(e.currentTarget, Object.fromEntries(parsed.error.issues.map((issue) => [issue.path.join("."),issue.message])));
-          setError("Please check the highlighted fields.");
+          setError(t("Please check the highlighted fields."));
           setBusy(false);
           return;
         }
@@ -171,24 +176,24 @@ export function ListingEditor({
             payload: parsed.data,
             ...saveTarget(saveSession.current, item),
           });
-          if (!r.id) throw new Error("The save response was incomplete. Please retry.");
+          if (!r.id) throw new Error(t("The save response was incomplete. Please retry."));
           if (!item) saved(saveSession.current, r.id);
           router.push(`/contributor/listings/${r.id}?step=evidence#evidence`);
           router.refresh();
         } catch (err) {
-          setError(err instanceof Error ? err.message : "Please try again.");
+          setError(err instanceof Error ? err.message : t("Please try again."));
         } finally {
           setBusy(false);
         }
       }}
     >
-      <p className="mono" aria-label="Submission steps">Details → Schedule → Evidence → Review</p>
-      <p>Step {step + 1} of 2. Only staff can approve publication, so you can save a draft at any point and finish later.</p>
+      <p className="mono" aria-label="Submission steps">{t("Details → Schedule → Evidence → Review")}</p>
+      <p>{t("Step {step} of 2. Only staff can approve publication, so you can save a draft at any point and finish later.", { step: step + 1 })}</p>
       <fieldset data-step="0" hidden={step !== 0} className="stack">
-        <legend>Details — what is it, and where?</legend>
+        <legend>{t("Details — what is it, and where?")}</legend>
         <Fields fields={fields.filter((f) => f.name !== "locality" && typeNames.includes(f.name))} errors={errors} />
         <div className="field">
-          <label htmlFor="locality">Locality / area</label>
+          <label htmlFor="locality">{t("Locality / area")}</label>
           <select
             id="locality"
             name="locality"
@@ -196,17 +201,17 @@ export function ListingEditor({
             value={locality}
             onChange={(event) => setLocality(event.target.value)}
           >
-            <option value="">Choose the area</option>
+            <option value="">{t("Choose the area")}</option>
             {areas.map((name) => (
               <option key={name} value={name}>{name}</option>
             ))}
-            <option value={OTHER}>Other area (type it)</option>
+            <option value={OTHER}>{t("Other area (type it)")}</option>
           </select>
           {errors.locality && <p className="field-error">{errors.locality}</p>}
         </div>
         {locality === OTHER && (
           <div className="field">
-            <label htmlFor="locality_other">Area name</label>
+            <label htmlFor="locality_other">{t("Area name")}</label>
             <input
               id="locality_other"
               name="locality_other"
@@ -216,29 +221,32 @@ export function ListingEditor({
               onChange={(event) => setOtherLocality(event.target.value)}
             />
             <p className="muted text-sm">
-              Use the name people in Delhi would say — it becomes the area filter and the map label.
+              {t("Use the name people in Delhi would say — it becomes the area filter and the map label.")}
             </p>
           </div>
         )}
         <Fields fields={fields.filter((f) => locationNames.includes(f.name) && f.name !== "locality" && f.name !== "locality_other")} errors={errors} />
-        <DestinationPicker initial={item ? { latitude: item.latitude, longitude: item.longitude } : undefined} />
+        <DestinationPicker
+          locale={locale}
+          initial={item ? { latitude: item.latitude, longitude: item.longitude } : undefined}
+        />
         <label className="checkbox-row">
           <input
             type="checkbox"
             checked={recurring}
             onChange={(e) => setRecurring(e.target.checked)}
           />
-          This is a regular service (for example, a daily langar).
+          {t("This is a regular service (for example, a daily langar).")}
         </label>
       </fieldset>
       <fieldset data-step="1" hidden={step !== 1} className="stack">
-        <legend>Schedule — serving times in IST</legend>
+        <legend>{t("Schedule — serving times in IST")}</legend>
         <Fields fields={fields.filter((f) => scheduleFields.some((schedule) => schedule.name === f.name))} errors={errors} />
       {recurring && (
         <fieldset className="stack-sm">
-          <legend>Serving days (IST)</legend>
+          <legend>{t("Serving days (IST)")}</legend>
           <div className="day-picker">
-            {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((day, i) => (
+            {[["Sun","रवि"],["Mon","सोम"],["Tue","मंगल"],["Wed","बुध"],["Thu","गुरु"],["Fri","शुक्र"],["Sat","शनि"]].map(([day, hindi], i) => (
               <label key={day}>
                 <input
                   type="checkbox"
@@ -246,13 +254,12 @@ export function ListingEditor({
                   value={i}
                   defaultChecked={item?.weekdays.includes(i)}
                 />
-                {day}
+                {locale === "hi" ? hindi : day}
               </label>
             ))}
           </div>
           <p className="muted text-sm">
-            These serving times repeat on selected days. Start and end dates
-            are optional; overnight sessions are supported.
+            {t("These serving times repeat on selected days. Start and end dates are optional; overnight sessions are supported.")}
           </p>
           {errors.weekdays && <p className="field-error">{errors.weekdays}</p>}
         </fieldset>
@@ -262,8 +269,8 @@ export function ListingEditor({
         {error}
       </p>
       <div className="row">
-        {step > 0 && <button type="button" className="btn outline" disabled={busy} onClick={() => setStep(step - 1)}>← Back</button>}
-        {step < 1 ? <button type="button" className="btn" onClick={nextStep}>Continue →</button> : <button className="btn" disabled={busy}>{busy ? "Saving your draft…" : "Save draft & continue →"}</button>}
+        {step > 0 && <button type="button" className="btn outline" disabled={busy} onClick={() => setStep(step - 1)}>{t("← Back")}</button>}
+        {step < 1 ? <button type="button" className="btn" onClick={nextStep}>{t("Continue →")}</button> : <button className="btn" disabled={busy}>{busy ? t("Saving your draft…") : t("Save draft & continue →")}</button>}
       </div>
     </form>
   );

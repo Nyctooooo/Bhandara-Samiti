@@ -217,6 +217,12 @@ export async function StaffReview({
     .maybeSingle();
   if (error) return <Unavailable />;
   if (!data) notFound();
+  // Owners get a one-tap approval link for a pending application; moderators do
+  // not, and it is minted lazily so no row exists for other sections.
+  const approvalLink =
+    !moderation && section === "contributors" && data.status === "pending"
+      ? await who.db.rpc("mint_approval_link", { p_contributor_id: id })
+      : null;
   return (
     <div className="stack">
       <Link href={`${base}/${section}`} className="text-link">
@@ -271,6 +277,23 @@ export async function StaffReview({
             <p className="whitespace-pre-line">{data.motivation}</p>
             <p>Verification phone: {data.phone}</p>
             <p>Previous feedback: {data.feedback || "None"}</p>
+            {approvalLink?.data && (
+              <section className="stack-sm" aria-label="One-tap approval link">
+                <h3>One-tap approval link</h3>
+                <p className="muted text-sm">
+                  Approve from a phone without opening the console. The link
+                  works once, expires in 14 days, and only marks this
+                  application verified — it grants no publishing rights.
+                </p>
+                <CopyField value={`${origin()}/approve/${approvalLink.data}`} />
+              </section>
+            )}
+            {approvalLink?.error && (
+              <p className="muted text-sm">
+                Approval links start working after migration 202611100001 is
+                applied.
+              </p>
+            )}
           </div>
           <div className="form-panel">
             <ApiForm

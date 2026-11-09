@@ -3,6 +3,7 @@ import { ListingEditor } from "@/components/listing-editor";
 import { PageTitle } from "@/components/shell";
 import Link from "next/link";
 import { getAreas } from "@/lib/server/data";
+import { getLocale } from "@/lib/server/locale";
 export default async function NewListing({
   searchParams,
 }: {
@@ -32,6 +33,7 @@ export default async function NewListing({
           <ListingEditor
             regular={(await searchParams).regular === "true"}
             areas={await getAreas()}
+            locale={await getLocale()}
           />
         </div>
         <aside className="aside-card">
