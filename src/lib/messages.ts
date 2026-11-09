@@ -430,6 +430,15 @@ const hindi: Record<string, string> = {
   "← Previous": "← पिछला",
   "Next →": "अगला →",
   "Notification pages": "सूचना पृष्ठ",
+  "Upcoming bhandaras": "आगामी भंडारे",
+  "One-off bhandaras and community meals coming up in Delhi, soonest first. Check the date, time and address before you go.":
+    "दिल्ली में आने वाले एक बार के भंडारे और सामुदायिक भोजन, सबसे नज़दीकी पहले। जाने से पहले तारीख़, समय और पता देखें।",
+  "DELHI / WHAT IS COMING": "दिल्ली / क्या आने वाला है",
+  "UPCOMING BHANDARAS.": "आगामी भंडारे।",
+  "One-off meals, soonest first. A recurring langar or canteen lives in Find food; this page is for dates.":
+    "एक बार के भोजन, सबसे नज़दीकी पहले। नियमित लंगर या कैंटीन ‘खाना खोजें’ में है; यह पृष्ठ तारीख़ों के लिए है।",
+  "No one-off bhandaras are listed ahead of today. Recurring meals are always in Find food.":
+    "आज के बाद का कोई एक बार का भंडारा सूचीबद्ध नहीं है। नियमित भोजन हमेशा ‘खाना खोजें’ में मिलते हैं।",
   "Please check the highlighted fields.": "कृपया चिह्नित फ़ील्ड देखें।",
   "The save response was incomplete. Please retry.":
     "सहेजने का जवाब अधूरा था। फिर कोशिश करें।",

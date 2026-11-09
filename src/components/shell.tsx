@@ -8,6 +8,7 @@ import { getLocale } from "@/lib/server/locale";
 const links = [
   ["/bhandaras", "Find food"],
   ["/map", "Map view"],
+  ["/upcoming", "Upcoming"],
   ["/regular-places", "Regular places"],
   ["/about", "About"],
   ["/alerts", "Alerts +"],
