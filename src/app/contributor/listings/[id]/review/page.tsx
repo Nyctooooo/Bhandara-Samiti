@@ -6,6 +6,8 @@ import { PageTitle, Unavailable } from "@/components/shell";
 import { ListingDetails } from "@/components/listing-details";
 import { MediaManager } from "@/components/media";
 import { CommandButton } from "@/components/forms";
+import { getLocale } from "@/lib/server/locale";
+import { translator } from "@/lib/messages";
 export default async function ReviewDraft({
   params,
 }: {
@@ -14,6 +16,8 @@ export default async function ReviewDraft({
   const { id } = await params;
   if (!uuid.safeParse(id).success) notFound();
   const who = await requireMember();
+  const locale = await getLocale();
+  const t = translator(locale);
   const verified = Boolean(who.access?.contributor);
   const { data, error } = await who.db
     .from("bhandaras")
@@ -35,15 +39,14 @@ export default async function ReviewDraft({
   return (
     <div className="stack">
       <PageTitle
-        eyebrow="STEP 5 / REVIEW YOUR SAVED DRAFT"
-        title="READY FOR THE TABLE?"
+        eyebrow={t("STEP 5 / REVIEW YOUR SAVED DRAFT")}
+        title={t("READY FOR THE TABLE?")}
       />
       <p className="notice info">
-        Review the saved details below. Nothing becomes public until an admin
-        approves it.
+        {t("Review the saved details below. Nothing becomes public until an admin approves it.")}
       </p>
       <div className="form-panel">
-        <ListingDetails item={item} />
+        <ListingDetails item={item} locale={locale} />
       </div>
       <div className="form-panel">
         {images.error ? (
@@ -59,7 +62,7 @@ export default async function ReviewDraft({
       <div className="notice info">{evidence.error ? "Private evidence status could not load. Return to the evidence step to retry." : `${evidence.data?.filter((photo) => photo.state === "available").length || 0} private evidence photo(s) saved for reviewers. These are never public.`}</div>
       <div className="row">
         <Link className="btn outline" href={`/contributor/listings/${id}?step=evidence#evidence`}>
-          ← Back to evidence
+          {t("← Back to evidence")}
         </Link>
         {verified ? (
           <CommandButton
@@ -67,11 +70,11 @@ export default async function ReviewDraft({
             redirectTo={`/contributor/listings/${id}?submitted=1`}
             className="btn"
           >
-            Submit for review →
+            {t("Submit for review →")}
           </CommandButton>
         ) : (
           <Link className="btn" href="/contributor/apply">
-            Get verified to submit →
+            {t("Get verified to submit →")}
           </Link>
         )}
       </div>

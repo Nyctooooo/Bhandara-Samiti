@@ -430,6 +430,84 @@ const hindi: Record<string, string> = {
   "← Previous": "← पिछला",
   "Next →": "अगला →",
   "Notification pages": "सूचना पृष्ठ",
+
+  /* contributor workspace, application and review */
+  "CONTRIBUTOR APPLICATION": "योगदानकर्ता आवेदन",
+  "BECOME A TRUSTED CONTRIBUTOR.": "भरोसेमंद योगदानकर्ता बनें।",
+  "Good information is part of the meal. Help your community find a place at the table.":
+    "सही जानकारी भी भोजन का हिस्सा है। अपने समुदाय को मेज़ पर जगह दिलाने में मदद करें।",
+  "BEFORE YOU APPLY": "आवेदन से पहले",
+  "Verify what you publish": "जो प्रकाशित करें, उसे जाँचें",
+  "Use exact entrances and landmarks": "सटीक प्रवेश और पहचान लिखें",
+  "Close listings when service ends": "सेवा खत्म होने पर सूची बंद करें",
+  "Correct mistakes quickly": "ग़लती तुरंत सुधारें",
+  "APPLICATIONS ARE REVIEWED BEFORE PUBLISHING ACCESS IS ENABLED.":
+    "प्रकाशन की पहुँच से पहले आवेदनों की समीक्षा होती है।",
+  "PUT GOOD FOOD ON THE MAP.": "अच्छा भोजन नक़्शे पर लाएँ।",
+  "THE CONTRIBUTOR COMMITMENT": "योगदानकर्ता का संकल्प",
+  "Verify carefully. Publish clearly. Keep your information current.":
+    "ध्यान से जाँचें। साफ़ लिखें। जानकारी ताज़ा रखें।",
+  "← Back to the Samiti": "← समिति पर वापस",
+  "Organization / Samiti": "संगठन / समिति",
+  "Contact phone": "संपर्क फ़ोन",
+  "Private. Used only for contributor verification.":
+    "निजी। केवल योगदानकर्ता सत्यापन के लिए।",
+  "Tell us about your community work": "अपने सामुदायिक काम के बारे में बताएँ",
+  "Send application →": "आवेदन भेजें →",
+  "Application submitted for review.": "आवेदन समीक्षा के लिए भेज दिया गया।",
+  "YOUR CONTRIBUTOR WORKSPACE": "आपका योगदानकर्ता कार्यक्षेत्र",
+  "KEEP THE TABLE CURRENT.": "मेज़ को ताज़ा रखें।",
+  "You haven’t applied as a contributor yet.":
+    "आपने अभी योगदानकर्ता के रूप में आवेदन नहीं किया।",
+  "Apply now →": "अभी आवेदन करें →",
+  "Contributor status: {status}": "योगदानकर्ता स्थिति: {status}",
+  "Your application is waiting for review. You’ll see the decision here and in your alerts.":
+    "आपका आवेदन समीक्षा में है। फ़ैसला यहाँ और आपके अलर्ट में दिखेगा।",
+  "You can already save up to three drafts while the application is reviewed.":
+    "समीक्षा के दौरान आप तीन ड्राफ़्ट तक सहेज सकते हैं।",
+  "Start a draft →": "ड्राफ़्ट शुरू करें →",
+  "Add a bhandara →": "भंडारा जोड़ें →",
+  APPROVED: "स्वीकृत",
+  "PENDING REVIEW": "समीक्षा में",
+  DRAFTS: "ड्राफ़्ट",
+  "My submissions": "मेरी सूचियाँ",
+  "Your listings will appear here once you save your first draft.":
+    "पहला ड्राफ़्ट सहेजते ही आपकी सूचियाँ यहाँ दिखेंगी।",
+  "Open listing →": "सूची खोलें →",
+  "Workspace pages": "कार्यक्षेत्र पृष्ठ",
+  "Pending review": "समीक्षा में",
+  "Needs changes": "बदलाव चाहिए",
+  Approved: "स्वीकृत",
+  Rejected: "अस्वीकृत",
+  Draft: "ड्राफ़्ट",
+  Cancelled: "रद्द",
+  Archived: "संग्रहीत",
+  "MAKE ROOM AT THE TABLE.": "मेज़ पर जगह बनाएँ।",
+  "CONTRIBUTOR / NEW LISTING": "योगदानकर्ता / नई सूची",
+  "One short step first.": "पहले एक छोटा क़दम।",
+  "Send a contributor application and you can start drafting immediately — verification only gates submitting it.":
+    "योगदानकर्ता आवेदन भेजें और तुरंत ड्राफ़्ट शुरू करें — सत्यापन केवल भेजने के लिए है।",
+  "Apply in a minute →": "एक मिनट में आवेदन करें →",
+  "You can start now.": "आप अभी शुरू कर सकते हैं।",
+  "Your application is with the Samiti; save up to three drafts while it is reviewed.":
+    "आपका आवेदन समिति के पास है; समीक्षा के दौरान तीन ड्राफ़्ट सहेजें।",
+  "See application status →": "आवेदन की स्थिति देखें →",
+  "The listing form opens as soon as your application is in.":
+    "आवेदन भेजते ही सूची फ़ॉर्म खुल जाएगा।",
+  "Two steps, then review.": "दो चरण, फिर समीक्षा।",
+  "Add the details and the place, then the timing. Search the address to place the pin — that is what lets visitors find the door.":
+    "जानकारी और जगह जोड़ें, फिर समय। पता खोजकर पिन लगाएँ — इसी से लोग दरवाज़ा ढूँढ पाते हैं।",
+  "You can save a draft and finish later. Only staff can publish, so a typo never goes live by accident.":
+    "ड्राफ़्ट सहेजें और बाद में पूरा करें। प्रकाशन केवल स्टाफ करता है, इसलिए ग़लती अपने आप लाइव नहीं होती।",
+  "Unverified accounts can keep up to three drafts.":
+    "असत्यापित खाते तीन ड्राफ़्ट तक रख सकते हैं।",
+  "STEP 5 / REVIEW YOUR SAVED DRAFT": "चरण 5 / अपना सहेजा ड्राफ़्ट देखें",
+  "READY FOR THE TABLE?": "मेज़ के लिए तैयार?",
+  "Review the saved details below. Nothing becomes public until an admin approves it.":
+    "नीचे सहेजी गई जानकारी देखें। एडमिन की स्वीकृति तक कुछ भी सार्वजनिक नहीं होता।",
+  "← Back to evidence": "← सबूत पर वापस",
+  "Submit for review →": "समीक्षा के लिए भेजें →",
+  "Get verified to submit →": "भेजने के लिए सत्यापन कराएँ →",
   "Upcoming bhandaras": "आगामी भंडारे",
   "One-off bhandaras and community meals coming up in Delhi, soonest first. Check the date, time and address before you go.":
     "दिल्ली में आने वाले एक बार के भंडारे और सामुदायिक भोजन, सबसे नज़दीकी पहले। जाने से पहले तारीख़, समय और पता देखें।",

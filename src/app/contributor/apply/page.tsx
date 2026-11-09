@@ -3,8 +3,11 @@ import { redirect } from "next/navigation";
 import { Unavailable } from "@/components/shell";
 import { ApplicationFrame } from "@/components/application-frame";
 import { ApiForm } from "@/components/forms";
+import { getLocale } from "@/lib/server/locale";
+import { translator } from "@/lib/messages";
 export default async function Apply() {
   const who = await requireMember("/contributor/apply");
+  const t = translator(await getLocale());
   const { data, error } = await who.db
     .from("contributors")
     .select("id")
@@ -18,25 +21,25 @@ export default async function Apply() {
         <ApiForm
           action="apply"
           nested
-          label="Send application →"
-          success="Application submitted for review."
+          label={t("Send application →")}
+          success={t("Application submitted for review.")}
           redirectTo="/contributor"
           fields={[
             {
               name: "organization",
-              label: "Organization / Samiti",
+              label: t("Organization / Samiti"),
               maxLength: 160,
             },
             {
               name: "phone",
-              label: "Contact phone",
+              label: t("Contact phone"),
               type: "tel",
               maxLength: 20,
-              help: "Private. Used only for contributor verification.",
+              help: t("Private. Used only for contributor verification."),
             },
             {
               name: "motivation",
-              label: "Tell us about your community work",
+              label: t("Tell us about your community work"),
               type: "textarea",
               maxLength: 2000,
               wide: true,

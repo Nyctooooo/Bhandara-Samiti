@@ -49,7 +49,7 @@ body {
 /* ---------------------------------------------------------------
    Devanagari typography
    Manrope and Anton carry no Devanagari glyphs, so Hindi used to fall
-   back to whatever the device provided â€” usually a thin system font
+   back to whatever the device provided — usually a thin system font
    that fought the posters. These faces carry the script properly and
    the Hindi headings are given a little more room, because Devanagari
    stacks marks above and below the baseline.
