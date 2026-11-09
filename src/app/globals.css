@@ -49,7 +49,7 @@ body {
 /* ---------------------------------------------------------------
    Devanagari typography
    Manrope and Anton carry no Devanagari glyphs, so Hindi used to fall
-   back to whatever the device provided — usually a thin system font
+   back to whatever the device provided â€” usually a thin system font
    that fought the posters. These faces carry the script properly and
    the Hindi headings are given a little more room, because Devanagari
    stacks marks above and below the baseline.
@@ -894,13 +894,6 @@ summary:focus-visible {
     );
   background-size: 64px 64px;
 }
-.discovery-map {
-  width: 100%;
-  height: min(62vh, 560px);
-  min-height: 360px;
-  border: 2px solid var(--ink);
-  background: #e5e1d6;
-}
 .area-map {
   width: 100%;
   height: min(64vh, 580px);
@@ -1063,50 +1056,6 @@ summary:focus-visible {
     font-size: 13px;
   }
 }
-.discovery-pin,
-.visitor-pin {
-  display: grid;
-  place-items: center;
-  min-width: 34px;
-  height: 34px;
-  padding: 0 5px;
-  border: 2px solid white;
-  border-radius: 50%;
-  background: var(--cobalt);
-  color: white;
-  font: 700 12px "IBM Plex Mono", monospace;
-  text-decoration: none;
-  box-shadow: 0 2px 8px #0004;
-}
-.visitor-pin {
-  min-width: 48px;
-  background: #168448;
-  pointer-events: none;
-}
-.discovery-pin {
-  min-width: 44px;
-  height: 44px;
-  cursor: pointer;
-}
-.discovery-pin:focus-visible,
-.map-group-buttons button:focus-visible {
-  outline: 3px solid var(--ink);
-  outline-offset: 3px;
-}
-.map-group-index,
-.map-group-panel {
-  border: 2px solid var(--ink);
-  background: var(--paper);
-  padding: 16px;
-}
-.map-group-index summary { cursor: pointer; font-weight: 700; }
-.map-group-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-.map-group-buttons button { padding: 8px 12px; border: 1px solid var(--ink); background: white; cursor: pointer; }
-.map-group-panel h2 { font-size: clamp(22px, 3vw, 32px); }
-.map-group-panel ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr)); gap: 10px; padding: 0; list-style: none; }
-.map-group-panel li { display: grid; gap: 4px; border-top: 1px solid var(--ink); padding-top: 10px; }
-.map-group-panel li a { font-weight: 700; }
-.map-group-panel li span { font-size: 14px; }
 .location-action {
   display: inline-flex;
   flex-wrap: wrap;
@@ -2965,8 +2914,7 @@ html[data-motion="off"] .shell .btn {
 }
 
 /* Panels and plates settle in when they open. */
-.area-map-panel,
-.map-group-panel {
+.area-map-panel {
   animation: settle-in 0.22s cubic-bezier(0.22, 0.61, 0.36, 1) both;
 }
 
