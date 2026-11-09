@@ -3,7 +3,10 @@ import { PageTitle } from "@/components/shell";
 import { ApiForm } from "@/components/forms";
 import { getLocale } from "@/lib/server/locale";
 import { translator } from "@/lib/messages";
-export const metadata = { title: "Contact" };
+export async function generateMetadata() {
+  const t = translator(await getLocale());
+  return { title: t("Contact") };
+}
 export default async function Contact() {
   const nonce = (await headers()).get("x-nonce") || "";
   const t = translator(await getLocale());

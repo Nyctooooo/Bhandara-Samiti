@@ -7,22 +7,29 @@ import { getLocale } from "@/lib/server/locale";
 import { translate } from "@/lib/messages";
 import { jsonLdScript, websiteJsonLd } from "@/lib/structured-data";
 export const dynamic = "force-dynamic";
-export const metadata: Metadata = {
-  metadataBase: new URL(process.env.APP_ORIGIN || "http://localhost:3000"),
-  title: {
-    default: "Bhandara Samiti — Free & low-cost community meals in Delhi.",
-    template: "%s · Bhandara Samiti",
-  },
-  description:
-    "Find free and low-cost bhandaras, langar and community meals in Delhi. Check price, schedule and latest confirmation before you go.",
-  icons: { icon: "/icon.svg" },
-  openGraph: {
-    title: "Bhandara Samiti",
-    description: "Free & low-cost community meals in Delhi. Check the written address, price and serving times before you go.",
-    type: "website",
-    locale: "en_IN",
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLocale();
+  const t = (text: string) => translate(locale, text);
+  return {
+    metadataBase: new URL(process.env.APP_ORIGIN || "http://localhost:3000"),
+    title: {
+      default: t("Bhandara Samiti — Free & low-cost community meals in Delhi."),
+      template: "%s · Bhandara Samiti",
+    },
+    description: t(
+      "Find free and low-cost bhandaras, langar and community meals in Delhi. Check price, schedule and latest confirmation before you go.",
+    ),
+    icons: { icon: "/icon.svg" },
+    openGraph: {
+      title: "Bhandara Samiti",
+      description: t(
+        "Free & low-cost community meals in Delhi. Check the written address, price and serving times before you go.",
+      ),
+      type: "website",
+      locale: locale === "hi" ? "hi_IN" : "en_IN",
+    },
+  };
+}
 export default async function RootLayout({
   children,
 }: {

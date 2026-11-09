@@ -1,7 +1,18 @@
-"use client";
+﻿"use client";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Script from "next/script";
+import { translate, type Locale } from "@/lib/messages";
+
+/** Interface copy for client-only messages (verify widget, network failures). */
+function uiLocale(): Locale {
+  return typeof document !== "undefined" && document.documentElement.lang === "hi"
+    ? "hi"
+    : "en";
+}
+function ui(text: string): string {
+  return translate(uiLocale(), text);
+}
 export type FieldSpec = {
   name: string;
   label: string;
@@ -30,15 +41,14 @@ export async function post(url: string, body: unknown): Promise<ApiResult> {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body),
     signal: AbortSignal.timeout(10000),
-  });
-  let result: ApiResult;
+  });  let result: ApiResult;
   try {
     result = await response.json();
   } catch {
-    throw new Error("The service did not respond. Please try again.");
+    throw new Error(ui("The service did not respond. Please try again."));
   }
   if (!response.ok)
-    throw Object.assign(new Error(result.error || "Please try again."), {
+    throw Object.assign(new Error(result.error || ui("Please try again.")), {
       fields: result.fields,
     });
   return result;
@@ -82,12 +92,12 @@ export function Captcha({
       },
       "expired-callback": () => {
         onToken("");
-        setVerificationError("Verification expired. Complete the check again.");
+        setVerificationError(ui("Verification expired. Complete the check again."));
       },
       "error-callback": () => {
         onToken("");
         setVerificationError(
-          "Verification could not load. Check your connection or reload to try again.",
+          ui("Verification could not load. Check your connection or reload to try again."),
         );
       },
       size: "flexible",
@@ -103,7 +113,7 @@ export function Captcha({
         onError={() => {
           onToken("");
           setVerificationError(
-            "Verification could not load. Check your connection or reload to try again.",
+            ui("Verification could not load. Check your connection or reload to try again."),
           );
         }}
       />
@@ -201,7 +211,7 @@ export function ApiForm({
   nested = false,
   publicKind,
   nonce = "",
-  label = "Save changes →",
+  label = "Save changes â†’",
   success = "Saved successfully.",
   redirectTo,
   confirmation,
@@ -261,7 +271,7 @@ export function ApiForm({
           }
           router.refresh();
         } catch (err) {
-          setError(err instanceof Error ? err.message : "Please try again.");
+          setError(err instanceof Error ? err.message : ui("Please try again."));
           const fieldErrors =
             (err as { fields?: Record<string, string> }).fields || {};
           setErrors(
@@ -305,7 +315,7 @@ export function ApiForm({
         {message && <p className="notice">{message}</p>}
       </div>
       <button className="btn" disabled={busy || (!!publicKind && !token)}>
-        {busy ? "Saving…" : label}
+        {busy ? "Savingâ€¦" : label}
       </button>
     </form>
   );
@@ -338,14 +348,14 @@ export function CommandButton({
             router.refresh();
           } catch (err) {
             setMessage(
-              err instanceof Error ? err.message : "Please try again.",
+              err instanceof Error ? err.message : ui("Please try again."),
             );
           } finally {
             setBusy(false);
           }
         }}
       >
-        {busy ? "Saving…" : children}
+        {busy ? "Savingâ€¦" : children}
       </button>
       <p role="status" className="text-sm">
         {message}

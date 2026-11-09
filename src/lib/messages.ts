@@ -228,6 +228,211 @@ const hindi: Record<string, string> = {
   "fake listing": "फ़र्ज़ी सूची",
   "inappropriate content": "अनुचित सामग्री",
   other: "अन्य",
+
+  /* page titles and metadata */
+  "Bhandara Samiti — Free & low-cost community meals in Delhi.":
+    "भंडारा समिति — दिल्ली में मुफ़्त और कम दाम के सामुदायिक भोजन।",
+  "Find free and low-cost bhandaras, langar and community meals in Delhi. Check price, schedule and latest confirmation before you go.":
+    "दिल्ली में मुफ़्त और कम दाम के भंडारे, लंगर और सामुदायिक भोजन खोजें। जाने से पहले दाम, समय और ताज़ा पुष्टि देखें।",
+  "Free & low-cost community meals in Delhi. Check the written address, price and serving times before you go.":
+    "दिल्ली में मुफ़्त और कम दाम के सामुदायिक भोजन। जाने से पहले लिखा पता, दाम और परोसने का समय देखें।",
+  "About the Samiti": "समिति के बारे में",
+  "Join the Samiti": "समिति से जुड़ें",
+  "Community guidelines": "सामुदायिक दिशानिर्देश",
+  "Terms of use": "उपयोग की शर्तें",
+  "Samiti alerts": "समिति अलर्ट",
+  "Report a listing": "सूची की शिकायत करें",
+  "Browse meal addresses": "भोजन के पते देखें",
+
+  /* footer and loading chrome */
+  "Made for Delhi. Open to everyone.": "दिल्ली के लिए बना। सबके लिए खुला।",
+  "All rights reserved.": "सर्वाधिकार सुरक्षित।",
+  "Connect on LinkedIn": "लिंक्डइन पर जुड़ें",
+  "(opens in a new tab)": "(नए टैब में खुलता है)",
+  " (opens in a new tab)": " (नए टैब में खुलता है)",
+  "We couldn’t load this right now.": "हम इसे अभी लोड नहीं कर सके।",
+  "Please try again shortly. Approved listings will appear when they are available.":
+    "कृपया थोड़ी देर बाद फिर कोशिश करें। स्वीकृत सूचियाँ उपलब्ध होने पर दिखेंगी।",
+  "Back to home →": "होम पर वापस →",
+  "Find free and low-cost meals in Delhi": "दिल्ली में मुफ़्त और कम दाम का भोजन खोजें",
+  "Some filters were invalid. Showing all Delhi meals.":
+    "कुछ फ़िल्टर ग़लत थे। पूरी दिल्ली के भोजन दिखाए जा रहे हैं।",
+  "The service did not respond. Please try again.":
+    "सेवा ने जवाब नहीं दिया। फिर कोशिश करें।",
+  "Please try again.": "फिर कोशिश करें।",
+  "Verification expired. Complete the check again.":
+    "सत्यापन की अवधि खत्म। जाँच फिर पूरी करें।",
+  "Verification could not load. Check your connection or reload to try again.":
+    "सत्यापन लोड नहीं हो सका। अपना कनेक्शन देखें या पेज दोबारा लोड करें।",
+  "SETTING THE TABLE…": "मेज़ सज रही है…",
+  "Loading content": "सामग्री लोड हो रही है",
+
+  /* about */
+  "DELHI / EVERYONE IS WELCOME": "दिल्ली / सबका स्वागत है",
+  "Bhandara Samiti helps students and neighbours find free and low-cost community meals around them.":
+    "भंडारा समिति छात्रों और पड़ोसियों को आस-पास के मुफ़्त और कम दाम के सामुदायिक भोजन खोजने में मदद करती है।",
+  "01 / THE OPEN TABLE": "01 / खुली मेज़",
+  "COME AS YOU ARE.": "जैसे हैं वैसे आइए।",
+  "Find one-off bhandaras and recurring langar, check when food is served, and open directions to the serving point. No account is needed to browse or eat.":
+    "एक बार के भंडारे और नियमित लंगर खोजें, देखें कि खाना कब परोसा जाता है, और परोसने की जगह तक दिशाएँ खोलें। देखने या खाने के लिए खाते की ज़रूरत नहीं।",
+  "02 / GOOD INFORMATION": "02 / सही जानकारी",
+  "KEEP IT CURRENT.": "जानकारी ताज़ा रखें।",
+  "Verified contributors prepare listings, and the Samiti reviews them before publication. “Scheduled now” follows the listed IST serving window; “Confirmed now” also has a recent on-site confirmation. A timetable alone doesn’t verify live serving.":
+    "सत्यापित योगदानकर्ता सूचियाँ तैयार करते हैं और समिति प्रकाशन से पहले उनकी समीक्षा करती है। ‘अभी निर्धारित’ सूचीबद्ध भारतीय समय के परोसने के समय के अनुसार है; ‘अभी पुष्ट’ में हाल की मौके पर पुष्टि भी है। केवल समय-सारिणी जीवंत परोसने की पुष्टि नहीं है।",
+  "03 / PASS IT ON": "03 / आगे बढ़ाएँ",
+  "DO A LITTLE GOOD.": "थोड़ा भला करें।",
+  "Report a changed location, follow your area, or apply to contribute. Every accurate update helps someone find their next meal.":
+    "बदली जगह की शिकायत करें, अपने इलाक़े को फ़ॉलो करें या योगदान के लिए आवेदन करें। हर सही अपडेट किसी को उसका अगला भोजन खोजने में मदद करता है।",
+  "Join the Samiti →": "समिति से जुड़ें →",
+  "ONE TABLE / MANY PLATES": "एक मेज़ / कई थालियाँ",
+  "NO ACCOUNT NEEDED TO EAT.": "खाने के लिए खाता नहीं चाहिए।",
+  "Students. Neighbours. Everyone.": "छात्र। पड़ोसी। सब।",
+  "Come as you are.": "जैसे हैं वैसे आइए।",
+  "A thali of rice, roti and curry": "चावल, रोटी और सब्ज़ी की थाली",
+
+  /* join */
+  "MANY HANDS. ONE TABLE.": "कई हाथ। एक मेज़।",
+  "JOIN THE SAMITI.": "समिति से जुड़ें।",
+  "Good information is part of the meal.": "सही जानकारी भी भोजन का हिस्सा है।",
+  "Know a community serving food? Help students find it. Apply to become a verified contributor.":
+    "कोई ऐसा समुदाय जानते हैं जो खाना परोसता है? छात्रों को उसे खोजने में मदद करें। सत्यापित योगदानकर्ता बनने के लिए आवेदन करें।",
+  "DELHI / COMMUNITY TABLE": "दिल्ली / सामुदायिक मेज़",
+  "PEOPLE MAKE THE MAP.": "लोग मिलकर नक़्शा बनाते हैं।",
+  "VERIFY / PUBLISH / UPDATE": "सत्यापित / प्रकाशित / अपडेट",
+  "HOW YOU CAN HELP.": "आप कैसे मदद कर सकते हैं।",
+  "01 / VERIFY": "01 / सत्यापित करें",
+  "Check before they travel.": "जाने से पहले जाँचें।",
+  "Confirm whether a bhandara is actually serving before students travel.":
+    "छात्रों के जाने से पहले पुष्टि करें कि भंडारा वास्तव में परोस रहा है।",
+  "02 / PUBLISH": "02 / प्रकाशित करें",
+  "Make it easy to find.": "खोजना आसान बनाएँ।",
+  "Add clear location, entrance, timing and access details.":
+    "स्पष्ट जगह, प्रवेश, समय और पहुँच की जानकारी जोड़ें।",
+  "03 / KEEP IT FRESH": "03 / ताज़ा रखें",
+  "Good information moves.": "अच्छी जानकारी बदलती रहती है।",
+  "Update, close or correct listings as conditions change.":
+    "हालात बदलने पर सूचियाँ अपडेट, बंद या सुधारें।",
+  "ACCURACY > SPEED": "सटीकता > गति",
+  "WHO SHOULD JOIN?": "किसे जुड़ना चाहिए?",
+  "Prefer to follow along? Join area alerts for new approved listings and serving confirmations.":
+    "बस साथ रहना पसंद है? नई स्वीकृत सूचियों और परोसने की पुष्टियों के लिए इलाक़े के अलर्ट से जुड़ें।",
+  "YOUR NEXT STEP": "आपका अगला क़दम",
+  "READY TO HELP?": "मदद के लिए तैयार?",
+  "Applications are reviewed before publishing access is enabled.":
+    "प्रकाशन की पहुँच मिलने से पहले आवेदनों की समीक्षा होती है।",
+  "Sign in with your email and tell us about your organization.":
+    "अपने ईमेल से साइन इन करें और अपने संगठन के बारे में बताएँ।",
+  "The Samiti reviews your application and verifies your contributor account.":
+    "समिति आपका आवेदन देखती है और आपका योगदानकर्ता खाता सत्यापित करती है।",
+  "Add a bhandara or regular service. Submit it for review.":
+    "भंडारा या नियमित सेवा जोड़ें। समीक्षा के लिए भेजें।",
+  "Once approved, it appears in nearby discovery. Keep its serving status up to date.":
+    "स्वीकृति के बाद यह आस-पास की खोज में दिखता है। इसकी परोसने की स्थिति अपडेट रखें।",
+  "Start contributor application →": "योगदानकर्ता आवेदन शुरू करें →",
+  "Read contributor principles →": "योगदानकर्ता सिद्धांत पढ़ें →",
+  "Help moderate Bhandara Samiti →": "भंडारा समिति के मॉडरेशन में मदद करें →",
+  "Already a member? Open your workspace →":
+    "पहले से सदस्य हैं? अपना कार्यक्षेत्र खोलें →",
+  "Help moderate Bhandara Samiti": "भंडारा समिति के मॉडरेशन में मदद करें",
+
+  /* guidelines */
+  "GOOD PEOPLE / GOOD INFORMATION": "अच्छे लोग / सही जानकारी",
+  "LOOK AFTER THE TABLE.": "मेज़ का ख़याल रखें।",
+  "For every visitor": "हर आगंतुक के लिए",
+  "Everyone is welcome. Respect hosts and volunteers, follow the queue and local venue customs, and take only what you need. Check times and recent confirmations before travelling.":
+    "सबका स्वागत है। मेज़बानों और स्वयंसेवकों का सम्मान करें, कतार और जगह के रिवाज़ मानें, और उतना ही लें जितना चाहिए। जाने से पहले समय और हाल की पुष्टि देखें।",
+  "For contributors": "योगदानकर्ताओं के लिए",
+  "Only list genuine free or low-cost community meals. Use a precise serving point and accurate schedule. Get permission before uploading someone’s photo. Don’t publish personal phone numbers, private documents or unrelated promotional material.":
+    "केवल असली मुफ़्त या कम दाम के सामुदायिक भोजन सूचीबद्ध करें। सटीक परोसने की जगह और सही समय दें। किसी की तस्वीर अपलोड करने से पहले अनुमति लें। निजी फ़ोन नंबर, गोपनीय दस्तावेज़ या असंबंधित प्रचार सामग्री प्रकाशित न करें।",
+  "Keep serving information honest": "परोसने की जानकारी ईमानदार रखें",
+  "Confirm serving only when you know food is available. Mark a session ended when it finishes. Submit changes to your listing for review; the approved version remains visible until a replacement is approved.":
+    "परोसने की पुष्टि तभी करें जब आपको पता हो कि खाना उपलब्ध है। सत्र खत्म होने पर उसे समाप्त चिह्नित करें। अपनी सूची में बदलाव समीक्षा के लिए भेजें; नया संस्करण स्वीकृत होने तक पुराना दिखता रहेगा।",
+  "When something is wrong": "जब कुछ ग़लत हो",
+  "Use the report link on the listing. Include the detail that changed so the team can investigate. Repeatedly misleading submissions may lead to suspension or revoked contributor access.":
+    "सूची पर दिए शिकायत लिंक का उपयोग करें। जो बदला है वह लिखें ताकि टीम जाँच कर सके। बार-बार भ्रामक जानकारी देने पर निलंबन या योगदानकर्ता पहुँच रद्द की जा सकती है।",
+
+  /* terms */
+  "USING BHANDARA SAMITI": "भंडारा समिति का उपयोग",
+  "A SHARED UNDERSTANDING.": "एक साझा समझ।",
+  "The operator must review and finalize these terms, its legal identity and applicable jurisdiction before public launch.":
+    "सार्वजनिक शुरुआत से पहले संचालक को ये शर्तें, अपनी कानूनी पहचान और लागू क्षेत्राधिकार की समीक्षा करके अंतिम रूप देना होगा।",
+  "Community information": "सामुदायिक जानकारी",
+  "Bhandara Samiti helps people discover free and low-cost meals. Schedules and availability can change. Review the latest information before travelling; hosts manage food preparation, access and serving at their own venues.":
+    "भंडारा समिति लोगों को मुफ़्त और कम दाम का भोजन खोजने में मदद करती है। समय और उपलब्धता बदल सकते हैं। जाने से पहले ताज़ा जानकारी देखें; खाना बनाना, पहुँच और परोसना मेज़बान अपनी जगह पर संभालते हैं।",
+  "Responsible participation": "ज़िम्मेदार भागीदारी",
+  "Provide accurate information, respect others’ privacy and upload only media you have permission to use. Do not impersonate organizers, submit misleading reports or try to gain unauthorized access.":
+    "सही जानकारी दें, दूसरों की निजता का सम्मान करें और केवल वही मीडिया अपलोड करें जिसकी अनुमति हो। किसी और का रूप न धरें, भ्रामक शिकायत न भेजें और बिना अनुमति पहुँच पाने की कोशिश न करें।",
+  "Contributor review": "योगदानकर्ता समीक्षा",
+  "Contributor verification grants permission to submit listings for review. It does not grant publishing or admin access. The team may request changes, reject misleading information or suspend accounts that breach community guidelines.":
+    "योगदानकर्ता सत्यापन से केवल समीक्षा के लिए सूचियाँ भेजने की अनुमति मिलती है। इससे प्रकाशन या एडमिन पहुँच नहीं मिलती। टीम बदलाव माँग सकती है, भ्रामक जानकारी अस्वीकार कर सकती है या नियम तोड़ने वाले खाते निलंबित कर सकती है।",
+  "Optional creator support": "वैकल्पिक निर्माता सहयोग",
+  "Creator support is voluntary and separate from food access. Any payment takes place with the external payment provider under its own terms. Finding food here stays free.":
+    "निर्माता सहयोग स्वैच्छिक है और भोजन तक पहुँच से अलग है। कोई भी भुगतान बाहरी भुगतान सेवा की अपनी शर्तों पर होता है। यहाँ खाना खोजना मुफ़्त रहता है।",
+  Questions: "सवाल",
+  "Use the contact page for questions about the platform and the report link on a listing for inaccurate meal information.":
+    "मंच से जुड़े सवालों के लिए संपर्क पृष्ठ और ग़लत भोजन जानकारी के लिए सूची पर दिया शिकायत लिंक इस्तेमाल करें।",
+
+  /* privacy */
+  "YOUR INFORMATION": "आपकी जानकारी",
+  "KEEPING THINGS PRIVATE.": "निजी बातें निजी रहें।",
+  "This page describes the application’s data handling. The operator must finalize its identity, retention schedule and contact details before public launch.":
+    "यह पृष्ठ बताता है कि ऐप आपकी जानकारी कैसे संभालता है। सार्वजनिक शुरुआत से पहले संचालक को अपनी पहचान, जानकारी रखने की अवधि और संपर्क विवरण अंतिम रूप देना होगा।",
+  "What the service uses": "सेवा क्या जानकारी लेती है",
+  "Browsing meals needs no account. Signing in uses an email address and session cookies. Contributor applications include an organization, contact phone and explanation of community work. Reports and messages include the contact details you provide.":
+    "भोजन देखने के लिए खाते की ज़रूरत नहीं। साइन इन में ईमेल पता और सत्र कुकीज़ उपयोग होती हैं। योगदानकर्ता आवेदन में संगठन, संपर्क फ़ोन और सामुदायिक काम का विवरण होता है। शिकायतों और संदेशों में आपके दिए संपर्क विवरण होते हैं।",
+  "Location and notifications": "जगह और सूचनाएँ",
+  "Public meal discovery uses written venue addresses and area labels. It does not request your device location or use stored venue pins for distance ranking. Contributor location evidence is private to reviewers. Area preferences and optional device notification subscriptions are saved to deliver updates. Opening an address search sends the written location query to Google Maps in a separate tab.":
+    "सार्वजनिक खोज में लिखे हुए पते और इलाक़ों के नाम उपयोग होते हैं। यह आपके डिवाइस की जगह नहीं माँगती और दूरी के क्रम के लिए सहेजे पिन नहीं उपयोग करती। योगदानकर्ताओं के जगह-साक्ष्य केवल समीक्षकों के लिए होते हैं। अपडेट भेजने के लिए इलाक़े की पसंद और वैकल्पिक डिवाइस सूचना सदस्यताएँ सहेजी जाती हैं। पता खोज खोलने पर लिखा पता अलग टैब में Google Maps को भेजा जाता है।",
+  "What is public": "क्या सार्वजनिक है",
+  "Approved meal information, organizer names and reviewed photos are public. Application contact details, reports, messages and admin notes are restricted. Uploaded photos are decoded and re-encoded to remove original metadata, including GPS data.":
+    "स्वीकृत भोजन जानकारी, आयोजक के नाम और जाँची गई तस्वीरें सार्वजनिक हैं। आवेदन के संपर्क विवरण, शिकायतें, संदेश और एडमिन टिप्पणियाँ प्रतिबंधित हैं। अपलोड की गई तस्वीरें दोबारा एन्कोड की जाती हैं ताकि मूल मेटाडेटा, जिसमें GPS भी है, हट जाए।",
+  "Service providers and storage": "सेवा प्रदाता और भंडारण",
+  "The platform uses Supabase for authentication, database records and private media storage, and Cloudflare Turnstile for form verification. The website is hosted on Vercel. Device alerts use your browser’s push service. Opening address search or creator support takes you to a separate service.":
+    "मंच लॉगिन, डेटाबेस और निजी मीडिया भंडारण के लिए Supabase और फ़ॉर्म जाँच के लिए Cloudflare Turnstile उपयोग करता है। वेबसाइट Vercel पर मेज़बान है। डिवाइस अलर्ट आपके ब्राउज़र की पुश सेवा से चलते हैं। पता खोज या निर्माता सहयोग खोलने पर आप अलग सेवा पर जाते हैं।",
+  "Cookies and retention": "कुकीज़ और जानकारी रखने की अवधि",
+  "Session cookies support sign-in. The application does not include advertising trackers. In-app notifications expire after 90 days and rate-limit buckets after two days. Contributor records, messages and audit trails require an operator-approved retention schedule before launch.":
+    "सत्र कुकीज़ साइन इन के लिए हैं। ऐप में विज्ञापन ट्रैकर नहीं हैं। ऐप की सूचनाएँ 90 दिन बाद और दर-सीमा काउंटर दो दिन बाद समाप्त होते हैं। योगदानकर्ता रिकॉर्ड, संदेश और ऑडिट रिकॉर्ड के लिए शुरुआत से पहले स्वीकृत अवधि चाहिए।",
+  "Your choices": "आपके विकल्प",
+  "Pause alerts, remove a device or sign out everywhere from your account. Contact the team to request access, correction or deletion of your information.":
+    "अलर्ट रोकें, कोई डिवाइस हटाएँ या अपने खाते से हर जगह साइन आउट करें। अपनी जानकारी देखने, सुधारने या हटाने के लिए टीम से संपर्क करें।",
+  "Contact the Samiti →": "समिति से संपर्क करें →",
+
+  /* alerts */
+  "SAMITI ALERTS": "समिति अलर्ट",
+  "Follow an area for new approved meals and fresh serving confirmations. Manage your alerts whenever you like.":
+    "नए स्वीकृत भोजन और ताज़ा परोसने की पुष्टियों के लिए किसी इलाक़े को फ़ॉलो करें। अपने अलर्ट कभी भी बदलें।",
+  "01 / YOUR AREA & PREFERENCES": "01 / आपका इलाक़ा और पसंद",
+  "Join your area’s table.": "अपने इलाक़े की मेज़ से जुड़ें।",
+  "Sign in to save your area and receive updates.":
+    "अपना इलाक़ा सहेजने और अपडेट पाने के लिए साइन इन करें।",
+  "Sign in for alerts →": "अलर्ट के लिए साइन इन करें →",
+  "BS / STATUS GUIDE": "बीएस / स्थिति गाइड",
+  "WORDS FIRST. THEN GO.": "पहले शब्द। फिर चलें।",
+  "SERVING NOW": "अभी परोसा जा रहा",
+  ENDED: "समाप्त",
+  "09 / END OF TABLE": "09 / मेज़ का अंत",
+  "A recent confirmation during the listed session.":
+    "सूचीबद्ध सत्र के दौरान हाल की पुष्टि।",
+  "SCHEDULE LISTED": "समय सूचीबद्ध",
+  "A timetable is not a live serving confirmation.":
+    "समय-सारिणी जीवंत परोसने की पुष्टि नहीं है।",
+  "Check for another meal before travelling.": "जाने से पहले दूसरा भोजन देखें।",
+  "Device alerts are optional. Your updates also live here. Always check the latest listing before travelling.":
+    "डिवाइस अलर्ट वैकल्पिक हैं। आपके अपडेट यहाँ भी रहते हैं। जाने से पहले हमेशा ताज़ा सूची देखें।",
+  "YOUR UPDATES.": "आपके अपडेट।",
+  "Mark all as read": "सभी पढ़ा हुआ करें",
+  "No updates yet. Follow an area above to get started.":
+    "अभी कोई अपडेट नहीं। शुरू करने के लिए ऊपर कोई इलाक़ा फ़ॉलो करें।",
+  READ: "पढ़ा",
+  NEW: "नया",
+  "View this listing →": "यह सूची देखें →",
+  "Check nearby food →": "पास का खाना देखें →",
+  "← Previous": "← पिछला",
+  "Next →": "अगला →",
+  "Notification pages": "सूचना पृष्ठ",
+  "REGULAR PLACES": "नियमित जगहें",
+  "Recurring langar and community meals. A regular schedule is a plan; check the latest serving confirmation before travelling.":
+    "नियमित लंगर और सामुदायिक भोजन। नियमित समय एक योजना है; जाने से पहले ताज़ा परोसने की पुष्टि देखें।",
 };
 
 export function translate(

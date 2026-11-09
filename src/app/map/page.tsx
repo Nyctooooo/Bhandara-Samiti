@@ -10,7 +10,10 @@ import { mealAreas } from "@/lib/meal-areas";
 import { visibleFrom } from "@/lib/pagination";
 import { getLocale } from "@/lib/server/locale";
 import { translator } from "@/lib/messages";
-export const metadata = { title: "Browse meal addresses" };
+export async function generateMetadata() {
+  const t = translator(await getLocale());
+  return { title: t("Browse meal addresses") };
+}
 export default async function MapPage({ searchParams }: {
   searchParams: Promise<Record<string, string | undefined>>;
 }) {

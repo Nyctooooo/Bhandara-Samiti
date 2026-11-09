@@ -1,7 +1,11 @@
-export default function Loading() {
+import { getLocale } from "@/lib/server/locale";
+import { translate } from "@/lib/messages";
+
+export default async function Loading() {
+  const locale = await getLocale();
   return (
     <div className="section stack" role="status">
-      <p className="mono">SETTING THE TABLE…</p>
+      <p className="mono">{translate(locale, "SETTING THE TABLE…")}</p>
       <div className="grid" aria-hidden="true">
         {Array.from({ length: 6 }).map((_, index) => (
           <div className="skeleton-card" key={index}>
@@ -13,7 +17,7 @@ export default function Loading() {
           </div>
         ))}
       </div>
-      <span className="sr-only">Loading content</span>
+      <span className="sr-only">{translate(locale, "Loading content")}</span>
     </div>
   );
 }

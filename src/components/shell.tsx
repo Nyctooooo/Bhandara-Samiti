@@ -4,6 +4,7 @@ import { PublicNavLink } from "./public-nav-link";
 import { MobileNav } from "./mobile-nav";
 import { LanguageToggle } from "./language-toggle";
 import { translator, type Locale } from "@/lib/messages";
+import { getLocale } from "@/lib/server/locale";
 const links = [
   ["/bhandaras", "Find food"],
   ["/map", "Map view"],
@@ -56,15 +57,11 @@ export function Footer({ locale }: { locale: Locale }) {
   return (
     <footer className="footer">
       <div className="footer-topline">
-        <span className="mono">09 / END OF TABLE</span>
+        <span className="mono">{t("09 / END OF TABLE")}</span>
         <span className="mono">BHANDARA SAMITI / DELHI</span>
       </div>
       <div className="footer-poster">
-        <h2>
-          COME HUNGRY.
-          <br />
-          LEAVE CONNECTED.
-        </h2>
+        <h2>{t("COME HUNGRY. LEAVE CONNECTED.")}</h2>
         <div className="footer-community">
           <p className="footer-community-label mono">
             {t("GOOD FOOD. GOOD NEIGHBOURS.")}
@@ -73,9 +70,7 @@ export function Footer({ locale }: { locale: Locale }) {
             {t("A shared meal brings us closer. Help someone find their place at the table.")}
           </p>
           <span className="footer-stamp">
-            EVERYONE
-            <br />
-            IS WELCOME.
+            {t("EVERYONE IS WELCOME.")}
           </span>
         </div>
       </div>
@@ -118,11 +113,7 @@ export function Footer({ locale }: { locale: Locale }) {
           ))}
         </nav>
         <div className="footer-signoff">
-          <p className="display">
-            ONE TABLE.
-            <br />
-            MANY PLATES.
-          </p>
+          <p className="display">{t("ONE TABLE. MANY PLATES.")}</p>
           <p className="footer-invitation">
             {t("Find your next community meal. No account needed to browse.")}
           </p>
@@ -135,17 +126,17 @@ export function Footer({ locale }: { locale: Locale }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Connect on LinkedIn ↗
-            <span className="sr-only"> (opens in a new tab)</span>
+            {t("Connect on LinkedIn")} ↗
+            <span className="sr-only">{t(" (opens in a new tab)")}</span>
           </a>
           <MotionControl locale={locale} />
         </div>
       </div>
       <div className="footer-colophon">
         <p>
-          © {new Date().getFullYear()} Bhandara Samiti. All rights reserved.
+          © {new Date().getFullYear()} Bhandara Samiti. {t("All rights reserved.")}
         </p>
-        <p>Made for Delhi. Open to everyone.</p>
+        <p>{t("Made for Delhi. Open to everyone.")}</p>
       </div>
     </footer>
   );
@@ -167,16 +158,17 @@ export function PageTitle({
     </header>
   );
 }
-export function Unavailable({ children }: { children?: React.ReactNode }) {
+export async function Unavailable({ children }: { children?: React.ReactNode }) {
+  const t = translator(await getLocale());
   return (
     <div className="notice info" role="status">
-      <strong>We couldn’t load this right now.</strong>
+      <strong>{t("We couldn’t load this right now.")}</strong>
       <p>
         {children ||
-          "Please try again shortly. Approved listings will appear when they are available."}
+          t("Please try again shortly. Approved listings will appear when they are available.")}
       </p>
       <Link className="text-link" href="/">
-        Back to home →
+        {t("Back to home →")}
       </Link>
     </div>
   );

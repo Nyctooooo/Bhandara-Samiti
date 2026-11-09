@@ -6,7 +6,10 @@ import { publicClient } from "@/lib/server/supabase";
 import Link from "next/link";
 import { getLocale } from "@/lib/server/locale";
 import { translator } from "@/lib/messages";
-export const metadata = { title: "Report a listing", robots: { index: false } };
+export async function generateMetadata() {
+  const t = translator(await getLocale());
+  return { title: t("Report a listing"), robots: { index: false } };
+}
 export default async function Report({
   searchParams,
 }: {
