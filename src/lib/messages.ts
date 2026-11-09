@@ -181,6 +181,52 @@ const hindi: Record<string, string> = {
     "हर चिह्न एक इलाक़ा है, कोई जगह-पिन नहीं। यह दिखाता है कि किसी इलाक़े में कितने भोजन हैं — जाने से पहले हर सूची का लिखा पता देखें।",
   "Street tiles are not configured; area markers remain usable on a plain background.":
     "सड़क का नक़्शा कॉन्फ़िगर नहीं है; सादे बैकग्राउंड पर इलाक़ा चिह्न काम करते हैं।",
+
+  "TALK TO THE SAMITI": "समिति से बात करें",
+  "CONTACT THE TABLE.": "मेज़ से संपर्क करें।",
+  "Have a question, an idea or a community story? Leave a message for the team.":
+    "कोई सवाल, सुझाव या सामुदायिक कहानी है? टीम के लिए संदेश छोड़ें।",
+  "SEND A NOTE.": "संदेश भेजें।",
+  "01 / YOUR MESSAGE": "01 / आपका संदेश",
+  "Your name": "आपका नाम",
+  Email: "ईमेल",
+  Subject: "विषय",
+  "Your message": "आपका संदेश",
+  "Send message →": "संदेश भेजें →",
+  "Message received. The Samiti will review it.":
+    "संदेश मिल गया। समिति इसे देखेगी।",
+  "02 / THE RIGHT PLACE": "02 / सही जगह",
+  "OTHER WAYS TO REACH US.": "हमसे जुड़ने के और तरीके।",
+  "REPORT A LISTING": "सूची की शिकायत करें",
+  "Use “Report incorrect information” on a listing so the team can find and review the right meal quickly.":
+    "किसी सूची पर ‘ग़लत जानकारी बताएँ’ चुनें, ताकि टीम सही भोजन जल्दी देख सके।",
+  "CAMPUS PARTNERS": "कैंपस साझेदार",
+  "Want to bring Bhandara Samiti to another campus? Tell us where and who can verify listings locally in your message.":
+    "भंडारा समिति को किसी और कैंपस में लाना चाहते हैं? अपने संदेश में बताएँ कि कहाँ और कौन स्थानीय रूप से सूचियाँ सत्यापित कर सकता है।",
+  "Messages and contact details are private to the moderation team.":
+    "संदेश और संपर्क विवरण केवल मॉडरेशन टीम के लिए निजी हैं।",
+
+  "WHICH TABLE?": "कौन सी मेज़?",
+  "Open a listing and choose “Report incorrect information”.":
+    "कोई सूची खोलें और ‘ग़लत जानकारी बताएँ’ चुनें।",
+  "Find the listing →": "सूची खोजें →",
+  "HELP KEEP THE MAP RIGHT": "नक़्शा सही रखने में मदद करें",
+  "SOMETHING CHANGED?": "कुछ बदल गया?",
+  Report: "शिकायत",
+  "Submit report →": "शिकायत भेजें →",
+  "Report received. The Samiti will review this listing.":
+    "शिकायत मिल गई। समिति इस सूची को देखेगी।",
+  "Listing reference": "सूची संदर्भ",
+  Reason: "कारण",
+  "What should we know?": "हमें क्या पता होना चाहिए?",
+  "incorrect information": "ग़लत जानकारी",
+  "incorrect date/time": "ग़लत तारीख़/समय",
+  "incorrect location": "ग़लत जगह",
+  duplicate: "दोहराव",
+  "event cancelled": "कार्यक्रम रद्द",
+  "fake listing": "फ़र्ज़ी सूची",
+  "inappropriate content": "अनुचित सामग्री",
+  other: "अन्य",
 };
 
 export function translate(

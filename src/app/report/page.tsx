@@ -4,6 +4,8 @@ import { ApiForm } from "@/components/forms";
 import { reportReasons, uuid } from "@/lib/domain";
 import { publicClient } from "@/lib/server/supabase";
 import Link from "next/link";
+import { getLocale } from "@/lib/server/locale";
+import { translator } from "@/lib/messages";
 export const metadata = { title: "Report a listing", robots: { index: false } };
 export default async function Report({
   searchParams,
@@ -11,13 +13,14 @@ export default async function Report({
   searchParams: Promise<{ listing?: string }>;
 }) {
   const id = (await searchParams).listing;
+  const t = translator(await getLocale());
   if (!uuid.safeParse(id).success)
     return (
       <div className="section stack">
-        <h1>WHICH TABLE?</h1>
-        <p>Open a listing and choose “Report incorrect information”.</p>
+        <h1>{t("WHICH TABLE?")}</h1>
+        <p>{t("Open a listing and choose “Report incorrect information”.")}</p>
         <Link href="/bhandaras" className="btn">
-          Find the listing →
+          {t("Find the listing →")}
         </Link>
       </div>
     );
@@ -35,43 +38,48 @@ export default async function Report({
     );
   return (
     <div className="section auth stack">
-      <PageTitle eyebrow="HELP KEEP THE MAP RIGHT" title="SOMETHING CHANGED?">
-        <p>Report: {data.title}</p>
+      <PageTitle
+        eyebrow={t("HELP KEEP THE MAP RIGHT")}
+        title={t("SOMETHING CHANGED?")}
+      >
+        <p>
+          {t("Report")}: {data.title}
+        </p>
       </PageTitle>
       <div className="form-panel">
         <ApiForm
           url="/api/public/report"
           publicKind="report"
           nonce={nonce}
-          label="Submit report →"
-          success="Report received. The Samiti will review this listing."
+          label={t("Submit report →")}
+          success={t("Report received. The Samiti will review this listing.")}
           fields={[
             {
               name: "bhandara_id",
-              label: "Listing reference",
+              label: t("Listing reference"),
               type: "hidden",
               value: id,
             },
             {
               name: "reporter_name",
-              label: "Your name",
+              label: t("Your name"),
               maxLength: 100,
             },
             {
               name: "reporter_email",
-              label: "Email",
+              label: t("Email"),
               type: "email",
               maxLength: 254,
             },
             {
               name: "reason",
-              label: "Reason",
-              options: reportReasons.map((s) => [s, s]),
+              label: t("Reason"),
+              options: reportReasons.map((s) => [s, t(s)]),
               wide: true,
             },
             {
               name: "details",
-              label: "What should we know?",
+              label: t("What should we know?"),
               type: "textarea",
               maxLength: 2000,
               wide: true,
