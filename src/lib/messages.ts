@@ -475,6 +475,57 @@ const hindi: Record<string, string> = {
     "पहला ड्राफ़्ट सहेजते ही आपकी सूचियाँ यहाँ दिखेंगी।",
   "Open listing →": "सूची खोलें →",
   "Workspace pages": "कार्यक्षेत्र पृष्ठ",
+  "Pin set at {lat}, {lng}. Drag it on the map to correct the exact door.":
+    "पिन {lat}, {lng} पर लगा है। सही दरवाज़े के लिए नक़्शे पर इसे खींचें।",
+  "Set the serving point with your location, an address search, or the map.":
+    "अपनी जगह, पता खोज या नक़्शे से परोसने की जगह तय करें।",
+  "Step 4 — Private verification evidence": "चरण 4 — निजी सत्यापन सबूत",
+  "Selecting a photo requests your current location once, privately. You can decline and still upload. Upload a current photo of the meal or serving place. Evidence is visible only to you and authorized reviewers, never visitors. It is not used for model training. Metadata is removed.":
+    "फ़ोटो चुनने पर एक बार आपकी जगह निजी तौर पर माँगी जाती है। मना भी कर सकते हैं और फ़ोटो अपलोड कर सकते हैं। भोजन या जगह की ताज़ा फ़ोटो अपलोड करें। सबूत केवल आपको और अधिकृत समीक्षकों को दिखता है, कभी आगंतुकों को नहीं। मेटाडेटा हटा दिया जाता है।",
+  "One-time evidence is deleted after the event or final rejection. Regular-service evidence is deleted after approval or rejection. Abandoned uploads are cleaned up automatically. Your optional capture location is deleted with it.":
+    "एक बार का सबूत कार्यक्रम या अंतिम अस्वीकृति के बाद हटा दिया जाता है। नियमित सेवा का सबूत स्वीकृति या अस्वीकृति के बाद हटता है। अधूरे अपलोड अपने आप साफ़ हो जाते हैं। आपकी वैकल्पिक जगह की जानकारी भी उनके साथ हट जाती है।",
+  "Take / upload on-spot photo": "मौके की फ़ोटो लें / अपलोड करें",
+  "Up to 5 MB; three private images per draft.":
+    "5 MB तक; प्रति ड्राफ़्ट तीन निजी तस्वीरें।",
+  "Remove capture location": "जगह की जानकारी हटाएँ",
+  "Save private evidence": "निजी सबूत सहेजें",
+  "Private evidence saved.": "निजी सबूत सहेजा गया।",
+  "Evidence upload failed.": "सबूत अपलोड नहीं हुआ।",
+  "No capture location attached. You can still upload the photo and submit for review.":
+    "जगह नहीं जुड़ी। आप फ़ोटो अपलोड कर समीक्षा के लिए भेज सकते हैं।",
+  "Private location attached for reviewers. It does not change the destination.":
+    "समीक्षकों के लिए निजी जगह जुड़ी। इससे गंतव्य नहीं बदलता।",
+  "Private location attached with low accuracy. This is a signal, not proof.":
+    "कम सटीकता के साथ निजी जगह जुड़ी। यह संकेत है, प्रमाण नहीं।",
+  "Photo verified at {distance} m from the pin. Submitting publishes this listing immediately.":
+    "पिन से {distance} मीटर पर ली गई फ़ोटो सत्यापित। भेजते ही सूची तुरंत प्रकाशित हो जाएगी।",
+  "Nothing becomes public until an admin approves it. A photo taken at the serving point publishes immediately.":
+    "एडमिन की स्वीकृति तक कुछ सार्वजनिक नहीं होता। परोसने की जगह पर ली गई फ़ोटो से सूची तुरंत प्रकाशित होती है।",
+  "MY LISTING": "मेरी सूची",
+  "GET THE DETAILS RIGHT.": "जानकारी सही करें।",
+  "YOUR TABLE, UP TO DATE.": "आपकी मेज़, ताज़ा जानकारी।",
+  "Review feedback: {note}": "समीक्षा टिप्पणी: {note}",
+  "Submission received": "सूची मिल गई",
+  "Status: Pending review": "स्थिति: समीक्षा में",
+  "View submission": "सूची देखें",
+  "Add another bhandara": "दूसरा भंडारा जोड़ें",
+  "Back to contributor home": "योगदानकर्ता होम पर वापस",
+  "PUBLISHED.": "प्रकाशित।",
+  "The photo was taken at the serving point, so this listing went live without review.":
+    "फ़ोटो परोसने की जगह पर ली गई थी, इसलिए यह सूची बिना समीक्षा के लाइव हो गई।",
+  "← Back to details": "← जानकारी पर वापस",
+  "Continue to review →": "समीक्षा पर जाएँ →",
+  "Listing actions": "सूची के कार्य",
+  "Save your latest edits before submitting. Photos are reviewed with the listing.":
+    "भेजने से पहले अपने बदलाव सहेजें। तस्वीरें सूची के साथ देखी जाती हैं।",
+  "Continue to private evidence →": "निजी सबूत पर जाएँ →",
+  "Confirm serving now": "अभी परोस रहे हैं",
+  "Mark serving ended": "परोसना बंद चिह्नित करें",
+  "Prepare an edit →": "बदलाव तैयार करें →",
+  "View public listing ↗": "सार्वजनिक सूची देखें ↗",
+  "Create a revised draft →": "संशोधित ड्राफ़्ट बनाएँ →",
+  "This listing is {status}.": "यह सूची {status} है।",
+  "Listing photos": "सूची की तस्वीरें",
   "Pending review": "समीक्षा में",
   "Needs changes": "बदलाव चाहिए",
   Approved: "स्वीकृत",

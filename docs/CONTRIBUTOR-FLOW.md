@@ -1,7 +1,38 @@
 # Contributor flow
 
 ```
-apply ──► draft (anyone with an application) ──► verified ──► submit ──► review ──► published
+apply ──► draft (anyone with an application) ──► verified ──► submit ──┬─► published (location-verified photo)
+                                                                       └─► review ──► published
+```
+
+## Location-verified publishing
+
+The evidence step already records where a photo was taken and how far that is
+from the listing pin. When a submission carries a photo that is **within 150 m of
+the pin, with device accuracy under 100 m, captured in the last 6 hours, and not
+a duplicate**, it publishes itself instead of waiting for a human
+(`202611100004`).
+
+- It proves *the photo was taken at the serving point recently*. It does not
+  prove the photo shows a bhandara.
+- Every automatic approval is written to `moderation_actions` with a **null
+  actor** and the rule that matched, so the audit trail stays honest.
+- The owner can switch the whole rule off in **Samiti HQ → Settings**. Submissions
+  then always wait for review.
+- No photo, an old photo, a far photo, or a duplicate all fall back to the normal
+  queue — the photo is optional.
+
+The rule lives in one place, `public.evidence_publishes_automatically(uuid)`, so
+the review screen can tell the contributor *"Photo verified at 40 m — submitting
+publishes this immediately"* without the page and the database ever disagreeing.
+
+Verified against the live database in a rolled-back transaction:
+
+```
+photo 40 m away : status=approved approved_at=set audit_rows=1
+photo 900 m away: status=pending  approved_at=null audit_rows=0
+no photo        : status=pending  approved_at=null audit_rows=0
+auto-verify off : status=pending  approved_at=null audit_rows=0
 ```
 
 ## What each step unlocks

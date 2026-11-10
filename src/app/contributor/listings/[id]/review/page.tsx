@@ -35,15 +35,36 @@ export default async function ReviewDraft({
     .select("id,alt")
     .eq("bhandara_id", id)
     .limit(5);
-  const evidence = await who.db.from("submission_evidence").select("id,state").eq("bhandara_id", id);
+  const evidence = await who.db
+    .from("submission_evidence")
+    .select("id,state,distance_meters")
+    .eq("bhandara_id", id);
+  // The database owns the rule, so this screen cannot promise something the
+  // submit path will not do.
+  const [settings, qualifies] = await Promise.all([
+    who.db.from("site_settings").select("auto_verify").single(),
+    who.db.rpc("evidence_publishes_automatically", { p_bhandara_id: id }),
+  ]);
+  const qualifiedPhoto = (evidence.data ?? []).find(
+    (row) => row.state === "available" && typeof row.distance_meters === "number",
+  );
+  const autoVerify = Boolean(settings.data?.auto_verify) && !settings.error;
+  const willPublish = Boolean(qualifies.data) && autoVerify;
   return (
     <div className="stack">
       <PageTitle
         eyebrow={t("STEP 5 / REVIEW YOUR SAVED DRAFT")}
         title={t("READY FOR THE TABLE?")}
       />
-      <p className="notice info">
-        {t("Review the saved details below. Nothing becomes public until an admin approves it.")}
+      <p className={willPublish ? "notice" : "notice info"}>
+        {willPublish
+          ? t(
+              "Photo verified at {distance} m from the pin. Submitting publishes this listing immediately.",
+              { distance: Math.round(qualifiedPhoto?.distance_meters ?? 0) },
+            )
+          : t(
+              "Nothing becomes public until an admin approves it. A photo taken at the serving point publishes immediately.",
+            )}
       </p>
       <div className="form-panel">
         <ListingDetails item={item} locale={locale} />

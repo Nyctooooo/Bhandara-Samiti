@@ -48,11 +48,13 @@ export function DestinationPicker({ initial, locale = "en" }: { initial?: Point;
   const [point, setPoint] = useState<Point>(initial || { latitude: 28.6139, longitude: 77.209 });
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
-  const [selected, setSelected] = useState(!!initial), [confirmed, setConfirmed] = useState(false);
+  const [selected, setSelected] = useState(!!initial), [confirmed, setConfirmed] = useState(!!initial);
   const [query, setQuery] = useState("");
   const [searchResults, setSearchResults] = useState<Array<{ label: string; latitude: number; longitude: number }>>([]);
   const [searching, setSearching] = useState(false);
-  const choose = (point: Point) => { setPoint(point); setSelected(true); setConfirmed(false); };
+  // Placing the pin is the confirmation, so the checkbox starts ticked and never
+  // silently blocks the next step.
+  const choose = (point: Point) => { setPoint(point); setSelected(true); setConfirmed(true); };
 
   async function searchLocation() {
     const text = query.trim();
@@ -86,6 +88,7 @@ export function DestinationPicker({ initial, locale = "en" }: { initial?: Point;
   }
 
   return <div className="stack">
+    <button type="button" className="btn" disabled={busy} onClick={async () => { setBusy(true); try { const p = await requestPosition(); choose({ latitude: p.coords.latitude, longitude: p.coords.longitude }); setMessage(p.coords.accuracy > 100 ? t("Location accuracy is low. Move to an open area or adjust the Bhandara pin manually.") : t("Pin placed. Check that it marks the serving point.")); } catch(e) { setMessage((e as Error).message); } finally { setBusy(false); } }}>{busy ? t("Locating…") : t("Use my current location")}</button>
     <div className="stack-sm">
       <label htmlFor="location-search">{t("Search address or landmark")}</label>
       <div className="row" style={{ gap: 8 }}>
@@ -104,8 +107,13 @@ export function DestinationPicker({ initial, locale = "en" }: { initial?: Point;
         </ul>
       )}
     </div>
-    <button type="button" className="btn outline" disabled={busy} onClick={async () => { setBusy(true); try { const p = await requestPosition(); choose({ latitude: p.coords.latitude, longitude: p.coords.longitude }); setMessage(p.coords.accuracy > 100 ? t("Location accuracy is low. Move to an open area or adjust the Bhandara pin manually.") : t("Pin placed. Check that it marks the serving point.")); } catch(e) { setMessage((e as Error).message); } finally { setBusy(false); } }}>{busy ? t("Locating…") : t("Use my current location")}</button>
-    <p role="status">{message}</p><DestinationMap point={point} onChange={choose} />
+    <p role="status">{message}</p>
+    <p className="muted text-sm">
+      {selected
+        ? t("Pin set at {lat}, {lng}. Drag it on the map to correct the exact door.", { lat: point.latitude.toFixed(5), lng: point.longitude.toFixed(5) })
+        : t("Set the serving point with your location, an address search, or the map.")}
+    </p>
+    <DestinationMap point={point} onChange={choose} />
     <input type="hidden" name="latitude" value={selected ? point.latitude : ""} /><input type="hidden" name="longitude" value={selected ? point.longitude : ""} />
     <label className="checkbox-row"><input type="checkbox" required checked={confirmed} disabled={!selected} onChange={(e) => setConfirmed(e.target.checked)} />{t("I confirm the pin marks the Bhandara destination.")}</label>
   </div>;

@@ -10,6 +10,7 @@ import { EvidenceUpload } from "@/components/evidence-upload";
 import { MediaManager } from "@/components/media";
 import { getAreas } from "@/lib/server/data";
 import { getLocale } from "@/lib/server/locale";
+import { translator } from "@/lib/messages";
 export default async function EditListing({
   params, searchParams,
 }: {
@@ -17,6 +18,8 @@ export default async function EditListing({
   searchParams: Promise<{ step?: string; submitted?: string }>;
 }) {
   const who = await requireMember();
+  const locale = await getLocale();
+  const t = translator(locale);
   const { id } = await params;
   if (!uuid.safeParse(id).success) notFound();
   const { data, error } = await who.db
@@ -41,51 +44,72 @@ export default async function EditListing({
   return (
     <div className="stack">
       <PageTitle
-        eyebrow={`MY LISTING / ${submissionStatus(item.status).toUpperCase()}`}
-        title={editable ? "GET THE DETAILS RIGHT." : "YOUR TABLE, UP TO DATE."}
+        eyebrow={`${t("MY LISTING")} / ${t(submissionStatus(item.status)).toUpperCase()}`}
+        title={editable ? t("GET THE DETAILS RIGHT.") : t("YOUR TABLE, UP TO DATE.")}
       />
       {item.feedback && (
-        <p className="notice">Review feedback: {item.feedback}</p>
+        <p className="notice">{t("Review feedback: {note}", { note: item.feedback })}</p>
       )}
-      {query.submitted === "1" && item.status === "pending" && <section className="notice info" role="status"><h2>Submission received</h2><p>Status: Pending review</p><div className="row"><Link className="text-link" href={`/contributor/listings/${id}`}>View submission</Link><Link className="btn" href="/contributor/new">Add another Bhandara</Link><Link className="text-link" href="/contributor">Back to contributor home</Link></div></section>}
-      {editable && <p className="mono">Details → Schedule → Evidence → Review</p>}
-      {editable && evidenceStep && <div id="evidence" className="form-panel stack"><EvidenceUpload listingId={id} /><div className="row"><Link className="btn outline" href={`/contributor/listings/${id}`}>← Back to details</Link><Link className="btn" href={`/contributor/listings/${id}/review`}>Continue to review →</Link></div></div>}
+      {query.submitted === "1" && item.status === "pending" && (
+        <section className="notice info" role="status">
+          <h2>{t("Submission received")}</h2>
+          <p>{t("Status: Pending review")}</p>
+          <div className="row">
+            <Link className="text-link" href={`/contributor/listings/${id}`}>{t("View submission")}</Link>
+            <Link className="btn" href="/contributor/new">{t("Add another bhandara")}</Link>
+            <Link className="text-link" href="/contributor">{t("Back to contributor home")}</Link>
+          </div>
+        </section>
+      )}
+      {query.submitted === "1" && item.status === "approved" && (
+        <section className="notice" role="status">
+          <h2>{t("PUBLISHED.")}</h2>
+          <p>
+            {t("The photo was taken at the serving point, so this listing went live without review.")}
+          </p>
+          <div className="row">
+            <Link className="btn" href={`/bhandaras/${item.slug}`}>{t("View public listing ↗")}</Link>
+            <Link className="text-link" href="/contributor">{t("Back to contributor home")}</Link>
+          </div>
+        </section>
+      )}
+      {editable && <p className="mono">{t("Details → Schedule → Evidence → Review")}</p>}
+      {editable && evidenceStep && <div id="evidence" className="form-panel stack"><EvidenceUpload listingId={id} /><div className="row"><Link className="btn outline" href={`/contributor/listings/${id}`}>{t("← Back to details")}</Link><Link className="btn" href={`/contributor/listings/${id}/review`}>{t("Continue to review →")}</Link></div></div>}
       <div className="workspace-grid">
         <div className="form-panel">
           {editable && !evidenceStep ? (
-            <ListingEditor item={item} areas={await getAreas()} locale={await getLocale()} />
+            <ListingEditor item={item} areas={await getAreas()} locale={locale} />
           ) : (
-            <ListingDetails item={item} />
+            <ListingDetails item={item} locale={locale} />
           )}
         </div>
         <aside className="aside-card">
-          <h3>Listing actions</h3>
+          <h3>{t("Listing actions")}</h3>
           {editable ? (
             <>
               <p>
-                Save your latest edits before submitting. Photos are reviewed
-                with the listing.
+                {t("Save your latest edits before submitting. Photos are reviewed with the listing.")}
               </p>
               <Link className="btn" href={`/contributor/listings/${id}?step=evidence#evidence`}>
-                Continue to private evidence →
+                {t("Continue to private evidence →")}
               </Link>
             </>
           ) : item.status === "approved" && who.access?.contributor ? (
             <>
               <CommandButton body={{ action: "confirm", id, ended: false }}>
-                Confirm serving now
+                {t("Confirm serving now")}
               </CommandButton>
               <CommandButton body={{ action: "confirm", id, ended: true }}>
-                Mark serving ended
+                {t("Mark serving ended")}
               </CommandButton>
               <CommandButton
                 body={{ action: "revise", id }}
                 redirectTo="/contributor/listings/:id"
               >
-                Prepare an edit →
+                {t("Prepare an edit →")}
               </CommandButton>
               <Link className="text-link" href={`/bhandaras/${item.slug}`}>
-                View public listing ↗
+                {t("View public listing ↗")}
               </Link>
             </>
           ) : item.status === "rejected" && who.access?.contributor ? (
@@ -93,15 +117,15 @@ export default async function EditListing({
               body={{ action: "revise", id }}
               redirectTo="/contributor/listings/:id"
             >
-              Create a revised draft →
+              {t("Create a revised draft →")}
             </CommandButton>
           ) : (
-            <p>This listing is {submissionStatus(item.status)}.</p>
+            <p>{t("This listing is {status}.", { status: t(submissionStatus(item.status)) })}</p>
           )}
         </aside>
       </div>
       <div className="form-panel stack">
-        <h3>Listing photos</h3>
+        <h3>{t("Listing photos")}</h3>
         {images.error ? (
           <Unavailable />
         ) : (

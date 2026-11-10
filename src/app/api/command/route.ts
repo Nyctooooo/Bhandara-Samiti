@@ -81,6 +81,7 @@ const schema = z.discriminatedUnion("action", [
   z.strictObject({
     action: z.literal("settings"),
     enabled: z.boolean(),
+    auto_verify: z.boolean().optional(),
     confirmed: z.literal(true),
   }),
 ]);
@@ -198,11 +199,17 @@ export async function POST(request: Request) {
       case "read-notifications":
         result = await who.db.rpc("read_notifications");
         break;
-      case "settings":
+      case "settings": {
         result = await who.db.rpc("set_submissions", {
           enabled: input.enabled,
         });
+        if (!result.error && typeof input.auto_verify === "boolean") {
+          result = await who.db.rpc("set_auto_verify", {
+            enabled: input.auto_verify,
+          });
+        }
         break;
+      }
     }
     if (result.error) {
       if (result.error.code === "42501")
