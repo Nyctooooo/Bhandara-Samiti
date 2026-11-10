@@ -15,7 +15,7 @@ vi.mock("../src/lib/server/security", () => ({
 }));
 vi.mock("next/navigation", () => ({ notFound: () => { throw new Error("not found"); }, useRouter: () => ({ push: vi.fn() }) }));
 vi.mock("../src/components/destination-map", () => ({ TrackDestination: () => createElement("span", null, "Directions") }));
-vi.mock("../src/components/tools", () => ({ ShareButton: () => createElement("span", null, "Share") }));
+vi.mock("../src/components/tools", () => ({ ShareButton: () => createElement("span", null, "Share"), WhatsAppShare: () => createElement("span", null, "WhatsApp") }));
 vi.mock("../src/components/visitor-location", () => ({
   useVisitorLocation: () => ({ point: null, busy: false, message: "", request: vi.fn() }),
   UseLocationButton: () => createElement("button", null, "Use my location"),

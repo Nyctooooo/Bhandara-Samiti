@@ -526,6 +526,7 @@ const hindi: Record<string, string> = {
   "Create a revised draft →": "संशोधित ड्राफ़्ट बनाएँ →",
   "This listing is {status}.": "यह सूची {status} है।",
   "Listing photos": "सूची की तस्वीरें",
+  "Share on WhatsApp ↗": "व्हाट्सऐप पर भेजें ↗",
   "Pending review": "समीक्षा में",
   "Needs changes": "बदलाव चाहिए",
   Approved: "स्वीकृत",

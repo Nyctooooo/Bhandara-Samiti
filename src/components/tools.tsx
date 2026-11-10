@@ -24,6 +24,20 @@ export function MotionControl({ locale = "en" }: { locale?: Locale }) {
 export function LocateButton() {
   return <UseLocationButton revealResultsOnSuccess />;
 }
+export function WhatsAppShare({ title, locale = "en" }: { title: string; locale?: Locale }) {
+  return (
+    <button
+      type="button"
+      className="btn outline"
+      onClick={() => {
+        const text = `${title}\n${location.href}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+      }}
+    >
+      {translate(locale, "Share on WhatsApp ↗")}
+    </button>
+  );
+}
 export function ShareButton({ title, locale = "en" }: { title: string; locale?: Locale }) {
   const [message, setMessage] = useState("");
   return (

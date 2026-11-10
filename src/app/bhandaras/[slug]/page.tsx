@@ -14,7 +14,8 @@ import { getLocale } from "@/lib/server/locale";
 import { translator } from "@/lib/messages";
 import { jsonLdScript, listingJsonLd } from "@/lib/structured-data";
 import { origin } from "@/lib/server/supabase";
-import { ShareButton } from "@/components/tools";
+import { ShareButton, WhatsAppShare } from "@/components/tools";
+import { locationParts } from "@/lib/public-location";
 export async function generateMetadata({
   params,
 }: {
@@ -89,6 +90,7 @@ export default async function Detail({
           <Image src="/art/campus-pin.png" width={240} height={240} alt="" />
           <AddressLookup item={item} locale={locale} />
           <ShareButton title={item.title} locale={locale} />
+          <WhatsAppShare title={`${item.title} · ${locationParts(item).slice(0, 2).join(", ")}`} locale={locale} />
           <Link className="text-link" href={`/report?listing=${item.id}`}>
             {t("Report incorrect information")}
           </Link>
