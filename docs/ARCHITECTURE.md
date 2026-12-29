@@ -1,6 +1,6 @@
 # Architecture
 
-Next.js App Router, React Server Components, strict TypeScript and Tailwind CSS. Target runtime: a standard Node.js 22+ server, with no Docker and no Vercel dependency. Supabase hosts Auth, PostgreSQL and private Storage. The domain and hosting provider are intentionally deferred by the owner.
+Next.js App Router, React Server Components, strict TypeScript and Tailwind CSS. Production currently runs on Vercel; the app also targets a standard Node.js 22+ runtime and does not require Vercel-specific APIs. Supabase hosts Auth, PostgreSQL and private Storage.
 
 ## Boundaries
 

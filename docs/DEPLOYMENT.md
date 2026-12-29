@@ -1,8 +1,10 @@
-# Deployment — hosting to be chosen
+# Deployment
 
-The owner explicitly chose not to use Vercel and will buy a domain later. The code supports a normal persistent Node.js host, a managed Node web service or a VPS. No Docker, containers or Kubernetes are required. Do not purchase a provider or paid plan without the owner’s approval.
+The production site is hosted at [bhandara-samiti.vercel.app](https://bhandara-samiti.vercel.app). This repository can also run on a standard persistent Node.js host if the owner changes hosting later. No Docker, containers or Kubernetes are required.
 
 ## Build and process
+
+Vercel builds from the reviewed GitHub release. For a self-hosted deployment, use the process below.
 
 1. Use a maintained Node.js release, at least 22 (local validation used Node 24).
 2. Run `npm ci`, populate the environment, then `npm run check`.

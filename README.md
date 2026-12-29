@@ -1,49 +1,92 @@
 # Bhandara Samiti
 
-[Production website](https://bhandara-samiti.vercel.app) · Next.js 16, React 19, TypeScript, Supabase/PostgreSQL, and Vercel.
+**Find free and low-cost community meals across Delhi.**
 
-Bhandara Samiti helps people find free and low-cost community meals in Delhi. Public discovery is address-first: listings show the written venue, address, locality, serving schedule, and price. A Google Maps **address search** is offered only when the written location is sufficiently specific. Public map pins, GPS ranking, distances, and coordinate directions are withheld while venue coordinates remain unverified. This address-first release went live on 17 October 2026 IST with migration `20261015152815`.
+[Open the live site](https://bhandara-samiti.vercel.app) · [Architecture](docs/ARCHITECTURE.md) · [Security](docs/SECURITY.md) · [Deployment](docs/DEPLOYMENT.md)
 
-![Address-first home page on mobile](docs/screenshots/address-first-home-mobile.png)
+<p align="center">
+  <img src="docs/screenshots/address-first-home-desktop.png" alt="Bhandara Samiti address-first discovery page on desktop" width="900">
+</p>
 
-[Desktop screenshot](docs/screenshots/address-first-home-desktop.png)
+<p align="center">
+  <a href="docs/screenshots/address-first-home-mobile.png">Mobile preview</a> ·
+  <a href="docs/screenshots/map-neighbourhoods.png">Map preview</a>
+</p>
 
-## Architecture and data boundaries
+## What it does
 
-- Public pages and APIs read approved listings through `public.public_bhandaras`. The application projects visitor-safe descriptions and suppresses raw coordinates. Migration `20261015152815_address_first_public_coordinates.sql` applies coordinate suppression at the anonymous database view boundary; it preserves the stored listing rows and staff audit data.
-- Contributor, moderator, and owner workspaces use authenticated Supabase sessions. PostgreSQL row-level security and RPC grants enforce access; owner actions require the existing password and TOTP/MFA flow. Public forms also use origin checks, validation, rate limits, and Turnstile where applicable.
-- Listing status, recurrence, confirmation, and moderation history remain in PostgreSQL. Public copy distinguishes a scheduled serving window from recent on-site confirmation. Missing schedule details are called unverified.
-- The known cluster of 21 incorrect stored coordinates remains quarantined from public navigation. Staff can review source evidence; this release does not guess or overwrite coordinates. The separate owner location-correction feature is deferred.
+Bhandara Samiti helps visitors find community meals using venue names, written addresses, serving schedules, recurrence, and price. Visitors can search and filter public listings, report information that needs review, and open address searches when a location is specific enough.
 
-## Local development and checks
+The public experience is address-first. Exact map pins, GPS ranking, and coordinate directions stay hidden until venue locations are verified. A scheduled meal window is not presented as proof that food is being served now.
 
-Use Node.js 22.12 or newer. Copy `.env.example` to `.env.local` and provide your own values; never commit credentials.
+Contributors can submit listings for review. Moderators and owners use separate authenticated workspaces; PostgreSQL policies and RPC permissions enforce access independently of the interface.
+
+## Product and engineering
+
+| Area              | Implementation                                                               |
+| ----------------- | ---------------------------------------------------------------------------- |
+| Web               | Next.js App Router, React, TypeScript                                        |
+| Data and identity | Supabase Auth, PostgreSQL, Row Level Security                                |
+| Validation        | Strict Zod schemas on application and database boundaries                    |
+| Media             | Private Supabase Storage with server-side validation and processing          |
+| Testing           | Vitest, PGlite database tests, Playwright browser tests                      |
+| Deployment        | Production site on Vercel; database changes use reviewed Supabase migrations |
+
+Start with [architecture](docs/ARCHITECTURE.md) for system boundaries, [database notes](docs/DATABASE.md) for schema and permissions, and [security](docs/SECURITY.md) for access controls and operational limits.
+
+## Run locally
+
+Requirements: Node.js 22.12 or newer.
 
 ```sh
+git clone https://github.com/Nyctooooo/Bhandara-Samiti.git
+cd Bhandara-Samiti
 npm ci
-npm run dev
-npm run typecheck
-npm run lint
-npm test
-npm run build
 ```
 
-The build uses Next's supported webpack path because the current local Turbopack CSS worker exits before compilation. Public browser smoke tests run against a production build with `E2E_PRODUCTION=1 npx playwright test tests/e2e/public.spec.ts --project=chromium`. The checked-in MapLibre bundle is excluded from linting; two existing unused-function warnings remain in the offline importer. `xlsx` is a development-only dependency for that importer and must only process trusted workbooks.
+Copy `.env.example` to `.env.local` and add your own local configuration. Never commit credentials. Then run:
 
-## Release procedure
+```sh
+npm run dev
+```
 
-1. Review a release-only checkout or diff. Exclude experimental India boundary assets, recovery data, secrets, and the deferred owner location-correction feature and migration.
-2. Confirm production migration history and run a Supabase CLI dry run. The only pending migration for this release must be `20261015152815_address_first_public_coordinates.sql`.
-3. Record approved listing count, statuses, and coordinates with read-only queries. Obtain owner approval for deployment. Deploy the reviewed application commit, then apply only the address-first migration to production and verify the same listing data afterwards.
-4. Recheck home, search, filters, details, address links, mobile layout, and anonymous database/API coordinate suppression. Record the deployed Git SHA and actual test results in `RESUME_EVIDENCE.md`.
+The local app uses the configured Supabase project. Use a dedicated staging project for development; do not point local experiments at production data.
 
-For rollback, retain the previous Vercel deployment and release commit. If the application fails, repair or redeploy a compatible build while **keeping public coordinates suppressed**. Re-exposing unverified map pins is not a safe rollback. Database changes should use a reviewed forward migration; do not reset or delete listing data.
+## Checks
 
-## Known limitations
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run test:e2e
+```
 
-- The 21 bad coordinates are still stored for staff investigation; the address-first release prevents public precision claims rather than repairing them.
-- Some written addresses are broad, so those listings intentionally have no map-search action. Written address and serving details should be confirmed with the host before travel.
-- Some recurring listings lack complete schedules, and a scheduled window is not proof that food is being served now.
-- The owner location-correction workflow remains staging-only pending its separate authenticated concurrency release gate.
+Install the Playwright browsers before browser tests:
 
-See [architecture](docs/ARCHITECTURE.md), [database](docs/DATABASE.md), [security](docs/SECURITY.md), and [deployment](docs/DEPLOYMENT.md) for deeper implementation notes. [Release evidence](RESUME_EVIDENCE.md) distinguishes local measurements from deployed results.
+```sh
+npx playwright install chromium firefox webkit
+```
+
+The build uses Next.js’s webpack option. `npm run check` runs lint, typecheck, Vitest, and a production build. CI also runs the production dependency audit.
+
+## Database changes
+
+Migrations are forward-only files in [`supabase/migrations`](supabase/migrations). A migration in Git is not proof that it has been applied to staging or production. Before a release, compare hosted migration history, inspect the exact diff, run the CLI dry run, and verify affected data and permissions after application. Never reset a database to resolve a migration mismatch.
+
+Current data-integrity rule: the known cluster of incorrect stored coordinates remains quarantined. Do not infer or publish venue pins from approximate addresses.
+
+## Repository guide
+
+```text
+src/app/                 Pages and route handlers
+src/components/          UI components
+src/lib/                 Domain rules and server-side integrations
+supabase/migrations/     Database schema, policies, and RPC changes
+tests/                   Unit, database, and browser coverage
+docs/                    Architecture, security, and visual references
+```
+
+## License
+
+No license has been published in this repository. Please contact the owner before reusing the code or artwork.
