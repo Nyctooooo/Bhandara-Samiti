@@ -9,34 +9,79 @@
 </p>
 
 <p align="center">
-  <a href="docs/screenshots/address-first-home-mobile.png">Mobile preview</a> ·
-  <a href="docs/screenshots/map-neighbourhoods.png">Map preview</a>
+  <a href="docs/screenshots/address-first-home-mobile.png">View the mobile preview</a>
 </p>
 
-## What it does
+## About the project
 
-Bhandara Samiti helps visitors find community meals using venue names, written addresses, serving schedules, recurrence, and price. Visitors can search and filter public listings, report information that needs review, and open address searches when a location is specific enough.
+Bhandara Samiti is a public discovery service for free and low-cost community meals in Delhi. It brings together venue information, written addresses, serving schedules, recurring days, and price so visitors can decide where to go.
 
-The public experience is address-first. Exact map pins, GPS ranking, and coordinate directions stay hidden until venue locations are verified. A scheduled meal window is not presented as proof that food is being served now.
+The project also gives trusted community contributors a way to submit meal listings. Moderators review submissions and reports, while owners manage staff access and site settings through a separate protected workspace.
 
-Contributors can submit listings for review. Moderators and owners use separate authenticated workspaces; PostgreSQL policies and RPC permissions enforce access independently of the interface.
+## Discovery and trust
 
-## Product and engineering
+### Address-first location
 
-| Area              | Implementation                                                               |
-| ----------------- | ---------------------------------------------------------------------------- |
-| Web               | Next.js App Router, React, TypeScript                                        |
-| Data and identity | Supabase Auth, PostgreSQL, Row Level Security                                |
-| Validation        | Strict Zod schemas on application and database boundaries                    |
-| Media             | Private Supabase Storage with server-side validation and processing          |
-| Testing           | Vitest, PGlite database tests, Playwright browser tests                      |
-| Deployment        | Production site on Vercel; database changes use reviewed Supabase migrations |
+Listings show the venue and written address. An external address search is offered only when the location text is specific enough to be useful. The public experience does not expose raw listing coordinates, exact pins, GPS-based ranking, or coordinate directions while venue locations remain unverified. Approximate locations must not be mistaken for an exact entrance.
 
-Start with [architecture](docs/ARCHITECTURE.md) for system boundaries, [database notes](docs/DATABASE.md) for schema and permissions, and [security](docs/SECURITY.md) for access controls and operational limits.
+The repository preserves a known cluster of incorrect coordinates for staff investigation and keeps them out of public navigation. It does not infer replacement coordinates from a neighborhood name.
 
-## Run locally
+### Scheduled versus confirmed
 
-Requirements: Node.js 22.12 or newer.
+A schedule answers when a listing says food is served. It does not prove food is being served right now. The site uses a separate recent on-site confirmation signal for “Confirmed now”; recurring days and serving windows remain visible as schedule information even when that confirmation is absent or stale.
+
+### Public and staff data
+
+Public discovery reads approved listing data through a restricted database boundary. Visitor pages do not need raw coordinates or private evidence fields; those details remain available to staff for verification. Visitors can submit reports, but a report is an unverified claim rather than proof that a listing is wrong.
+
+The current `main` branch includes `202612290001_unverified_reports_do_not_change_serving.sql`, which removes report-triggered changes to serving state and automatic publishing. The migration is committed to Git; check the hosted Supabase migration history before assuming it is applied there.
+
+## Main capabilities
+
+- Search listings by venue, organization, address, or locality.
+- Narrow discovery by area, category, date, and serving status.
+- Read one-time and recurring schedules, menu/access details, and price.
+- Browse regular meal locations separately from one-time events.
+- Follow an area for in-app updates about approved meals and fresh serving confirmations; enable optional device push where configured.
+- Submit and review listings through contributor and staff workspaces.
+- Report inaccurate or outdated public information.
+- Use responsive desktop and mobile layouts.
+
+## Technology
+
+| Area                  | Implementation                                                                           |
+| --------------------- | ---------------------------------------------------------------------------------------- |
+| Web application       | Next.js App Router, React, TypeScript, Tailwind CSS                                      |
+| Database and identity | Supabase Auth, PostgreSQL, Row Level Security, constrained RPCs                          |
+| Validation            | Strict Zod schemas at application and database boundaries                                |
+| Media                 | Private Supabase Storage with server-side validation and processing                      |
+| Maps                  | MapLibre for map presentation; public location precision is constrained by verified data |
+| Tests                 | Vitest, PGlite PostgreSQL-policy tests, and Playwright browser checks                    |
+| Hosting               | Production website on Vercel; database changes use reviewed Supabase migrations          |
+
+Useful references:
+
+- [Architecture](docs/ARCHITECTURE.md) — application boundaries, authentication, writes, discovery, and notifications.
+- [Database](docs/DATABASE.md) — tables, views, grants, RLS, and RPC responsibilities.
+- [Security](docs/SECURITY.md) — controls, ingress requirements, and known operational limits.
+- [Deployment](docs/DEPLOYMENT.md) — runtime, ingress, jobs, backups, and release practices.
+- [Release evidence](RESUME_EVIDENCE.md) — dated evidence separated from current local measurements.
+
+## Repository layout
+
+```text
+src/app/                 Public pages, staff workspaces, and API routes
+src/components/          Reusable UI and client-side interactions
+src/lib/                 Domain rules, validation, and server integrations
+supabase/migrations/     Forward-only PostgreSQL schema and permission changes
+scripts/                 Dataset and operations tooling
+tests/                   Unit, database, and browser tests
+docs/                    Architecture, security, deployment, and screenshots
+```
+
+## Local development
+
+Requirements: Node.js 22.12 or newer and npm.
 
 ```sh
 git clone https://github.com/Nyctooooo/Bhandara-Samiti.git
@@ -44,48 +89,44 @@ cd Bhandara-Samiti
 npm ci
 ```
 
-Copy `.env.example` to `.env.local` and add your own local configuration. Never commit credentials. Then run:
+Copy `.env.example` to `.env.local`. Add the values for your own development setup; the template contains variable names, not credentials. Use a dedicated staging Supabase project for local work. Do not point local experiments at production data.
+
+Start the development server:
 
 ```sh
 npm run dev
 ```
 
-The local app uses the configured Supabase project. Use a dedicated staging project for development; do not point local experiments at production data.
+The app needs a Supabase URL and publishable key to read configured data. Optional integrations include Turnstile, geocoding, map styles, and Web Push. Server-only credentials such as the Supabase service-role key, database URL, cron secret, and VAPID private key must remain server-side and must never use a `NEXT_PUBLIC_` name.
 
-## Checks
+## Validation
+
+Run the core local checks with:
 
 ```sh
-npm run lint
-npm run typecheck
-npm test
-npm run build
-npm run test:e2e
+npm run check
 ```
 
-Install the Playwright browsers before browser tests:
+This runs ESLint, TypeScript, Vitest, and a production build. The build uses Next.js’s webpack option. CI also installs the browser engines, runs the browser suite, and blocks on production dependency advisories.
+
+For browser tests, install the required engines first:
 
 ```sh
 npx playwright install chromium firefox webkit
+npm run test:e2e
 ```
 
-The build uses Next.js’s webpack option. `npm run check` runs lint, typecheck, Vitest, and a production build. CI also runs the production dependency audit.
+## Database and release discipline
 
-## Database changes
+Database migrations are forward-only and live in [`supabase/migrations`](supabase/migrations). A migration committed to Git is not proof that it has been applied to staging or production. Before a release:
 
-Migrations are forward-only files in [`supabase/migrations`](supabase/migrations). A migration in Git is not proof that it has been applied to staging or production. Before a release, compare hosted migration history, inspect the exact diff, run the CLI dry run, and verify affected data and permissions after application. Never reset a database to resolve a migration mismatch.
+1. Confirm the target Supabase project reference.
+2. Compare its recorded migration history with this checkout and inspect the exact pending SQL.
+3. Run a CLI dry run and apply only the specifically approved migrations.
+4. Verify permissions and affected data after application; never reset a database to resolve a migration mismatch.
+5. Keep production listing coordinates and statuses unchanged unless a separately reviewed data operation explicitly authorizes a change.
 
-Current data-integrity rule: the known cluster of incorrect stored coordinates remains quarantined. Do not infer or publish venue pins from approximate addresses.
-
-## Repository guide
-
-```text
-src/app/                 Pages and route handlers
-src/components/          UI components
-src/lib/                 Domain rules and server-side integrations
-supabase/migrations/     Database schema, policies, and RPC changes
-tests/                   Unit, database, and browser coverage
-docs/                    Architecture, security, and visual references
-```
+The public location boundary intentionally withholds unverified coordinates. Do not publish pins based on a neighborhood centroid or assume a migration is live solely because its file exists in this repository.
 
 ## License
 
