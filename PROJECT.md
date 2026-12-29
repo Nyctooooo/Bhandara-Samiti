@@ -8,28 +8,22 @@ This project was built with heavy AI assistance. I directed the build — scope,
 
 The 17 October 2026 release is documented separately in [RESUME_EVIDENCE.md](RESUME_EVIDENCE.md), with its raw artefacts (Lighthouse JSON, production verification, security closure notes) under `release-evidence-2026-10-15/`.
 
-## Two sets of numbers, and why they differ
+## Current local measurements
 
-`RESUME_EVIDENCE.md` was measured on the release machine on 17 October 2026. The table below was measured in this tree on 3 November 2026, on top of that release. They are not contradictory; they are different points in time:
-
-- The test count moved from 245 to 268 because tests were added.
-- "0 known advisories" was recorded at release; `npm audit` now reports advisories published after that date.
-
-Where the two files disagree, treat `RESUME_EVIDENCE.md` as the release record and this file as the current tree's measurement.
-
-## What I measured in this working tree
-
-All commands run locally on 2026-11-03 IST on Node.js 24.18.0.
+`RESUME_EVIDENCE.md` records the 17 October 2026 release. This table records the GitHub `main` revision plus the local security changes in this isolated checkout, measured on 29 December 2026 with Node.js 24.18.0. It does not represent a deployed release.
 
 | Check | Command | Result |
 |---|---|---|
-| Type check | `npx tsc --noEmit` | 0 errors (`strict: true`) |
-| Lint | `npm run lint` | 0 errors, 2 warnings |
-| Unit / integration tests | `npm run test` | 296 passed, 31 test files |
-| Production build | `npm run build` | exit 0 |
-| Production dependencies | `npm audit --omit=dev` | 1 critical (next), 1 high (zod), none fixable at the pinned versions |
+| Type check | `npm run typecheck` | 0 errors (`strict: true`) |
+| Lint | `npm run lint` | passed, no warnings |
+| Unit / integration tests | `npm test` | 313 passed, 35 test files |
+| Production build | `npm run build` | passed on Next.js 16.5.3 |
+| Production dependency audit | `npm audit --omit=dev --audit-level=moderate` | 0 vulnerabilities |
+| Full dependency audit | `npm audit --audit-level=moderate` | 0 vulnerabilities |
 
-The 2 lint warnings are unused functions in `scripts/import-dataset.mjs`, which the README already documents.
+The dataset importer uses the vendor-published SheetJS 0.20.3 tarball because the npm registry's older package is affected by published advisories. The lockfile records the tarball integrity.
+
+The local forward migration `202612290001_unverified_reports_do_not_change_serving.sql` removes unverified public reports' ability to alter live serving or suppress automatic publishing. It has been tested locally with PGlite, but it has not been applied to staging or production.
 
 ## What is not measured here
 

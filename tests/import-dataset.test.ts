@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { randomUUID } from 'node:crypto';
-import XLSX from 'xlsx';
+import * as XLSX from 'xlsx';
 import { describe, expect, it } from 'vitest';
 import { createGeocodingProvider } from '../src/lib/server/verification-providers';
 import {
@@ -22,6 +22,8 @@ import {
   parseServingWindow,
   sanitizeErrorForLog,
 } from '../src/lib/dataset-import-audit';
+
+XLSX.set_fs(fs);
 
 describe('dataset import audit utilities', () => {
   const exactVenue = {

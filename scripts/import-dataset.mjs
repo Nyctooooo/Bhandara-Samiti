@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { Client } from "pg";
-import XLSX from "xlsx";
+import * as XLSX from "xlsx";
 import { createGeocodingProvider } from "../src/lib/geocoding.ts";
 import {
   buildGeocodingQuery,
@@ -15,6 +15,9 @@ import {
   parseServingWindow,
   sanitizeErrorForLog,
 } from "../src/lib/dataset-import-audit.ts";
+
+// SheetJS's ESM build requires Node filesystem support to be injected explicitly.
+XLSX.set_fs(fs);
 
 const BHS_CONTRIBUTOR_CODE = "BHS-0C0FB7DE445B";
 
